@@ -1,0 +1,5 @@
+Ritangle2021.finalQuestion : Ritangle2021.FinalQuestion Ritangle2021.winningBox 1610 Ritangle2021.winningSpheres
+'Ritangle2021.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2021.attained' depends on axioms: [propext]
+'Ritangle2021.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2021.finalQuestion' depends on axioms: [propext, Classical.choice, Quot.sound]

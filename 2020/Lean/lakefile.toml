@@ -1,0 +1,11 @@
+name = "ritangle2020"
+version = "0.1.0"
+defaultTargets = ["Ritangle2020"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "Ritangle2020"

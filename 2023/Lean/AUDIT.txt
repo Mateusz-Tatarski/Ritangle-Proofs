@@ -1,0 +1,9 @@
+Ritangle2023.finalQuestion : FinalQuestion 2027 16 9 7 eleven twelve
+'Ritangle2023.sample_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2023.sample_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2023.eleven_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2023.twelve_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2023.eleven_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2023.twelve_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2023.combined_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2023.finalQuestion' depends on axioms: [propext, Classical.choice, Quot.sound]

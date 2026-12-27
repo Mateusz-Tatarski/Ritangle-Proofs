@@ -1,0 +1,169 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=4.15mm,y=4.15mm]
+ \begin{scope}
+  \clip (-5.8,-3.8) rectangle (6.8,4.8);
+  \fill[pattern=north east lines,pattern color=black] (-2.5,-1.5) rectangle (3.5,2.5);
+  \fill[pattern=north east lines,pattern color=black] (-1.5,2.5) rectangle (1.5,3.5);
+  \fill[pattern=north east lines,pattern color=black] (-1.5,-2.5) rectangle (1.5,-1.5);
+  \foreach \j in {-4,...,5}{\draw[ink,densely dotted,line width=.2pt] (-6,\j+.5)--(7,\j+.5);}
+  \foreach \i in {-6,...,7}{\draw[ink,densely dotted,line width=.2pt] (\i+.5,-4)--(\i+.5,5);}
+  \foreach \x/\y in {-5.5/.5,6.5/.5,-2.5/5.5,3.5/5.5,-2.5/-4.5,3.5/-4.5}
+    {\draw[ink,dashed,line width=.5pt] (\x,\y) circle[radius={sqrt(34)/2}];}
+  \draw[green,line width=.95pt] (.5,.5) circle[radius={sqrt(34)/2}];
+  \foreach \x in {-5,...,6}{\foreach \y in {-3,...,4}
+    {\fill[ink] (\x,\y) circle[radius=.9pt];}}
+  \foreach \x in {-2,...,3}{\foreach \y in {-1,...,2}
+    {\fill[ink] (\x,\y) circle[radius=1.45pt];}}
+  \foreach \y in {-2,3}{
+    \foreach \x in {-1,0,1}{\fill[ink] (\x,\y) circle[radius=1.45pt];}
+    \foreach \x in {-1,2}{\draw[rust,line width=.65pt] (\x,\y) circle[radius=2.8pt];}}
+  \draw[ink,line width=.55pt] (.33,.5)--(.67,.5) (.5,.33)--(.5,.67);
+ \end{scope}
+ \begin{scope}[shift={(10,-3.35)}]
+   \clip (-1,-.45) rectangle (13,8.15);
+   \foreach \x/\y in {0/0,8/0,4/6.94,12/6.94,-4/6.94}{
+     \filldraw[draw=ink,pattern=dots,pattern color=black,line width=.55pt] (\x,\y) circle (3.82);
+     \fill[ink] (\x,\y) circle (1.25pt);
+   }
+   \draw[green,line width=.95pt] (0,0)--(8,0)--(12,6.94)--(4,6.94)--cycle;
+   \draw[<->,>=Latex,ink] (0,.65)--(8,.65) node[midway,fill=white,inner sep=1.8pt] {\small $2B$};
+   \draw[<->,>=Latex,ink] (9,0)--(9,6.94) node[midway,fill=white,inner sep=1.8pt] {\small $H$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The thirty assigned squares (left) include two of the four
+ringed tangencies. A period parallelogram for the large discs (right)
+has one large centre per cell. The two drawings use different scales.}
+\label{fig:block}
+\end{figure}
+
+\subsection{Inserting the large discs}
+For $m\ge1$ an integer, put
+\[
+ B=30m,\quad H=30\lceil\rt\,m\rceil,\quad
+ \Lambda=\langle(2B,0),(B,H)\rangle_\Z,\quad R=B-8.
+\]
+Since $(6,0),(0,10)\in M$, we have $\Lambda\subseteq30\Z^2\subseteq M$.
+The shortest period has length $2B$ by $H\ge\rt B$, and
+$A=2BH=2\rt B^2+O(B)$. Place one disc of radius $R$ at each point
+of $\Lambda$. Delete every disc of the first packing whose centre has
+distance less than $R+a$ from $\Lambda$. The remaining discs and the
+large ones have disjoint interiors.
+
+On the flat torus $\R^2/\Lambda$ only finitely many grid sites remain
+uncovered. If there are any, their distances to the closed union of the
+retained and large discs have a positive minimum. At all their lifts put
+discs of the same positive radius smaller than that minimum and than
+$1/2$. These discs are disjoint since distinct grid points are at least
+one unit apart. This gives the required covering with at most three sizes.
+
+\begin{proof}[Proof of Proposition~\ref{prop:lower}]
+Let $N$ be the number of retained blocks and $T$ the number of new
+small discs on the torus. Assign the half-open square
+$z+[-1/2,1/2)^2$ to the block containing $z$. The squares for deleted
+blocks have union $U$ on the torus, with
+\begin{equation}\label{eq:deleted}
+       \pi(R-1)^2+T\ \le\ \area(U)=A-30N\ \le\ \pi(R+7)^2 .
+\end{equation}
+Indeed, each square meeting the concentric disc of radius $R-1$ has
+its site strictly inside a large disc. Its block was deleted and its site
+needed no repair. The inner disc projects injectively to the torus,
+and all $T$ repair squares also belong to $U$. Conversely, each point of
+a deleted square lies within $1+a+(R+a)<R+7$ of some large centre.
+The projected outer disc has area at most its Euclidean area.
+
+It follows that $T=O(B)$ and $30N=A-\pi R^2+O(B)$. Thus
+$d=1+N+T=A/L_*+O(B)$. The strict side follows independently from
+the right-hand bound in \eqref{eq:deleted}, since
+\[
+ d-\frac A{L_*}
+ \ge 1+\frac{\pi}{30}\left(\frac{A}{2\rt}-(B-1)^2\right)
+ \ge 1+\frac{\pi}{30}(2B-1).
+\]
+Now $L_*-P_m=L_*(d-A/L_*)/d=\Theta(B^{-1})$.
+\end{proof}
+
+\section{Counting and packing conventions}\label{sec:setup}
+
+\subsection{Densities for real periods}
+We take counts in squares $[-t,t]^2$ and divide by $4t^2$. For a
+fixed covering each orbit of centres has density $1/A$ by tiling with
+bounded fundamental cells. The corresponding statement for sites gives
+density one. A site lying on more than one disc is assigned to one
+of them whenever distinct credits are needed. We call the chosen disc its
+\emph{owner}. For an upper estimate one may also count every incidence.
+
+Local counts involving the grid need not be periodic. For each argument
+take a common subsequence $t\to\infty$ on which the finitely many
+normalised counts used there converge. All of them are bounded, since the
+radii are fixed, their minimum is positive, and the packing is locally
+finite with a uniform bound in any ball of fixed radius. Any reassignment
+over bounded distance changes the count by $O(t)$, from the strip near the
+boundary. The same applies to sums of bounded weights and to incidences of
+bounded multiplicity. We may therefore compare these limiting densities
+without assuming a common period for the discs and the grid.
+
+The densities of discs of radii $s,r,R$ are denoted by $S,J,K$.
+Put
+\[
+      D=S+J+K,\qquad Q=\pi R^2K,\qquad \per=2\pi RK.
+\]
+Here $Q$ is the area fraction of the largest discs and $\per$ is their
+boundary length per unit area. For an exterior site, meaning one outside
+every closed large disc, we count separately whether some middle disc
+covers it. All statements involving owners concern the original packing.
+
+\subsection{Supported triangles}
+We use the Fejes T\'oth--Moln\'ar triangulation for saturated disc
+packings, in the form of \cite[Ch.~2, \S2.2, Properties 2.2 and 2.3]{pchelina}.
+The following details specify the packing to which it is applied. After
+removing a class of discs, or reducing radii, suppose every remaining
+radius is at least $b>0$. Add \emph{fillers} of radius $b$ until no more
+fit, using a period sublattice of sufficiently large minimum length.
+This terminates on the torus since each addition occupies area $\pi b^2$.
+Any further disc fitting in the plane could be repeated with those periods,
+so the lifted packing is saturated. The fillers have no site obligations.
+
+Use the straight-line dual on centres of the cells for the distance
+$x\mapsto |x-c_i|-a_i$ to a disc of centre $c_i$ and radius $a_i$.
+At a common cell vertex $z$, the minimum distance $\sigma$ defines an
+empty support disc. Thus each triangular face has
+\begin{equation}\label{eq:support}
+ |z-c_i|=a_i+\sigma\quad(i=1,2,3),\qquad
+ |z-c_j|\ge a_j+\sigma\quad\text{for every }j,\qquad 0\le\sigma<b.
+\end{equation}
+The last inequality follows by saturation. No vertex disc crosses the
+opposite segment. If several cells meet, triangulate the corresponding
+cyclically ordered polygon on the centres, using the same support for
+each triangle and making the choice periodically. The support and
+opposite-edge properties apply also to these triples. In particular an
+edge joining radii $a_i,a_j$ has length at most $a_i+a_j+2b$.
+
+Summing the areas of faces gives one per unit area. Assigning a cost $w$
+to a vertex by placing $w\theta/(2\pi)$ in each incident face of angle
+$\theta$ charges exactly $w$ in all. Adding opposite signed allowances
+on the two sides of an edge has zero total cost. These identities hold
+on the torus for periodic data and by the boundary estimate above for
+weights depending on grid sites.
+
+For equal discs of radius $a$, saturated with $b=a$, the circumradius of
+a face is at most $2a$. Its sides are at least $2a$, so all angles are at
+least $\pi/6$ and the largest is in $[\pi/3,2\pi/3]$. Using the two sides
+adjacent to this angle gives area at least $\rt\,a^2$. Splitting
+$2\rt\,a^2$ around each vertex as above and dropping the fillers gives
+the equal-disc density bound $1/(2\rt\,a^2)$.
+
+\subsection{Two sizes}
+For a packed pair of radii $u\le v$ with respective number densities
+$J,K$, Florian's bound~\cite{florian,laat} gives
+\begin{equation}\label{eq:florian}
+ \pi u^2J+\pi v^2K\le F(x)=
+ \frac{(1-x^2)\arcsin(x/(1+x))+\pi x^2/2}{x\sqrt{1+2x}},
+ \qquad 0<x\le u/v.
+\end{equation}
+The general bound uses the ratio of the least to the greatest radius.
+To use a smaller ratio $x$, shrink one disc to radius $xv$ in each
+increasingly large period cell, keeping a disc of radius $v$ unchanged.
+The area loss tends to zero. When a class is absent the equal-disc bound
+suffices, or the same argument applies to the remaining class alone.
+We put $F(0)=1$.

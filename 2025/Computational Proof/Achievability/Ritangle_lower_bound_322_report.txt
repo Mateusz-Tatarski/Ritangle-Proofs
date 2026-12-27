@@ -1,0 +1,588 @@
+RITANGLE: THE THREE-RADIUS LOWER BOUND
+Construction, unsuccessful approaches, and complete proof
+Prepared 9 September 2026
+
+1. RESULT AND SCOPE
+===================
+
+Consider periodic arrangements of closed discs with disjoint interiors which
+cover every point of Z^2, using at most three radii. Let P be the number of
+grid points per disc, with the fractional unit-cell convention in the problem.
+
+This report proves:
+
+  (L1) There is an explicitly specified finite periodic arrangement with
+       P > 322.0887, and in particular P > 322.
+
+  (L2) There is a sequence of admissible arrangements for which
+
+       P -> L = 30 / (1 - pi/(2 sqrt(3)))
+              = 322.2330565802... .
+
+Consequently sup(P) >= L. This is a lower bound for the global supremum,
+NOT a proof that L is the optimum. It is also not a claim that a finite
+arrangement attains L. The distinction between a limiting value and a
+verified finite construction matters here.
+
+The companion report proves
+
+  sup(P) <= 14812500000000 / 1128128231
+          = 13130.1563004675... .
+
+Thus the two results leave a substantial unresolved gap.
+
+The main lower-bound proof below is analytic: it requires no large-scale
+enumeration and no floating-point geometric decisions. An accompanying
+Python script, verification/verify_bounds.py, checks the small finite
+coverage calculation, the numerical certificate, and two rejected examples
+using exact integer and rational arithmetic.
+
+This report documents results and approaches developed in this investigation.
+It does not assert priority relative to all published mathematical literature.
+
+
+2. NOTATION AND THE COUNTING CONVENTION
+======================================
+
+For vectors u and v, <u,v> denotes their integer span. Its fundamental
+parallelogram has area |det(u,v)|. A translate of such a lattice is called a
+coset. B(c,r) denotes the closed disc with centre c and radius r.
+
+In the construction all periods belong to Z^2. A period parallelogram of
+area A therefore represents exactly A grid points. One way to make this
+precise is to use a half-open parallelogram: it contains one representative
+of each of the A cosets of Z^2 modulo the period lattice. The fractional
+boundary convention gives the same total.
+
+If D is the number of disc orbits under the period lattice, then
+
+  P = A/D.
+
+Equivalently, D is the sum of the fractions of the whole discs in a period
+cell. A disc intersecting several translated cells must not be counted once
+for each intersection.
+
+In particular, adding the raw numbers of grid points in individual closed
+discs can overcount points where discs touch. Grid points, not incidences
+between points and discs, form the numerator of P.
+
+
+3. APPROACHES THAT DID NOT GIVE THE REQUIRED IMPROVEMENT
+=======================================================
+
+This section distinguishes a valid but weaker construction, a falsified
+candidate, and a search which is merely inconclusive.
+
+3.1 The approximately 115 benchmark is not an upper bound
+--------------------------------------------------------
+
+The earlier competition construction supplies an achievable asymptotic
+benchmark, which was given as an assumption in the question. The familiar
+two coarse packing scales followed by singleton repair suggest the value
+
+  1/(1-delta)^2 = 115.3712697256...,
+  where delta = pi/(2 sqrt(3)).
+
+Its success does not establish a universal upper bound. In particular,
+counting only area left after two nearly triangular packing layers misses
+the possibility of covering the residual grid efficiently with a fixed,
+arithmetically aligned pattern.
+
+The successful change here is to use the exact 30-point microscopic cover
+proved in Section 4. Its contribution to disc density is approximately
+(1-delta)/30, not (1-delta)^2. Sections 5-8 justify the boundary repairs
+needed to turn that observation into an actual construction.
+
+3.2 An earlier 20-point microscopic cover: valid but weaker
+----------------------------------------------------------
+
+The lattice <(5,0),(2,4)> with centres at its lattice points and radius
+sqrt(5) gives an exact one-radius grid cover with P=20.
+
+Here is a short verification. A nonzero lattice vector is (5a+2b,4b).
+For b=0 its length is at least 5; for |b|=1 its squared length is at least
+20; for |b|>=2 its length is at least 8. Thus the discs do not overlap.
+
+The disc at zero contains 21 grid points: five on each of rows y=0,1,-1,
+and three on each of rows y=2,-2. Two such points represent the same
+lattice coset only if their difference is a nonzero lattice vector of
+length at most 2 sqrt(5). The only possibilities are +(2,4) and -(2,4).
+Equality in the triangle inequality then forces the points to be
+(1,2) and (-1,-2). Hence exactly 20 distinct cosets are covered, equal to
+the determinant. All grid points are therefore covered.
+
+Replacing this microscopic pattern by the 30-point pattern raises the
+corresponding large-scale limit from 20/(1-delta) to 30/(1-delta).
+The 20-point idea was not false; it was an insufficient endpoint.
+
+3.3 Counting points in a disc without checking quotient classes
+---------------------------------------------------------------
+
+A rejected candidate used
+
+  L = <(5,1),(1,5)>, centre offset (1/2,1/2),
+  radius squared = 13/2.
+
+The determinant is 24 and one disc contains 24 integer points. That
+numerical coincidence does NOT give a cover. Representatives can be
+identified by the pair of residues
+
+  ((5x-y) mod 24, (-x+5y) mod 24).
+
+Indeed, equality of these two residues is equivalent to the difference
+of the points belonging to L, by the inverse of the basis matrix.
+
+The integer points satisfying
+
+  (2x-1)^2 + (2y-1)^2 <= 26
+
+number 24: rows y=-2,3 have two points each, rows y=-1,2 have four each,
+and rows y=0,1 have six each. There are only 22 distinct residue pairs.
+Here is an analytic check of that duplication, in addition to enumeration.
+A lattice vector has squared length
+
+  26(a^2+b^2)+20ab >= 16(a^2+b^2).
+
+If a^2+b^2>=2 its length exceeds sqrt(26). Consequently the only nonzero
+lattice vectors of length at most the disc diameter sqrt(26) are
++/-(5,1) and +/-(1,5). Points differing by either such vector must be
+antipodal diameter endpoints. The two duplicated pairs are exactly
+
+  (3,1), (-2,0),       and       (1,3), (0,-2).
+
+Thus precisely two of the 24 grid cosets are missing and the proposed
+cover fails.
+
+The verifier enumerates this small example exactly. This is an actual
+counterexample to the candidate's coverage claim, not merely a failed
+numerical search.
+
+3.4 Checking selected lattice vectors is not a packing proof
+-----------------------------------------------------------
+
+Another rejected choice was
+
+  L = <(6,2),(0,6)>, radius = sqrt(10).
+
+The vector (6,2) has the desired length 2 sqrt(10), but (0,6) is shorter:
+6 < 2 sqrt(10). The discs at centres separated by (0,6) overlap.
+
+A packing argument must control every nonzero period-lattice vector.
+The complete case splits in Sections 4 and 6 do exactly that.
+
+3.5 Numerical motif searches and adding more scales
+---------------------------------------------------
+
+Searches over offsets, sublattices, and finite mixed motifs did not supply
+a certified improvement over the microscopic pattern used here. Failure
+to find one is not proof that none exists: a finite search of centres or
+radii does not exhaust real-valued centres or arbitrary period cells.
+
+Also, placing a microscopic cover after two different coarse disc layers
+leaves boundary holes. Repairing those holes by a further singleton layer
+can require a fourth radius. That is outside the problem's allowance.
+This is an obstruction to that unrepaired proposal, not a theorem that
+every more elaborate three-radius arrangement is impossible.
+
+The final construction reserves the third radius for precisely quantified
+boundary repairs. Its validity does not depend on a search terminating.
+
+
+4. AN EXACT ONE-RADIUS COVER WITH P=30
+=====================================
+
+Define
+
+  M = <(6,0),(3,5)>,
+  t = (1/2,1/2),
+  s = sqrt(34)/2, so s^2 = 17/2.
+
+Place a radius-s disc at each point of t+M.
+
+Step 1: prove non-overlap.
+-------------------------
+
+A difference of distinct centres is
+
+  (6a+3b,5b), with integers a,b not both zero.
+
+If b=0, its length is at least 6.
+If |b|=1, |6a+3b|>=3, so its squared length is at least 9+25=34.
+If |b|>=2, its length is at least 10.
+
+Every centre separation is therefore at least sqrt(34)=2s. Interiors are
+disjoint; equality merely gives an allowed tangency.
+
+Step 2: prove coverage.
+-----------------------
+
+By translating by multiples of (3,5), any integer point can be reduced to
+one with y in {0,1,2,3,4}. Integrality is preserved.
+
+For y=0,1,2, use the row of centres (1/2+6a,1/2).
+An integer x is within 5/2 horizontally of some such centre. The vertical
+distance is at most 3/2, so the squared distance is at most
+
+  (5/2)^2 + (3/2)^2 = 34/4 = s^2.
+
+For y=4, use the row (7/2+6a,11/2). The same bound applies.
+
+For y=3, these two rows both have vertical distance 5/2. Their combined
+horizontal coordinates are 1/2+3Z, so some centre has horizontal distance
+at most 3/2. Again the squared distance is at most s^2.
+
+Thus every integer point is covered.
+
+Step 3: compute P.
+------------------
+
+The determinant of M is 30, and there is one disc orbit per cell.
+Hence P=30.
+
+The single closed disc contains 32 integer points, not 30. Four are shared
+tangency points with neighbours, giving the effective count
+
+  32 - 4/2 = 30.
+
+This illustrates why raw point counts must not replace cell counting.
+The determinant-and-coverage proof above is independent of this check.
+
+
+5. EXACT DEFINITION OF THE THREE-RADIUS FAMILY
+==============================================
+
+For every positive integer m, put
+
+  n = ceil(sqrt(3) m),
+  R = 30m,
+  H = 30n,
+  u = (2R,0),
+  v = (R,H),
+  Lambda = <u,v>.
+
+Take the parallelogram with vertices 0,u,u+v,v. Its area is
+
+  A = 2RH = 1800mn.
+
+The complete infinite arrangement is specified by three rules:
+
+  1. Put a radius-R disc at every point of Lambda.
+
+  2. From the radius-s discs with centres c in t+M, retain precisely those
+     satisfying dist(c,Lambda) >= R+s.
+
+  3. At every integer point uncovered by the first two layers, put a disc
+     centred at that point, of the common radius
+
+       epsilon = 1/(4R+4).
+
+These rules use only three positive radii. They are exact formulas and
+inequalities, not instructions to round coordinates or tangencies.
+
+
+6. ADMISSIBILITY OF THE FAMILY
+==============================
+
+Step 1: all rules have the same integer translation periods.
+------------------------------------------------------------
+
+We have 30Z^2 contained in M because
+
+  (30,0) = 5(6,0),
+  (0,30) = 6(3,5) - 3(6,0).
+
+It follows that Lambda is contained in M and in Z^2.
+The original microscopic pattern, its retention rule, the integer grid,
+and the repair rule are invariant under Lambda. There are finitely many
+disc orbits. Translations alone generate the full arrangement.
+
+Step 2: the large discs have disjoint interiors.
+------------------------------------------------
+
+A nonzero vector of Lambda is (R(2a+b),Hb).
+
+If b=0, its length is at least 2R.
+If |b|=1, its squared length is at least R^2+H^2 >= 4R^2,
+since H>=sqrt(3)R.
+If |b|>=2, its length is at least 2H>2R.
+
+All large-disc centre separations are at least 2R.
+
+Step 3: retained microscopic discs are compatible with both layers.
+-------------------------------------------------------------------
+
+Their mutual non-overlap was proved in Section 4.
+Their centre distance from each large disc is at least R+s by definition,
+so they cannot overlap a large disc.
+
+Step 4: the stated positive repair radius is small enough.
+----------------------------------------------------------
+
+Let z be an uncovered integer point. For any large-disc centre lambda,
+z, lambda and R are integral. Since a point on the boundary is covered,
+
+  |z-lambda|^2 > R^2,
+  hence |z-lambda|^2 >= R^2+1.
+
+Its clearance from that disc is at least
+
+  sqrt(R^2+1)-R
+    = 1/(sqrt(R^2+1)+R)
+    > 1/(2R+1)
+    > epsilon.
+
+Each microscopic centre has two half-integer coordinates. Its squared
+distance from an integer point belongs to 1/2+2Z: each coordinate square
+is an even integer plus 1/4.
+
+Uncoveredness with respect to a retained microscopic disc therefore gives
+
+  |z-c|^2 > 17/2, hence |z-c|^2 >= 21/2.
+
+Its clearance from such a disc is at least
+
+  sqrt(21/2)-sqrt(17/2)
+    = 2/(sqrt(21/2)+sqrt(17/2))
+    > 2/7
+    > epsilon.
+
+Distinct repair centres are distinct integer points, so their separation
+is at least 1, while 2epsilon<1. Repair discs consequently do not overlap
+one another or either of the other layers.
+
+Finally, every point previously uncovered is the centre of a repair disc.
+This proves complete coverage and admissibility.
+
+
+7. DISC-COUNT ESTIMATES WITH CONTROLLED BOUNDARY ERROR
+====================================================
+
+Let N be the number of retained microscopic disc orbits and T the number
+of repair disc orbits. Then
+
+  D = 1+N+T,          P = A/D.
+
+The crucial feature is that the number of repairs is of order R, whereas
+the cell area is of order R^2.
+
+Step 1: tile-count estimates for N.
+-----------------------------------
+
+Before any removal there are A/30 microscopic disc orbits.
+Tile the plane by centred fundamental parallelograms of M, one centred
+at each point of t+M. Each tile has area 30. Every point in a tile is at
+distance at most
+
+  h = (6+sqrt(34))/2 < 6
+
+from its centre, by the triangle inequality applied to the half-basis
+vectors.
+
+Every point of B(0,R-6) belongs to a tile whose centre has distance
+strictly less than R from zero. All these centres are removed.
+They belong to distinct Lambda-orbits: two centres of norm less than R
+have difference of length less than 2R, whereas every nonzero Lambda
+vector has length at least 2R.
+
+Their tiles cover B(0,R-6), so there are at least pi(R-6)^2/30 distinct
+removed orbits. Thus
+
+  N <= [A-pi(R-6)^2]/30.                              (7.1)
+
+Conversely, every removed orbit has a representative centre c with
+|c|<R+s, by translating a nearby large-disc centre to zero.
+The tiles centred at all such c lie in B(0,R+s+h), which is contained
+in B(0,R+9), since s+h=3+sqrt(34)<9.
+
+Their interiors are disjoint and their areas are 30, so there are at most
+pi(R+9)^2/30 such centres. They include representatives of all removed
+orbits, possibly more than one per orbit. Therefore
+
+  N >= [A-pi(R+9)^2]/30.                              (7.2)
+
+Step 2: a boundary-annulus estimate for T.
+------------------------------------------
+
+If z requires repair, the complete microscopic cover supplies a centre c
+with |z-c|<=s. That centre must have been removed, so for some lambda
+in Lambda,
+
+  |c-lambda| < R+s.
+
+Since z is outside every closed large disc,
+
+  R < |z-lambda| < R+2s < R+6.
+
+Thus every repair orbit has an integer representative in the annulus
+R<|z|<R+6 around zero. Put a unit square centred at each integer point
+of this annulus. These squares have disjoint interiors. Since their
+points are at distance at most 1/sqrt(2)<1 from their centres, they all
+lie in the larger annulus R-1<|x|<R+7.
+
+Comparing areas gives
+
+  T <= pi[(R+7)^2-(R-1)^2]
+     = pi(16R+48).                                   (7.3)
+
+Step 3: combine the estimates.
+-------------------------------
+
+Equations (7.1) and (7.3) imply
+
+  D <= (A-pi R^2)/30 + (82pi/5)R + 234pi/5 + 1.        (7.4)
+
+For clarity, the second term is ADDED. Expanding (7.1) gives a linear
+term (2pi/5)R and a constant -6pi/5; adding (7.3) gives exactly the
+coefficients in (7.4).
+
+
+8. THE LIMITING LOWER BOUND
+===========================
+
+Because n=ceil(sqrt(3)m), we have n/m -> sqrt(3). Consequently
+
+  pi R^2/A = pi m/(2n) -> delta = pi/(2 sqrt(3)).
+
+Also A/R^2=2n/m -> 2sqrt(3). The terms of order R and the constants in
+(7.1)-(7.3), divided by A, therefore tend to zero.
+
+The two-sided bounds (7.1)-(7.2) show
+
+  N/A -> (1-delta)/30.
+
+Equation (7.3), together with T>=0, shows T/A -> 0.
+Since 1/A -> 0, we obtain
+
+  D/A -> (1-delta)/30 > 0.
+
+Taking reciprocals proves
+
+  P -> 30/(1-delta) = 322.2330565802... .
+
+Every member of the sequence is a finite, admissible, three-radius
+periodic pattern. For each number p<L, convergence supplies a member
+with P>p. Therefore sup(P)>=L.
+
+The limiting value alone does not identify the exact P of a particular
+member, or prove attainment of the supremum.
+
+
+9. AN EXPLICIT FINITE CONSTRUCTION WITH P>322
+============================================
+
+Take
+
+  m = 1,000,000,
+  n = 1,732,051.
+
+The exact integer checks
+
+  n^2-3m^2 = 666,601 > 0,
+  (n-1)^2-3m^2 = -2,797,500 < 0
+
+prove n=ceil(sqrt(3)m).
+
+The cell vertices, in order, are
+
+  (0,0)
+  (60,000,000,0)
+  (90,000,000,51,961,530)
+  (30,000,000,51,961,530).
+
+The area and radii are
+
+  A = 3,117,691,800,000,000,
+  R = 30,000,000,
+  s = sqrt(34)/2,
+  epsilon = 1/120,000,004.
+
+Use exactly the placement and retention rules of Section 5.
+These rules specify the finite quotient without requiring an enormous
+printed list of all of its discs.
+
+The coefficient of pi in (7.4) is
+
+  -R^2/30 + 82R/5 + 234/5
+    = -149,997,539,999,766/5 < 0.
+
+Using pi>6283/2000 therefore produces an UPPER bound for D:
+
+  D < 48,398,028,090,740,111/5000.                      (9.1)
+
+The inequality direction is essential, because the coefficient is negative.
+
+Exactly,
+
+  A - 322(48,398,028,090,740,111/5000)
+    = 2,146,977,390,842,129/2500 > 0.
+
+It follows that P=A/D>322. More precisely, (9.1) gives
+
+  P > 15,588,459,000,000,000,000 / 48,398,028,090,740,111
+    > 322.0887.
+
+This is a certified lower bound on this member's P, not a claimed exact
+evaluation of its disc count.
+
+An exact certificate for the only numerical constant used here follows
+from Machin's identity and the alternating arctangent series:
+
+  pi = 16 arctan(1/5) - 4 arctan(1/239)
+     > 16(1/5 - 1/375 + 1/15625 - 1/546875) - 4/239
+     = 1,231,847,548 / 392,109,375
+     > 6283/2000.
+
+Machin's identity can be verified by the tangent addition formula:
+4 arctan(1/5)-arctan(1/239) has tangent 1 and lies between 0 and pi/2,
+so it equals pi/4. The alternating-series remainder has the sign of
+the first omitted term, which gives the displayed strict lower bound.
+
+
+10. WHAT REMAINS UNPROVED
+=========================
+
+The construction establishes a feasible sequence and an explicit finite
+improvement. It does not prove any of the following:
+
+  * that 322.2330565802... is the global supremum;
+  * that the best three-radius arrangement must use this microscopic cover;
+  * that all one-radius covers have P<=30;
+  * that arbitrary two-radius covers are bounded by P=30;
+  * that a finite maximizer exists;
+  * that the displayed enormous cell is the smallest cell with P>322.
+
+Optimising a restricted family cannot settle these global questions.
+The companion upper-bound report addresses all admissible periodic
+three-radius arrangements, but its endpoint is much larger.
+
+No tie-break assertion about minimum area fraction Q is made here.
+The present task is to justify bounds for P.
+
+
+11. REPRODUCIBILITY AND DOCUMENTATION NOTES
+==========================================
+
+Run the accompanying script from the Ritangle folder:
+
+  python -B verification/verify_bounds.py
+
+It verifies, with integers and fractions:
+
+  * coverage witnesses for all 30 microscopic residue classes;
+  * the 32 raw points and 30 distinct covered classes;
+  * the rejected 24-point candidate's 22 covered classes;
+  * the shorter-vector overlap in the rejected index-36 lattice;
+  * n=ceil(sqrt(3)m) for the explicit finite member;
+  * the rational pi bound and the finite P>322.0887 certificate;
+  * the rational constants in the companion upper-bound proof.
+
+The script checks finite arithmetic; the packing, periodicity, annulus,
+and limiting arguments are the proofs in this report.
+
+The source working note for this construction was new_bound_322_proof.md,
+with arithmetic checks in verify_new_bound_322.py. Its displayed total
+disc-count estimate omitted the plus sign before the linear term. Equation
+(7.4) above corrects that transcription; the verified arithmetic already
+used addition. This report does not rely on that malformed display.
+
+END OF LOWER-BOUND REPORT

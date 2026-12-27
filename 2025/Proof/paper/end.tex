@@ -1,0 +1,134 @@
+\clearpage
+\appendix
+\section{Reproducing the finite inequalities}\label{sec:certificate}
+
+The proof uses finite calculations in three ways. A distance from a site to
+a \emph{box} of possible centres gives an upper site count. Bounds on
+distances and directions exclude a whole box of triangles, or show that its
+charges are paid. Finally a union of intervals certifies the range of
+radii on which the resulting estimates apply. The input lists of
+parameters are witnesses. Their entries, the local inequalities and their
+coverage are checked separately. The program need not reproduce the search
+that first found the parameters.
+
+\subsection{Contents of the supplement}
+The accompanying archive contains the editable paper, the source and
+integer data for the calculations, and the resulting tables and logs.
+The first column below uses the identifiers of the verification
+program. The two large-radius runs supply different
+estimates for a common family of triangles.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llp{.59\linewidth}@{}}
+\toprule
+Run & Paper & Check\\
+\midrule
+01 & \S\ref{sec:minimum}
+ & Translated disc thresholds, the two mixed-face tests, the boundary
+ counts and the intervals for $322K$.\\
+02a, 02b & \S\S\ref{sec:cutoffs}--\ref{sec:interior}
+ & Fourier sum, arcs, critical shell, mixed triangles and the shared
+ set of $2\,705$ intervals for middle discs.\\
+03 & \S\ref{sec:six}
+ & The two six-site choices, including the lower bounds at each
+ successive change of owner.\\
+05 & \S\S\ref{sec:small}--\ref{sec:interior}
+ & Single-disc counts through radius $900$, moving arcs and the
+ mixed-face parameters for the smaller values of $R$.\\
+06 & \S\S\ref{sec:initial}--\ref{ra:areas}
+ & The $28$ straight-row choices, eight sectors, $84$ weighted
+ intervals and the successive density comparisons.\\
+07 & \S\ref{sec:chords}
+ & Four chord indices, $270$ lists of substitutions, $16$ weighted
+ intervals and the remaining bounds on $R$.\\
+08 & \S\ref{sec:trapped}
+ & The $99$ weighted and $483$ ordinary intervals, all final density
+ comparisons, and an independent sweep of the endpoints.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Execution}
+From the extracted directory, with Python 3.10 or later, NumPy and
+a C++20 compiler supporting signed and unsigned 128-bit integers, run
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\texttt{python verify\_global.py --jobs 12 --check-ub}\\
+\texttt{python exact\_chords.py}
+\end{tabular}
+\end{center}
+Keep assertions enabled. The first command checks the source archives,
+extracts the inputs into a fresh directory, compiles the numerical
+routines and runs every required family. The second checks the geometric
+substitutions of Section~\ref{sec:chords} with integer intervals.
+The recorded calculation used Python 3.12.9, NumPy 2.1.3 and GCC 15.2.0.
+The programs and the mathematical reductions form a computer-assisted
+proof. There is no separate proof of program correctness in a proof
+assistant.
+
+\subsection{Arithmetic and endpoints}
+In the last bin of the adjacent-pair test of Section~\ref{co:repairs},
+the upper endpoint $.50$ coincides with the upper endpoint of the
+remaining range. An inconclusive test on $[.49,.50]$ gives no
+deduction. The supplied \texttt{face\_bound.cpp} checks this explicitly.
+In the second Fourier calculation the driver uses $1.000022$ as
+the upper bound for $\sqrt{1+.0396/900}$ and checks its square.
+The underlying input archives are retained unchanged.
+
+To verify a family of final intervals $[a_i,b_i)$, form the integer
+function $e(x)=\#\{i:a_i=x\}-\#\{i:b_i=x\}$ at every distinct endpoint.
+At successive endpoints $x$, the cumulative sum through $x$ counts
+exactly the active intervals from $x$ to the next endpoint. It is
+positive starting at $25/2$ and returns to zero at $196$ in every
+band. In particular repeated thresholds and common endpoints leave
+no uncovered value of $q$.
+
+\subsection{The final margin}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{margins.pdf}
+\caption{Minimum slack in \eqref{tr:8} in units of $10^{-6}$. A point
+at $L+2.5$ represents the band $L\le R<L+5$. The right panel enlarges
+the vertical scale by a factor of ten.}
+\label{fig:margins}
+\end{figure}
+
+For the final comparison let the \emph{slack} be one minus the right
+side of \eqref{tr:8}. The program \texttt{crosscheck.py} reads the
+intervals, caps and rates and recomputes the three endpoint values using
+rational arithmetic independently of the routine that wrote the table.
+The maximum occurs at $q_1$ in $5\,106$ rows and at $q_0$ in $11\,772$.
+Figure~\ref{fig:margins} shows the least slack in each band. The exact
+minimum, attained in the row worked out in Section~\ref{sec:trapped}, is
+\[
+ \frac{16868120726026091684619712657067908036471984}
+ {22043836455259803986036691904745319353478751820125}
+ >\frac{765208}{10^{12}}>0 .
+\]
+Only the sign is needed for the contradiction. This is a margin in the
+necessary density inequality on the final rectangle, and gives no
+uniform gap from $L_*$ when $R$ is unbounded.
+
+\begin{thebibliography}{9}
+\bibitem{florian}
+A.~Florian,
+\emph{Ausf\"ullung der Ebene durch Kreise},
+Rend. Circ. Mat. Palermo (2) \textbf{9} (1960), 300--312.
+
+\bibitem{laat}
+D.~de Laat, F.~M. de Oliveira Filho and F.~Vallentin,
+\href{https://arxiv.org/abs/1206.2608}{\emph{Upper bounds for packings of spheres of several radii}},
+Forum Math. Sigma \textbf{2} (2014), e23. See \S1.3 for Florian's formula.
+
+\bibitem{mei}
+Mathematics in Education and Industry,
+\href{https://mei.org.uk/wp-content/uploads/2025/12/Final-Question-and-solution-2025.pdf}{\emph{Ritangle 2025 Stage 3 Task}},
+19 December 2025.
+
+\bibitem{pchelina}
+D.~Pchelina,
+\href{https://www-lipn.univ-paris13.fr/~fernique/etudiants/daria_these.pdf}{\emph{Density of Disc and Sphere Packings. Theoretical and Computational Aspects of Local Density Approach}},
+doctoral thesis, Universit\'e Sorbonne Paris Nord, 2023, Ch.~2.
+\end{thebibliography}
+\end{document}

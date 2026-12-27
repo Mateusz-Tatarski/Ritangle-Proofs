@@ -1,0 +1,283 @@
+\section{A lower bound on the largest radius}\label{sec:minimum}
+\begingroup
+\newcommand{\forbid}{\mathcal D}
+\begin{proposition}\label{prop:minimum}
+Every admissible covering with $P\ge322$ has $R>75$.
+\end{proposition}
+Suppose $R\le75$. If necessary insert unused smaller or intermediate radii of density zero to write $s<r<R$. Let $S,J,K$ be their respective disc densities. If $k,n,N$ are upper bounds on the numbers of sites covered by individual discs of these sizes, the assumption $P\ge322$ gives
+\begin{equation}\label{mi:counts}
+ S+J+K\le1/322,\qquad 1\le kS+nJ+NK. 
+\end{equation}
+If a site lies at a tangency this upper count may credit it twice.
+The aim is to force $S\ge pK$ from runs of nearby sites outside each
+large disc. This extra constraint makes the two inequalities incompatible
+even when simple area estimates alone leave feasible densities.
+\subsection{Clearance forced by grid coverage}
+Put $h=0.708>1/\sqrt2$. Enlarging every radius by $h$ covers the plane, since every point is within $1/\sqrt2$ of a grid site. On the boundary of any enlarged disc of original radius above $h$, at least two other enlarged discs meet at some point. Indeed, approaching the boundary from outside shows that the others cover it. Local finiteness gives a finite closed cover by arcs or points. No single member covers the circle by original non-overlap when the chosen radius exceeds $h$. Connectedness forces an intersection. We use this for a largest disc, with $R\ge10$ by the translated-disc count below.
+
+\subsubsection{Excluding a triple}
+For $a,b,c>h$ let $\forbid(a,b,c)$ denote the strict inequality
+\begin{equation}\label{eq:triple}
+ \frac1h>u+v+w+2\sqrt{uv+vw+wu},\qquad
+ (u,v,w)=(1/a,1/b,1/c). 
+\end{equation}
+Then three discs of radii at least $a,b,c$ cannot have a common point after enlargement. At such a point, the angle between the first two centres would be at least
+$2\arcsin\sqrt{ab/((a+h)(b+h))}$. For the actual radii the cosine rule gives the smallest angle at tangency and the two maximum distances from the point. Both distances are below the sum of the radii, so the cosine increases in each. The angle bound increases in either radius.
+
+The three smaller angles between rays sum to at most $2\pi$. To see when the three lower bounds violate this, put $V=\sqrt{uv+vw+wu}$ and $Z=u+v+w+2V$. At enlargement $1/Z$ the three half-angle cotangents are $(u+v+V)/Z$ and its cyclic variants, by squaring. Their pairwise products sum to one, so the three acute half-angles sum to $\pi$ by the sine addition formula. Smaller enlargement makes the sum strictly larger. This proves \eqref{eq:triple}. In particular $\forbid(10,3.8,3.8)$ gives $s<3.8$.
+
+\subsubsection{Larger effective radii}
+Let $b>h$ be a lower bound on every radius. Put $f_b(t)=\sqrt{(t+b)^2-(b+h)^2}$. If $\forbid(t,u,b)$ holds for a pair of actual radii, their enlarged discs are disjoint. Otherwise a boundary intersection is approached by points exterior to both, forcing a third enlarged disc there. If $f_b(v)>v+h$ for both $v=t,u$, their centre distance is at least
+\begin{equation}\label{eq:clearance}
+                           f_b(t)+f_b(u). 
+\end{equation}
+Otherwise choose a point between the centres at distances in $(t+h,f_b(t))$ and $(u+h,f_b(u))$. A third enlarged disc covers it. Shrink that original disc internally to radius $b$, moving its centre towards the point by up to the radius reduction, stopping at the point if necessary. The new centre is within $b+h$ of the point. Its displacement projects nonnegatively towards one of the two centres, say the first. Its distance squared to that centre is then less than $f_b(t)^2+(b+h)^2=(t+b)^2$, a contradiction. All tests can use lower radii, since \eqref{eq:triple} persists and $f_b(v)>v+h$ means $v(b-h)>h(b+h)$.
+
+
+\subsection{Reducing the densities to one variable}
+Set $X=322K$ and $Y=322J$. Eliminating $S$ from \eqref{mi:counts} gives
+\[
+ (n-k)Y+(N-k)X\ge322-k,\qquad X,Y\ge0,\qquad X+Y\le1.
+\]
+Take $n\ge k$, increasing $n$ to $k$ if necessary. If $S\ge pK$,
+then $Y+(1+p)X\le1$. Substituting this upper bound for $Y$ shows
+that every feasible value of $X\in[0,1]$ must satisfy
+\begin{equation}\label{mi:scalar}
+                  322-n\le [N-n-p(n-k)]X. 
+\end{equation}
+Use $p=0$ initially. When $n>k$, each additional area inequality $aJ+wK\le c$ gives
+\begin{equation}\label{mi:area}
+      a(322-k)-322c(n-k)\ \le\ [a(N-k)-w(n-k)]X. 
+\end{equation}
+All $a$ are nonnegative. Each test just cuts an interval, with the direction of the cut determined by the sign on the right. The verifier uses integer cross-products, including when a coefficient vanishes.
+
+\subsubsection{Area inequalities}
+Use $2\rt\,R^2K\le1$ by the equal-disc packing bound. When $\forbid(R,R,b)$ holds, use $f_b(R)$ in place of $R$ by \eqref{eq:clearance}. The equal-radius test is equivalent to $R>4hb(b+h)/(b-h)^2$ by squaring \eqref{eq:triple}, which also implies $f_b(R)>R+h$.
+
+Apply \eqref{eq:florian} first to $r,R$. When both large--large
+and large--middle clearances hold, apply it also to $r,f_b(R)$,
+replacing $r$ by $f_b(r)$ if $\forbid(r,r,b)$ holds. A supplementary
+area inequality for ratios at least eight is proved in
+\S\ref{sec:collar}.
+\subsubsection{Counting sites at arbitrary real centres}
+Reduce a centre by grid symmetries to $0\le y\le x\le1/2$. Cover this triangle by closed squares of side $1/m$, including each whole square meeting its interior. In each square sort the squared distances of the grid sites to the square. The least $j$th value over all squares is a lower bound on the squared radius needed for $j$ sites. The lists use $m=128$ up to radius 14 and $m=64$ up to 100. For radius at most $A$ it suffices to use both coordinates from $-A$ through $A+1$. At least one disc must reach 322 sites by \eqref{mi:counts}. The $322$nd bound on the second list exceeds $10^2$, as used in the clearance argument.
+
+\subsubsection{Why the boundary count matters}
+Take $k=4$, $n=37$, $N=17{,}401$, $r^2=10$ and $R^2=5525$. With $p=0$, \eqref{mi:scalar} only requires $285\le 17{,}364 X$. The first row in Table~\ref{tab:owner} proves $p=13$, so the required inequality becomes
+\[
+     285\le 16{,}935 X\le \frac{16{,}935\cdot322}{2\rt\cdot5525}<284.917 .
+\]
+The last step uses the equal-disc area bound.
+
+
+\subsection{Which sites can have different owners?}
+An owner is a disc chosen to cover a site. Work about a circle of radius $T$ inside a large disc. Select sites at distances $T+t$ from its centre $O$, with $0<t<H$, strictly outside the actual large disc. Every possible owner is exterior to the inner circle. For this comparison let $b$ be the minimum radius among the owner types being compared. We require
+\begin{equation}\label{mi:height}
+                       2TH+H^2\le 2Tb. 
+\end{equation}
+For an owner of radius $a\ge b$ its centre distance $d$ lies in $[T+a,T+a+t]$. At site distance $\rho=T+t$ its angular deviation from the site ray is at most
+\[
+ \phi(d,a,\rho)=\arccos\frac{d^2+\rho^2-a^2}{2d\rho}.
+\]
+This decreases with $d$ and increases with $\rho$ in the range used, since $\rho^2\le d^2-a^2$. In particular the radial projection of the site to distance $T+H$ lies strictly inside the owner. The tangent value is
+\[
+ \Phi_a(t)=2\arcsin\sqrt{\frac{t(2a-t)}{4(T+a)(T+t)}} .
+\]
+It increases with $a$, so an upper class radius gives a valid deviation bound.
+
+\subsubsection{A lower bound for a change of owner}
+Suppose the next site, at height $t'$, has a distinct owner. Let $a,c$ now be the \emph{lower} class radii. The angular gap between site rays must be at least
+\begin{equation}\label{eq:switch}
+ \boxed{\quad 2\arcsin\sqrt{\frac{ac}{(T+a)(T+c)}}-\Phi_a(t)-\Phi_c(t').\quad} 
+\end{equation}
+In fact, for this inequality it suffices that $H<2\min(a,c)$ and
+$2TH+H^2\le4Tac/(a+c)$. First shrink the two owners internally to $a,c$ towards their respective sites, retaining those sites. At centre distances $d,e$ the minimum possible separating angle $\sigma$ occurs when the two centres are $a+c$ apart. The triangle inequality for angles bounds the site gap below by $\sigma-\phi(d,a,\rho)-\phi(e,c,T+t')$.
+
+This last expression is smallest at $d=T+a,\ e=T+c$. To prove it, differentiate in $d$ with $e$ fixed. The derivative is $(\cot\psi-\cot\gamma)/d$, where $\psi$ is the angle at the first centre in the triangle with sides $d,a,\rho$, and $\gamma$ the angle there in the triangle with sides $d,a+c,e$. The cosine rule gives $\psi\le\gamma$ exactly when
+\[
+ c d^2+a e^2-ac(a+c)-(a+c)\rho^2\ge0 .
+\]
+The left side is at least $4acT-(a+c)(2TH+H^2)\ge0$ by the stated condition, which follows from \eqref{mi:height} since $2ac/(a+c)\ge b$. The derivative in $e$ has the same sign by symmetry. Endpoints follow by continuity. Substituting the tangent distances proves \eqref{eq:switch}. In particular
+\begin{equation}\label{eq:deviation}
+ T\Phi_a(t)\le\sqrt{\frac{t(2a-t)}{1+a/T}} .
+\end{equation}
+Indeed $\arcsin z\le z/\sqrt{1-z^2}$, and the remaining denominator
+satisfies $(T+a)(T+t)-t(2a-t)/4\ge T(T+a)$.
+This upper bound on the tangent value applies for $0\le t\le2a$.
+For an actual owner and $t\le a$, $\phi$ decreases with $d$
+since $(T+t)^2\le (T+a)^2+a^2$. At greater heights one may instead
+use the full angular half-width $\arcsin(a/(T+a))$, since the centre
+is at distance at least $T+a$. Multiplication by $T$ bounds this by
+$a/\sqrt{1+2a/T}$, using the same arcsine inequality.
+
+
+\subsection{Counting distinct small discs}
+Table~\ref{tab:owner} gives $p$ with $S\ge pK$. In each row select sites as above. Their heights relative to the actual large disc are also less than $H$. A small owner is counted for at most two large discs. Indeed its centre is within $R+H+s<1.154R$ of each of their centres. Among three directions two would differ by at most $120^\circ$, giving a distance below $2R$ since $3(1.154)^2<4$. It therefore suffices to force $2p$ distinct small owners at each large disc.
+
+\subsubsection{When $s\ge1$}
+The rows verify $2f_b(R)>2R+H$ and the equal-radius clearance test with $b$ the row's lower small radius. Thus no other large disc can own a selected site. On the circle of radius $T+H$ each owner's interior cuts out a single arc. By \eqref{mi:height} the assigned rays meet these disjoint arcs in cyclic order. An owner occurs in only one cyclic run. Cutting the list at angle zero can add at most one run.
+
+Read the sites in angular order. For each possible last type and each budget of small-owner runs, store an upper bound on the owner's direction relative to the current ray. Use arc lengths on radius $T$. A new disc of type $j$ is allowed if a feasible previous type passes \eqref{eq:switch}, paying one run for a new small disc. Reset the upper bound to $T\Phi_{A_j}(t)$, where $A_j$ is the upper class radius. For the first site only the budget condition is needed. To keep the same disc subtract the ray gap from the previous bound and take the minimum with $T\Phi_{A_j}(t)$. Discard a bound below $-T\Phi_{A_j}(t)$. Keep the larger bound if both choices survive. In a same-disc step across a short gap the direction unwraps consistently, since the rays lie in one arc of width below $\pi$. The verifier checks that each successive gap in the linear list is below $\pi/2$.
+
+These rules retain every actual assignment by induction. The program excludes all budgets below $2p+1$, giving $2p$ distinct small discs after allowing for the cut.
+
+\subsubsection{When $s<1$}
+Use \eqref{eq:switch} only for two middle owners. Start a group afresh whenever they could differ. If the same-disc update fails, the group needs a non-middle owner. Record it and skip ahead by at least $\lfloor1.42\cdot8192\rfloor/8192$ in arc length, omitting two units at either end of the list. Thus sites from distinct recorded groups are more than $\sqrt2$ apart by the chord bound below and $T>57$. Their squared grid distance is an integer sum of two squares, hence at least 4. One disc of radius $s<1$ cannot serve two groups.
+
+At most six other large discs can hit the strip. Seven centres at distances in $[2R,2R+H]$ give a pair at squared distance at most $H^2+4(2R+H)^2\sin^2(\pi/7)<4R^2$. Each hits rays in an interval of length at most $2T\Phi_{R_{\rm hi}}(H)$, where $R_{\rm hi}$ is the box upper radius. The verifier subtracts six times the largest number of recorded groups any such cyclic interval can meet. At least 26 groups remain, proving $p=13$.
+
+
+\subsection{Verification of the boundary counts}
+Each row applies on the indicated ranges. The smallest-radius bands in the density check are left-closed and right-open, and $s<1$ is essential in the first row. The other displayed endpoints are safe inclusions. The file \texttt{rows.txt} uses thousandths for $s,r,H$.
+\begin{table}[htbp]
+\caption{Numbers of small discs required per large disc. The second line represents two separate site caps.}\label{tab:owner}
+\centering\small
+\begin{tabular}{@{}rcccrr@{}}
+\toprule
+$k$ & $R$ & $s$ enclosure & $r$ enclosure & $H$ & $p$\\\midrule
+4 & 58--75 & $[0,1)$ & 2.915--3.356 & 1.15 & 13\\
+5, 6 & 67--75 & 1--1.251 & 3.8--4.03 & .98 & 19\\
+7 & 63--75 & 1.25--1.409 & 3.8--4.611 & 1.22 & 30\\
+9 & 58--65 & 1.408--1.579 & 3.8--5.9 & 1.38 & 25\\
+9 & 65--70 & 1.408--1.579 & 3.8--5.9 & 1.38 & 37\\
+9 & 70--75 & 1.408--1.579 & 3.8--5.9 & 1.38 & 43\\
+12 & 51--60 & 1.578--1.835 & 3.8--7.438 & 1.54 & 29\\
+12 & 60--65 & 1.578--1.835 & 3.8--5.51 & 1.54 & 33\\
+12 & 60--65 & 1.578--1.835 & 5.4--7.438 & 1.54 & 38\\
+12 & 65--70 & 1.578--1.835 & 3.8--7.438 & 1.54 & 44\\
+12 & 70--75 & 1.578--1.835 & 3.8--5.61 & 1.54 & 43\\
+12 & 70--75 & 1.578--1.835 & 5.5--7.438 & 1.54 & 51\\
+14 & 49--60 & 1.834--2.058 & 3.8--5.502 & 1.78 & 25\\
+14 & 60--75 & 1.834--2.058 & 3.8--5.502 & 1.78 & 40\\
+16 & 51--75 & 2.057--2.165 & 3.8--4.611 & 1.90 & 26\\
+21 & 55--75 & 2.164--2.501 & 3.8--4.29 & 2.00 & 20\\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsubsection{How a box proves a continuum of cases}
+Cover the reduced centre triangle and the radius interval by cubes of side $d=1/4$, bisecting all coordinates as needed. Use the centre square's midpoint $O$ and $T=R_{\rm lo}-e$, where $e$ rounds $0.708d$ upwards in units $1/8192$. Since $e\ge d/\sqrt2$, the inner circle fits. Select only sites of distance strictly between $R_{\rm hi}+e$ and $T+H$ from $O$. Omitting any other sites is safe. The verifier checks \eqref{mi:height} separately in every cube, rounding $H$ down and the owner ranges outwards.
+
+For sites of radii $\rho,\nu$ and Euclidean distance $D$, their ray chord on radius $T$ has square $T^2[D^2-(\rho-\nu)^2]/(\rho\nu)$. Use the same cosine rule for the chords in \eqref{eq:switch}. For chord $w\le T/2$ the minor arc length lies between
+\[
+                  w\quad\text{and}\quad w+\frac{w^3}{6(4T^2-w^2)}
+\]
+by the positive arcsine series. For wider chords use a trivial upper bound of 900, exceeding the full circumference. The code adds lower gap bounds to separate groups and to bound how many fit in a neighbour's interval, counting the last-to-first gap as zero for this upper count. Conversely an arc of length $d\le\pi T$ has chord at least $d-d^3/(24T^2)$, applied at the minimum separation of the recorded groups. All square roots are corrected by integer comparisons. The 17 rows pass in 94,794 cubes.
+
+
+\subsection{Area near a large disc}\label{sec:collar}
+Here we verify the supplementary inequality used in \eqref{mi:area}. For packed radii $u,v$ with $A=v/u$,
+\begin{equation}\label{eq:collar}
+    2\rt\,u^2J+\pi(v^2+2cuv)K\le1,\qquad
+ c=\begin{cases}.110&A\ge12,\\ .080&8\le A<12.\end{cases} 
+\end{equation}
+Scale to $u=1$. Add unit discs until saturated on a sufficiently large period torus. Positive area ensures termination. Use the triangulation from Section~\ref{sec:setup}. Each face has a support disc tangent to its three vertex discs, disjoint from the interiors of packing discs, of radius $\rho\le1$. No vertex disc crosses the opposite edge. Co-supported faces can be triangulated using the same support disc. One may take the period arbitrarily large to avoid wraparound within a face.
+
+Charge a unit vertex of angle $\theta$ the area $W\theta/(2\pi)$ with $W=2\rt$, and a large vertex $(A^2+2cA)\theta/2$. In an equal-radius face of radius $a$ the circumradius is at most $a+1\le2a$. Each angle is at least $30^\circ$ by the sine rule, so the largest is between $60^\circ$ and $120^\circ$. The area is at least $\rt\,a^2$, enough for the charges, since $\pi(1+2c/A)/2<\rt$. For mixed faces we show the area also covers the charges. Summing full turns and dropping the added unit charges proves \eqref{eq:collar}.
+
+\subsubsection{One large vertex}
+Write $v_0=1/A$. Put the large centre at $(0,-A)$ and the support centre at $(0,\rho)$. The unit centres have parametrization
+\[
+  x_i=\frac{2(1+\rho)t_i}{1+t_i^2},\qquad
+  y_i=\rho+\frac{(1+\rho)(1-t_i^2)}{1+t_i^2}.
+\]
+Non-overlap gives $y_i\ge(A-\rho)/(A+\rho)\ge1-2v_0$ by expanding both distances. Thus $(y_i-\rho)/(1+\rho)\ge-1/(A+1)$, and $|t_i|\le5/4$ suffices. Order the points by $p_i=x_i/(1+v_0 y_i)$ and put $D=p_2-p_1\ge0$. The large angle $\theta$ is the difference of $\arctan(v_0p_i)$. Since $|p_i|\le2$, integrating the derivative gives
+\[
+ \frac{v_0D}{1+4v_0^2}\le\theta\le v_0D-
+ \frac{v_0^3D(p_1^2+p_1p_2+p_2^2)}{3(1+4v_0^2)}.
+\]
+Twice the area is $(A+y_1)x_2-(A+y_2)x_1$. Subtract $A^2\theta$ using the upper bound. Writing $\Delta$ for the face area, the result is at least
+\[
+  (2\Delta-AD)+
+  \frac{v_0D(p_1^2+p_1p_2+p_2^2)}{3(1+4v_0^2)}.
+\]
+Here $2\Delta-AD=D(y_1+y_2+v_0y_1y_2)$ by substitution. The remaining charge is at most $W(1-v_0D/(\pi(1+4v_0^2)))+2cD$. The routine \texttt{one\_large} in \texttt{collar.cpp} checks this comparison on the entire parameter box, discarding boxes proved to violate a distance or ordering constraint.
+
+
+
+\subsubsection{Two large vertices}
+Place the two large centres at $(\pm(A+g),0)$ and reflect so the unit centre $(x,y)$ has nonnegative coordinates. The support disc gives $0\le g\le1$ and $x\le2$. Indeed, the support centre lies on the perpendicular bisector of the two equal large discs and is within $1+\rho\le2$ of the unit centre. Hence $y\ge1$ by the opposite-edge property. Put $z=v_0 y^2$, $d_\pm=1+v_0(g\pm x)$. Squaring the lower distance $A+1$ to the nearer centre and upper distance $A+3$ to the farther gives
+\[
+ 2(1-g+x)+v_0(1-(g-x)^2)\le z
+ \le 2(3-g-x)+v_0(9-(g+x)^2)\le 6+9v_0<8.
+\]
+With $\phi_\pm=\arctan(v_0y/d_\pm)$ the required inequality is
+\[
+  2(A+g)y-(A^2+2cA-W/\pi)(\phi_++\phi_-)\ge W .
+\]
+Use $t-\arctan t\ge t^3 B(t^2)$ for $t\ge0$, with $B(w)=1/3-w/5+w^2/7-w^3/9$, by integrating the finite geometric expansion. Dividing the left side by $y$ and cancelling the linear terms gives a lower bound
+\[
+ \frac{2(1+v_0g)[2(g-c)+v_0(g^2-x^2+W/\pi)]}{d_+d_-}
+ +(1+2cv_0-Wv_0^2/\pi)z\sum_\pm\frac{B(v_0z/d_\pm^2)}{d_\pm^3}.
+\]
+Call this $B_0$. The routine \texttt{two\_large} verifies $B_0\ge0$ and either $B_0\ge W$ or $zB_0^2\ge v_0W^2$, sufficient since $y\ge1$ and $y^2=z/v_0$.
+
+\subsubsection{Interval verification}
+The program exhausts $0\le v_0\le1/8$ at $c=.080$ and $0\le v_0\le1/12$ at $c=.110$. In the first face type the other intervals are $[0,1]$ for $\rho$ and $[-5/4,5/4]$ for each $t_i$. In the second they are $[0,1]$, $[0,2]$, $[0,8]$ for $g,x,z$. Each operation encloses its range on a fixed-point grid of step $2^{-31}$, using signed floor and ceiling with 128-bit products. Inconclusive boxes are bisected in the widest relative coordinate. The depth limit causes failure if reached without a proof.
+
+The two verifications for $A\ge8$ use $1\,969\,375$ and $469$ boxes. For $A\ge12$ they use $3\,526\,511$ and $733$. In particular \eqref{eq:collar} holds simultaneously for both choices whenever $A\ge12$.
+
+
+\subsection{Exhaustion and conclusion}
+It remains to combine the site counts with the area and boundary
+inequalities. We describe the finite partition so that every change
+of cap, including a tie between distances, is accounted for.
+\subsubsection{From the count lists to intervals}
+Write $t_j$ for the $j$th squared-radius lower bound from the translated-disc count. At a given radius take the largest $j$ for which $t_j$ is at most the radius squared. This is a valid upper site count. Tied jumps are taken together, so sites on a disc boundary are included. The possible smallest-disc caps used are
+\[
+       4,5,6,7,9,12,14,16,21,24,28,32,37,41,44,48 .
+\]
+For each cap $k$ the upper endpoint is $\sqrt{t_{k+1}}$ rounded down to a thousandth, capped at $3.8$. The next band starts there. This only increases the cap earlier. The first upper endpoint is exactly 1.
+
+For the largest radius the verifier checks every jump $N\ge322$ through $R=75$, splitting at integer radii. If both smaller classes have cap at most $m=\max(k,28)$, use $322-m\le(N-m)X$ directly. Otherwise group consecutive middle caps $i,\ldots,j$ and use $n=j$ over $[t_i,t_{j+1})$ clipped to the list's squared-radius range. The right endpoint is included when enclosing the geometry, but at a jump the new cap applies. Bisect any unresolved block. Use the finer list below 14, with final right endpoint $14^2$, and the coarser one from 14 onwards. The lists run far enough to include every relevant site.
+
+\subsubsection{Safe rounding and replay}
+For each box decrease the two radii simultaneously to their lower endpoints, raising the lower endpoint of $R$ first to at least that of $r$. This preserves packing, so ratio tests in \eqref{eq:florian} and \eqref{eq:collar} concern these new radii. For \eqref{eq:clearance} use lower radii in thousandths, then round effective radii down. The density code uses $3.141592<\pi$ and $3.464101<2\rt$ and rounds area coefficients down. For \eqref{eq:florian} round the ratio down to a multiple of $1/4096$ and the result up to a millionth. At $z=x/(1+x)$ use the arcsine terms of degrees 1 through 21 plus $z^{23}/(1-z^2)$, a rational upper bound. The denominator square root is rounded down. The driver checks the constants by Machin's identity and integer squaring. A boundary row is used only when it contains the full box of original radii.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:minimum}]
+In the first computation of Section~\ref{sec:certificate},
+the density test makes $25\,967\,196$ comparisons. Of these,
+$159\,010$ use a boundary estimate. Every single-cap case is excluded
+either individually or in a larger block. Thus the necessary interval for
+$X$ is empty in every case, contradicting \eqref{mi:counts}.
+\end{proof}
+\endgroup
+\section{Six sites near a large disc}\label{sec:six}
+\begin{proposition}\label{prop:six}
+In an admissible covering containing a disc of radius $R\ge75$, some disc has radius less than $1.7$.
+\end{proposition}
+\begin{proof}
+Suppose all radii are at least $b=1.7$. Put $L=75$, $Q_0=6.18$, $h=.708$. With $u=1/L$, $v=1/Q_0$, $w=1/b$ one has
+\[
+  1/h>u+v+w+2\sqrt{uv+uw+vw}.
+\]
+By the enlarged-disc triple test \eqref{eq:triple}, an exterior grid site of height less than $2h$ above the large circle can have no owner of radius at least $Q_0$. Indeed the original discs enlarged by $h$ cover the plane. The enlarged owner meets the enlarged large circle in a proper arc. At its endpoint a third enlarged disc must meet both, since the rest of the circle is covered by the other enlarged discs. 
+
+We use \eqref{eq:switch}. For consecutive sites on a unit segment exterior to the circle, with respective height bounds $u_1\le u_2<b$, put
+\[
+ G(a;u_1,u_2)=
+ 2\sqrt{\frac{ab}{(1+a/L)(1+b/L)}}-
+ \sqrt{u_1(2a-u_1)}-\sqrt{u_2(2b-u_2)} .
+\]
+If $2Lu_2+u_2^2\le2Lb$, $a\ge b$ bounds the first owner's radius from below, and $G>1$, the owners coincide. Indeed each deviation term is bounded by the indicated square root by \eqref{eq:deviation}, and radial projection has speed at most one on this segment. For $n$ consecutive sites of one owner, if the midpoint of the ends has height at most $x<\min(b,(n-1)/2)$, an owner of radius $\rho$ has its centre at distance at least $\rho-x$ from the midpoint. Averaging squared distances to the ends gives $\rho^2\ge(\rho-x)^2+(n-1)^2/4$, so $\rho$ is at least
+\[
+ M(n,x)=\frac{(n-1)^2/4+x^2}{2x}.
+\]
+Let $t\in[0,1)$ be the depth of the highest grid row at or below the top. If $t>.601$, take six sites on the row above, centring their midpoint within $1/2$ of the vertical diameter. The heights are at most $.399+9/150=.459$ and $G(b;.459,.459)>1$. But $M(6,.399+1/600)>Q_0$.
+
+For $t\le.601$ take the first six sites strictly to the right of the chord on the row at depth $t$. The same choice works for the point chord at $t=0$. At offset at most $j$ from the right endpoint the height is at most $e_j=.1266j+j^2/150$, since $.1266^2>2(.601)/75$. All heights are below one. The table gives strict lower bounds in the last two columns, with the lower bound on the current radius in column two.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $a$ & $G(a;e_{n-1},e_n)$ & $M(n,e_{(n+1)/2})$\\\midrule
+2&1.700&1.730&.712\\
+3&1.700&1.249&1.926\\
+4&1.926&1.001&3.320\\
+5&3.320&1.233&4.767\\
+6&4.767&1.267&6.217\\\bottomrule
+\end{tabular}
+\end{center}
+Starting with $a=b$, the third column forces site $n$ to share the
+owner of its predecessors. The midpoint bound in the last column then
+increases the lower bound on that owner's radius whenever it exceeds
+the current one. The sixth step forces the radius to exceed $Q_0$.
+\end{proof}

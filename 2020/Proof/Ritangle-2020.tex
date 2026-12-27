@@ -1,0 +1,343 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,newpxtext,newpxmath}
+\usepackage[semibold]{sourcesanspro}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=24pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{graphicx,fancyhdr,microtype,booktabs,array}
+\usepackage[hidelinks,allbordercolors={0 0 0},pdfauthor={GPT-6.3 ASTRA},pdftitle={Four equal areas with the shortest cuts},pdfsubject={Ritangle 2020, Stage 3. Global minima for widths one and two}]{hyperref}
+\graphicspath{{figures/}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily RITANGLE 2020 \quad / \quad STAGE 3}
+\fancyhead[C]{\footnotesize\sffamily GPT-6.3 ASTRA}
+\fancyhead[R]{\footnotesize\sffamily RECTANGLE DIVISION}
+\renewcommand{\headrule}{\hbox to\headwidth{\leaders\hrule height .45pt\hfill}}
+\fancyfoot[L]{\footnotesize\sffamily Four equal areas with the shortest cuts}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .3pt minus .3pt}
+\newcommand{\pagehead}[2]{\clearpage\pdfbookmark[1]{#2}{sec#1}{\sffamily\bfseries\Large #1\quad #2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{#1}\enspace}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\Hone}{\mathcal H^1}
+\newcommand{\ar}{\operatorname{area}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ls}{L_{\rm sq}}
+\newcommand{\Lw}{L_{\rm wide}}
+\newcommand{\Cstar}{C_*}
+\newcommand{\fn}[1]{F_{#1}}
+\newcommand{\eol}{\hfill\(\square\)}
+\renewcommand{\baselinestretch}{1.015}\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{The two minima}{results}
+{\fontsize{24}{28}\selectfont\bfseries Four equal areas with the shortest cuts\par}
+For the unit square and the \(2\times1\) rectangle the minimum internal lengths are
+\[
+ \boxed{\Ls=\sqrt2+\sqrt{1+\pi/3-\sqrt3}}\qquad
+ \boxed{\Lw=1+\frac{\pi}{3}+\frac{\sqrt3}{2}}.
+\]
+Both are attained by four circular arcs and a straight connector. Each internal cut counts once. The outside walls are free.
+\fig{minimizers}
+\lead{The square.} Put \(b=1/\sqrt2,\ \theta=\pi/12,\ t=\sin\theta\) and \(k=\sqrt{1+\pi/3-\sqrt3}\).
+Let \(W\) be the intersection of the four closed unit discs centred at
+\((\pm b,0),(0,\pm b)\). In the first quadrant its curved boundary is
+\(x=\sqrt{1-y^2}-b\) for \(0\le y\le t\), together with its reflection in \(x=y\).
+Indeed \(\cos\theta=t+b\). The quadrant has area
+\[
+ 2\int_0^t(\sqrt{1-y^2}-b)\dd y-t^2=\theta-bt=k^2/4 .
+\]
+Scale this quadrant by \(1/k\) at the bottom left. Put a half-turned copy at the top right. Their tips are \((t/k,t/k)\) and \((1-t/k,1-t/k)\). They fit since \(1-b<k\), and are disjoint since the maximum of \(x+y\) on \(W\) is \(2t\) by convexity and symmetry, with \(k^2-4t^2=\pi/3-1>0\). Join the tips. Reflection in the diagonal bisects the remaining area. The length is
+\(4\theta/k+\sqrt2(1-2t/k)=\Ls\).
+
+\lead{The wide rectangle.} Write \(\Cstar=\pi/6+\sqrt3/4\). At height \(y\), the left cut has coordinate
+\[
+ x=f(y)=\tfrac12+\Cstar-\sqrt{1-\min(y,1-y)^2}.
+\]
+Use \(x=2-f(y)\) on the right and join the cuts at \(y=1/2\). Since
+\(2\int_0^{1/2}\sqrt{1-s^2}\dd s=\Cstar\), each end has area \(1/2\). Also \(0<f(y)<1\), so the middle splits into two connected halves of area \(1/2\). Each arc has radius one and angle \(\pi/6\). The total is \(4\pi/6+2-2f(1/2)=\Lw\).
+
+These are the constructions in the organisers' solutions [1]. The proof below applies to irregular cuts, including loops and extra slits. Sections 1--3 reduce the problem to a few types of graph. Section 4 proves the square bound and Sections 5--9 finish the wide rectangle.
+
+\pagehead{1}{From a closed cut set to a finite graph}
+Let \(R=[0,a]\times[0,1]\), with \(a=1\) or \(2\). Let \(K\subset R\) be closed with finite one-dimensional Hausdorff measure. Suppose \(R^\circ\setminus K\) has four connected components of area \(a/4\). Put \(S=K\cup\partial R\). It is compact and has zero area. The complement in the plane has five components, which we call faces. Mark one point in each of the four bounded faces.
+
+\lead{Claim.} There is a finite embedded graph \(G\subset S\), with rectifiable edges, containing \(\partial R\), with exactly the same four bounded face areas. Every edge belongs to a simple cycle. Its internal length \(L\) satisfies \(L\le\Hone(K\cap R^\circ)\).
+
+\lead{Separating two marks.} For arbitrarily small \(\delta>0\), cover \(S\) by finitely many open discs centred on it, of radii at most \(4\delta\) and with sum of radii bounded independently of \(\delta\). To see this, use a Hausdorff cover of diameters at most \(\delta\) and sum at most \(\Hone(S)+1\). Replace each nonempty covering set meeting \(S\) by an open disc about a point of its intersection with \(S\), increasing the diameter used as radius by positive amounts at most \(\delta\) with sum at most one. Take a finite subcover. At repeated centres keep the largest disc, then enlarge radii by factors less than two to avoid tangencies and triple intersections.
+
+The marks lie outside the closed discs for small \(\delta\). The boundary of the union consists of disjoint simple closed curves of circular arcs, of bounded total length. Some one curve separates the chosen marks. Otherwise the two marks would be in the same component off all the curves, by nesting of disjoint Jordan curves. That component is outside the union and would join the marks off \(S\).
+
+Parametrise these separating loops on \([0,1]\) at constant speed. They are uniformly Lipschitz and stay in a bounded set. A uniformly convergent subsequence gives a rectifiable loop in \(S\), with different winding numbers at the two marks. Indeed winding numbers are unchanged by sufficiently small uniform perturbations avoiding the marks.
+
+Minimise length among such loops in \(S\) with different indices. The same compactness argument and lower semicontinuity of length give a shortest one. Its length is positive. In constant-speed parametrisation, any repeated point other than the closing pair would split it into two shorter loops. By additivity at least one would still have different indices. Thus the loop is simple.
+
+\lead{Why the union is finite as a graph.} Start with \(\partial R\) and add one such Jordan curve for each of the six pairs. Every finite graph between \(\partial R\) and \(S\) has at most five faces. Each face is open, so contains a point outside \(S\) and hence a whole original face. A disjoint curve adds a cycle. If the next curve meets the graph, the components of its complement relative to the curve are open arcs with ends on the graph, possibly the same end twice. For any \(n\) such arcs, subdivide at the endpoints and add them. Each either joins two components or adds a face by Euler's formula. At most the original component count minus one can join components. The face bound therefore forces finitely many arcs.
+
+The resulting graph separates all marks and the exterior. Its five faces contain the original ones bijectively, differing only on a null set. The cycle and length assertions follow from the construction.\eol
+
+\pagehead{2}{Wall contacts and the list of possible trees}
+For a bounded face \(E\), write \(p(E)\) for its internal boundary length, and \(v(E)\) for the length on the two vertical walls. Edges are on cycles, so have different faces on their two sides. Thus \(\sum p(E)=2L\). We need only consider \(L\le\Ls\) or \(L\le\Lw\), respectively.
+
+\lead{Reflection.} For area \(A\) bounded by cuts of length \(p\) and free wall segments, ordinary planar isoperimetry gives
+\[
+ \begin{array}{c|ccc}
+ \text{allowed free walls}&\text{none}&\text{one}&\text{two adjacent}\\ \hline
+ p\text{ at least}&2\sqrt{\pi A}&\sqrt{2\pi A}&\sqrt{\pi A}
+ \end{array}
+\]
+by using one, two or four copies reflected in the allowed walls. Only positive-length contacts matter. These arguments work for unions of faces. Indeed, after reflection discard edges between copies of the marked region. The remaining boundary edges have even degree by cyclic order. Decompose them into edge-disjoint simple cycles. The marked area lies, up to the edges, inside the union of the cycle interiors by crossing parity from the exterior. Sum their area bounds \(\ell^2/(4\pi)\) and use \(\sum\ell^2\le(\sum\ell)^2\).
+
+\lead{Spanning a direction.} A face spans vertically if its projection fills \((0,1)\), and horizontally if its other projection fills \((0,a)\). A vertically spanning face satisfies \(p+v\ge2\), since almost every horizontal section meets its boundary at least twice. This follows by integrating intersection counts along rectifiable edges (the one-dimensional area formula). If it misses a vertical wall in length, \(p\ge1\). Interchanging directions gives \(p\ge a\) for a horizontal span missing a horizontal wall.
+
+For a face spanning both ways, each projection of the other open faces is covered by the corresponding projection of its internal boundary. A transversal through another face also meets this one and therefore meets its internal boundary. Let \(X,Y\) be the sums of the absolute variations of the two coordinates along its internal edges. They bound the lengths of these projections. The remaining area is at most their product, so \(XY\ge 3a/4\). By the triangle inequality applied to \((|\dd x|,|\dd y|)\), we have \(p^2\ge X^2+Y^2\ge2XY\ge3a/2\).
+
+\lead{Every face has a wall segment.} In the square each face has \(p\ge\sqrt\pi/2\) by the preceding bounds, with \(p\ge1\) for a span. A face without a wall segment would give \(2L\ge\sqrt\pi+3\sqrt\pi/2>2\Ls\).
+
+In the wide rectangle each face has \(p\ge1\), and a face without a vertical span has \(p\ge\sqrt{\pi/2}\). A face without a wall segment costs at least \(\sqrt{2\pi}\). If at most one of the other three spans vertically, their costs total at least \(1+2\sqrt{\pi/2}\). If two span vertically, call the third \(D\). The two cost at least \(4-(2-v(D))\) together. Now \(p(D)+v(D)\ge2\) for a vertical span and is at least \(\sqrt\pi\) otherwise by one reflection, counting both vertical walls as paid. Either way \(2L>2\Lw\).
+
+\pagehead{3}{The reduction to paths, Y shapes and four leaves}
+\lead{No internal cycle.} Remove the wall edges and discard isolated wall vertices. Any remaining cycle would enclose a face whose wall contacts lie among the finitely many points of that cycle on the walls. Its interior is in \(R^\circ\) by convexity. This contradicts the preceding section. Thus the internal edges form a forest. Split each wall vertex into a separate leaf for every incident internal edge. Different trees can share physical leaf locations. Two leaves of one tree cannot coincide, since that would give a cycle before splitting.
+
+Suppress interior degree-two vertices. Every remaining interior vertex has degree at least three, since each original edge was on a cycle. Each tree has at least two leaves and reaches the wall, so \(G\) is connected. If the leaf counts are \(k_i\) and there are \(m\) interior vertices, the internal edge count is \(m+\sum_i(k_i-1)\). Wall vertices and wall edges are equal in number. Euler's formula for five faces gives
+\[
+ \sum_i(k_i-1)=3,\qquad (k_i)=(2,2,2),\ (3,2)\ \text{or}\ (4).
+\]
+The identity \(\sum_{\rm interior}(\deg-2)=k_i-2\) gives the following possibilities. In the last two diagrams we call the tree an H, allowing a connector of length zero.
+\fig{trees}
+\lead{Counting areas from the wall.} Consider a single tree with \(j\) leaves together with the rectangle boundary. There are \(j\) bounded faces by Euler's formula. Each contains an original face of \(G\), hence has a wall segment. Each of the \(j\) open wall intervals between successive leaves borders just one face. This gives a bijection. The tree path between two leaves is a simple crosscut. A side of it containing \(q\) such wall intervals has area at least \(qa/4\), since each interval has its own face on that side. For \(j=4\) these areas are exact. With two junctions, the two arms at either junction terminate at consecutive leaves. Alternating pairs would force disjoint paths to cross. For a single junction pair consecutive leaves arbitrarily. A corner leaf may be assigned to either incident closed side throughout the argument.
+
+\lead{Paths.} A path between opposite walls costs at least their distance. Between adjacent walls use the corner area bound, and on a single wall use one reflection. Thus each separate path costs at least \(\sqrt\pi/2\) in the square or \(1\) in the wide case. Three such paths are too long.
+
+\lead{A square with a Y and a path.} Each of the three paths through the Y junction costs at least \(\sqrt\pi/2\) for the same reason. Each arm occurs twice in this sum, so the entire cut costs at least \(5\sqrt\pi/4>\Ls\).
+
+\lead{A square H with a repeated side.} Two consecutive leaves on the same wall give a face costing at least \(\sqrt{\pi/2}\). Some wall has no assigned leaf. Its relative interior belongs to a different wall interval, so the corresponding face spans that direction and costs at least one. Thus \(2L\ge\sqrt{\pi/2}+1+\sqrt\pi>2\Ls\). The square now requires exactly one leaf per side.
+
+\pagehead{4}{A sharp corner bound for either rectangle}
+The following estimate is the part of the square argument in [2] that we use. We verify it directly on a rectifiable path. Its dependence on the coordinates of a chosen point lets us pay for the connector between the two opposite corners.
+
+\lead{Corner estimate.} Work in coordinates based at a corner, with both axes pointing into the rectangle. A simple rectifiable path with distinct endpoints on the bottom and left walls, otherwise interior, cuts off area \(A\) at that corner. If its length is \(\ell\) and \(P=(x,y)\) is any point on it, then
+\begin{equation}
+ \ell\ \ge\ b(x+y)+k\sqrt A,\qquad b=1/\sqrt2.
+\end{equation}
+For a unit vector \(n\), let \(H(n)=\max_{w\in W} w\cdot n\), with \(W\) as on page 1. Both \(W+b e_1\) and \(W+b e_2\) lie in the unit disc, so
+\[
+ H(n)+bn_1\le1,\qquad H(n)+bn_2\le1.
+\]
+Orient the path from bottom to left, with the corner region to its left. The outward normal satisfies \(n\dd s=(\dd y,-\dd x)\). Integrate the first inequality up to \(P\) and the second after \(P\). The coordinate increments give
+\[
+ \ell\ \ge\ b(y+x)+\int_{\rm path}H(n)\dd s .
+\]
+
+Reflect the corner region in both axes. The four copies have total area \(4A\). Their weighted boundary integral is four times the path integral since the seams cancel and \(W\) is invariant under both reflections. The planar Wulff inequality [3] gives for the union \(E\)
+\[
+ 4\int_{\rm path}H(n)\dd s
+ \ \ge\ 2\sqrt{|W|\,|E|}=4k\sqrt A.
+\]
+Here the inequality uses the interior of \(W\), with the same support function and area. It applies to rectifiable Jordan domains by Green's formula [4], which identifies their distributional boundary with normal times arclength, up to sign. Adding the four domains cancels opposite normals on seams. A zero-length wall segment causes no change. This proves (1).
+
+\lead{One leaf on each wall.} The two pairs of incident arms cut off opposite corners. Reflect the rectangle if needed so that these are bottom left and top right. Write \(P,Q\) for their junctions, in ordinary coordinates. The arms at \(P\) contribute at least \(b(P_x+P_y)+k\sqrt{a/4}\). The arms at \(Q\) contribute at least \(b(a+1-Q_x-Q_y)+k\sqrt{a/4}\). The connector is at least its signed projection onto \((b,b)\). Adding gives
+\begin{equation}
+ L\ \ge\ (a+1)/\sqrt2+k\sqrt a .
+\end{equation}
+For \(a=1\) this is exactly \(\Ls\), completing the square proof. For \(a=2\) the bound is \(2.9152305\ldots>\Lw\). Even in the wide case this comparison matters, since the gap is just over two thousandths.\eol
+
+\pagehead{5}{The wide rectangle with a path and a Y}
+From here on \(a=2\). We will repeatedly bound the length of an arm running from a wall to a junction. Let \(s\) be the inward distance from the wall and \(z\) a signed coordinate parallel to it. Neither coordinate needs to be monotone.
+
+\lead{An integral estimate for an arm.} Write
+\[
+ F_p(h)=\int_0^h\sqrt{1-p^2s^2}\dd s,\quad
+ F=F_1,\quad C(h)=F(h)+F(1-h),\quad C(1/2)=\Cstar .
+\]
+If \(s=h\) at the junction and \(|ps|\le1\) everywhere along the arm, its length obeys
+\begin{equation}
+ \ell\ge p\int_{\rm wall}^{\rm junction}s\dd z+F_p(h).
+\end{equation}
+Indeed take the scalar product of \((\dd z,\dd s)\) with the unit vector
+\((ps,\sqrt{1-p^2s^2})\) and integrate. The second term has a primitive. The first is useful because the area formula for a rectifiable Jordan curve is
+\(\ar=\oint x\dd y=-\oint y\dd x\) in positive orientation [4].
+
+For example, let two arms go from bottom and top to \((x,h)\), cutting off area \(A\) on the left. Their integrals \(J_0=\int y\dd x,\ J_1=\int(1-y)\dd x\), each directed from its wall, satisfy \(A=x-J_0-J_1\) by integrating \(x\dd y\) up the path. Taking \(p=\pm1\) in (3) gives
+\begin{equation}
+ \ell_0+\ell_1\ge C(h)+|x-A|.
+\end{equation}
+The function \(C\) is concave and symmetric about \(1/2\), with minimum \(\pi/4\).
+
+\lead{The Y has length at most \(1.914\) if it competes.} Indeed the other path costs at least one. We rule out every placement of the three leaves.
+
+\textbf{Both vertical walls.} The path between them alone costs at least two.
+
+\textbf{Both horizontal walls and a vertical wall.} Assume the vertical wall is the left one. The two faces of the Y at that end have total area \(A\ge1\). Each has perimeter inside the rectangle at least \(\sqrt{\pi/2}\) by corner reflection. Subtracting each from the Y length shows the opposite arm is at most \(1.914-\sqrt{\pi/2}<2/3\). Thus the junction height \(h\) lies in \([1/3,2/3]\). Adding the third arm of length at least \(x\) to (4) gives at least \(A+C(h)\ge1+C(1/3)>1.94\).
+
+\textbf{Only the two horizontal walls.} Say two leaves are on the bottom. Their path encloses area \(A\ge1/2\) using only that wall. It costs at least \(\sqrt\pi\). It also costs at least \(A+2F(h)\), by using (3) with opposite horizontal directions on its two arms, so the signed integrals add to \(A\). Add at least \(1-h\) for the third arm. If \(h\le .8\), this gives at least \(\sqrt\pi+.2\). For \(h\ge .8\) use \(1.5-h+2F(h)\), whose minimum is at an endpoint by concavity and exceeds two.
+
+\textbf{One wall or two adjacent walls.} Order the leaves along these walls. The two successive gaps each enclose at least \(1/2\), and the gap from first to last encloses at least one, all with at most two adjacent free walls. Adding the three path bounds gives twice the Y length at least \(2\sqrt{\pi/2}+\sqrt\pi\). This finishes the Y cases.
+
+\pagehead{6}{Which four-leaf trees can compete?}
+Each face has area \(1/2\) and one wall interval. Assume \(L\le\Lw<2.914\).
+
+\lead{A missing horizontal wall.} If no leaf is assigned to the bottom, the face along it spans horizontally and costs at least two, unless it also has a top segment. Then the remaining wall interval lies on at most two adjacent walls, so the complementary area \(3/2\) gives the stronger bound \(\sqrt{3\pi/2}\). Some wall has two consecutive leaves, giving another face of cost at least \(\sqrt\pi\). Each remaining face has at most two adjacent free walls or spans horizontally without a bottom segment. Thus \(2L\ge 2+\sqrt\pi+2\sqrt{\pi/2}>2\Lw\).
+
+\lead{Both horizontal walls present.} In the order top, bottom, right, left, the counts up to reflections are
+\[
+ (1,1,1,1),\quad (1,1,2,0),\quad (3,1,0,0),\quad (2,1,1,0),\quad (2,2,0,0).
+\]
+Equation (2) covers the first. The drawings show the last three orders.
+\par\centerline{\includegraphics[width=.86\linewidth]{cases.pdf}}\par
+\lead{Two leaves on the right.} In the second case let their arm lengths be \(b_1,b_2\). The paired faces are either the two right corners or the left end and the right cap. Hence the connector has length
+\(e\le L-\min\{2\sqrt{\pi/2},1+\sqrt\pi\}<.408\).
+Follow either right leaf to its first meeting \((x,h)\) with the top-to-bottom path. This branch costs at least \(2-x\) and omits the other right arm \(b_j\). The path cuts off \(1/2\) on the left. Split it at that meeting point and use (4) to get
+\[
+ L\ge C(h)+x-\tfrac12+(2-x)+b_j\ge \pi/4+1.5+b_j .
+\]
+Thus both arms cost less than \(.629\). The right cap has internal perimeter at most \(b_1+b_2+e<1.666<\sqrt\pi\), impossible.
+
+\lead{Three leaves above.} Label the top leaves \(A,B,C\) in order and the bottom one \(D\). One junction pairs two top leaves, costing at least \(\sqrt\pi\). The other pairs top and bottom at cost at least one. Thus the connector length \(e\le L-\sqrt\pi-1<.142\). But the \(AC\) path cuts off area one on the top, costing at least \(\sqrt{2\pi}\), and the \(BD\) path costs at least one. Together these two paths use all arms and twice the connector. This gives \(L+e\ge\sqrt{2\pi}+1\), impossible.
+
+\lead{One leaf on a vertical wall.} Take it on the right with two top leaves and one bottom leaf. The faces in order are the left end \(A\), the top face \(B\), the top right corner \(C\) and the bottom right corner \(D\). If \(B,D\) are the faces bounded by the separate pairs of arms, then \(L\ge\sqrt\pi+\sqrt{\pi/2}>2.914\). The other pairing is treated in Section 7.
+
+\lead{Two leaves above and two below.} If the two top leaves pair together, so do the two bottom ones and \(L\ge2\sqrt\pi\). Otherwise the left and right ends are the paired faces, treated in Sections 8 and 9. All these arguments include a zero connector.
+
+\pagehead{7}{The asymmetric four-leaf tree}
+\fig{asymmetric}
+Write \(P=(x,1-u),\ Q=(2-w,1-v)\). First we locate \(u,w\). Since the perimeter of \(B\) is at least \(\sqrt\pi\), the two remaining arms give
+\(1-u+w\le L-\sqrt\pi<1.142\).
+The arms of \(A\) satisfy (4) with area \(1/2\). Add the projection \(2-w-x\) of the connector and the corner bound for \(C\). Then
+\[
+ w\ge 1.5+C(u)+\sqrt{\pi/2}-L>.62
+\]
+by \(C(u)\ge\pi/4\). Hence \(u>.478\). If \(u\le.62\), then \(C(u)\ge C(.62)>.948\), forcing \(w>.787\), while \(w<u+.142\le.762\). We have shown
+\[
+ .62\le u\le1,\quad .62\le w\le1.15,\quad 0\le v\le1 .
+\]
+\lead{Use the three areas.} With arms directed inwards from the walls put
+\[
+ J_{AD}=\int_{AD}y\dd x,\quad J_{AB}=\int_{AB}(1-y)\dd x,\quad
+ J_{BC}=\int_{BC}(1-y)\dd x,\quad J_{CD}=\int_{CD}(2-x)\dd y .
+\]
+Let \(J=\int_P^Q(1-y)\dd x\) on the connector. Green's formula on \(A,B,C\), respectively, gives
+\[
+ x-\tfrac12=J_{AD}+J_{AB},\quad \tfrac12=J_{AB}+J-J_{BC},\quad
+ \tfrac12-wv=J_{BC}+J_{CD}.
+\]
+Multiply these identities by \(.6,.4,.5\) respectively and add \(.6(2-w-x)\) on both sides. The four arm coefficients are \(.6,1,.1,.5\), so (3) applies throughout. The connector term is \(\int_P^Q(.6+.4(1-y))\dd x\). Its length also pays \(G(u)-G(v)\), by taking the other component of the unit vector positive in the \(y\) direction, where
+\(G(t)=\int_0^t\sqrt{1-(.6+.4s)^2}\dd s\).
+Consequently \(L\ge A_0(u)+B_0(w,v)\), where
+\[
+ \begin{aligned}
+ A_0(u)&=F_{.6}(1-u)+F(u)+G(u),\\
+ B_0(w,v)&=1.35-.6w+F_{.5}(w)+F_{.1}(v)-wv/2-G(v).
+ \end{aligned}
+\]
+\lead{A two-point check.} The first expression is concave with endpoint values above \(1.3769,1.3445\), respectively. The second is concave in \(w\), so take \(w=.62,1.15\). It is convex in \(v\), since \(-G''\ge.3\) and \(F_{.1}''>-.011\) in the interior. At those two \(w\)'s use tangents at \(v=.3107,.7664\), respectively. Values exceed \(1.5698,1.5752\) and both slopes have magnitude below \(.00003\) (Section 10). Each tangent loses at most \(.00003\) on \([0,1]\). Thus \(L>1.3445+1.5698-.00003>2.914\).\eol
+
+\pagehead{8}{Opposite ends and a free connector}
+\fig{opposite}
+\lead{Why the heights matter.} For the last tree, the natural length bound from (3) is exact when both junctions have height \(1/2\) and the connector is straight. Moving the junctions introduces an error. We first bound this error and then recover it using the two individual middle areas.
+
+There remain two arms from each horizontal wall, paired at the left and right ends. The arms may bend back, and the connector may curve. Write \(P=(x_1,h_1)\), \(Q=(x_2,h_2)\), with \(P\) incident to the left end. Set
+\[
+ d=x_2-x_1,\qquad \Delta=h_1-h_2,\qquad
+ H=(h_1+h_2)/2=1/2+m,\qquad r=\sqrt{d^2+\Delta^2}.
+\]
+Reflect top to bottom to ensure \(m\ge0\). Write \(c\) for the connector length and
+\(S=\int_P^Q y\dd x-dH\) for its signed area relative to its straight chord.
+
+\lead{Area identities.} Orient the four arms from wall to junction and use horizontal coordinate \(z=x\) on the left, \(z=2-x\) on the right. Let \(J_B\) be the sum of the bottom integrals \(\int y\dd z\) and \(J_T\) the sum of the top integrals \(\int(1-y)\dd z\). Integrating around \(B,T\), each of area \(1/2\), gives
+\begin{equation}
+ J_B=\tfrac12-dH-S,\qquad J_T=\tfrac12-d(1-H)+S .
+\end{equation}
+For instance, the chain forming the upper boundary of \(B\) goes up the left arm, along the connector, then backwards down the right arm. Its integral of \(y\dd x\) is \(1/2\).
+
+\lead{First use the same weight on all arms.} Both \(B,T\) have internal perimeter at least \(\sqrt\pi\). Hence either pair of bottom or top arms has total length at most \(L-\sqrt\pi<1.141\). Also \(c\ge2\sqrt\pi-L>.63\) and \(c\le L-2<.914\) since both ends span vertically. Thus \(1+2m\le1.141\), so \(m<.071\).
+
+Use (3) with \(p=1\) and (5). This gives \(L\ge1+c-d+C(h_1)+C(h_2)\). The possible loss in \(C\) is quadratic,
+\begin{equation}
+ 0\le \Cstar-C(h)\le .69(h-1/2)^2\qquad(0\le h\le1).
+\end{equation}
+Indeed \(-C''(h)=f(h)+f(1-h)\), with \(f(t)=t/\sqrt{1-t^2}\) convex. The sum increases away from the midpoint. For \(s>0\) the loss divided by \(s^2\) at \(h=1/2+s\) is \(\int_0^1(1-t)[-C''(1/2+ts)]\dd t\). It is maximal in the limit at the endpoint, giving \(4(\Cstar-\pi/4)<.69\).
+
+\pagehead{9}{Controlling tilt, curvature and mean height}
+\lead{A bound on all four arms.} Since \(L\le\Lw=1+2\Cstar\), (6) and the preceding bound for \(L\) imply
+\[
+ .547\Delta^2\le\frac{\Delta^2}{2c}\le r-d\le c-d
+ \le 1.38m^2+.345\Delta^2 .
+\]
+Here \(\Delta^2=(r-d)(r+d)\) and \(r+d\le2c\). With \(m<.071\), this gives \(|\Delta|<.187,\ c-d<.020\), hence \(d>.61\). Moreover no arm goes further than \(.665\) from its starting wall. If one reaches distance \(s\) and ends at distance \(t_1\), its length is at least \(2s-t_1\). The companion from that wall has length at least \(t_2\) with \(|t_1-t_2|=|\Delta|\). Thus \(2s\le1.141+.187\).
+
+\lead{The area due to curvature.} Parametrise the connector by arclength \(s\in[0,c]\) in rotated coordinates \((X,Z)\) along and normal to its chord, starting at \((0,0)\) and ending at \((r,0)\). The signed area integral around a closed curve is invariant under rotations and translations, by integration by parts. Therefore
+\[
+ |S|=\left|\int_0^c ZX'\dd s\right|\le\int_0^c|Z|\dd s
+ \le\sqrt{\frac{c^3}{12}\int_0^c Z'^2\dd s}
+ \le\sqrt{\frac{c^3}{6}(c-r)}.
+\]
+The middle inequality integrates \(|Z|\) by parts against \(s-c/2\) and applies Cauchy--Schwarz. The last uses \(Z'^2=1-X'^2\le2(1-X')\). Completing the square yields
+\begin{equation}
+ c-r+2mS\ \ge\ -c^3m^2/6\ \ge\ -.13m^2 .
+\end{equation}
+
+\lead{Now change the weights.} Apply (3) with \(p=1-m\) below and \(p=1+m\) above. This is valid since \(1.071\cdot.665<1\). Compared to the first estimate, (5) gains \(m(J_T-J_B)=2dm^2+2mS\). For the other terms write \(U(h)=\int_0^h t^2/\sqrt{1-t^2}\dd t\). At \(p=1\) the derivative of \(F_p(h)\) is \(-U(h)\), and throughout the change
+\[
+ \left|\partial_p^2 F_p(h)\right|
+ =\int_0^h\frac{t^2\dd t}{(1-p^2t^2)^{3/2}}
+ \le\frac{.665^3}{3(1-(1.071\cdot.665)^2)^{3/2}}<.29 .
+\]
+The quadratic remainder for each arm is bounded in magnitude by \(.29m^2/2\). Taylor's formula therefore gives a gain from the four \(F_p\) terms of at least
+\[
+ m\sum_{i=1}^2 [U(h_i)-U(1-h_i)]-.58m^2.
+\]
+Pair \(h_1\) with \(1-h_2\) and \(h_2\) with \(1-h_1\). These intervals have length \(2m\), centred at \(1/2\pm\Delta/2\). Since \(U'(t)=t^2/\sqrt{1-t^2}\) is convex, their combined integral of \(U'\) is at least \(4mU'(1/2)\) by Jensen's inequality, with \(4U'(1/2)>1.15\).
+
+Combining these gains with (6), (7), \(d>.60\) and \(r-d\ge.547\Delta^2\) gives
+\[
+ L-\Lw\ \ge\
+ (1.20+1.15-.58-.13-1.38)m^2+(.547-.345)\Delta^2\ \ge\ 0 .
+\]
+This proves the last lower bound and completes both minimisations.\eol
+
+
+
+\pagehead{10}{Checking the constants and the square argument}
+\lead{How to check the numerical margins.} All finite decimals used as bounds are exact rationals. One can use \(F(t)=(t\sqrt{1-t^2}+\arcsin t)/2\), \(F_p(t)=F(pt)/p\) for \(p>0\), and \(G(t)=[F(.6+.4t)-F(.6)]/.4\). Alternatively the accompanying \texttt{check.py} verifies the following bounds by integer arithmetic.
+\[
+ \begin{array}{ll}
+ C(1/3)>.940 & F(.8)>.700\\
+ C(.62)>.948 & 4(\Cstar-\pi/4)<.69\\
+ A_0(.62)>1.3769 & A_0(1)>1.3445
+ \end{array}
+ \qquad
+ \begin{array}{cccc}
+ w&v&B_0(w,v)&|\partial_v B_0|\\ \hline
+ .62 & .3107 & >1.5698 & <.00003\\
+ 1.15 & .7664 & >1.5752 & <.00003
+ \end{array}
+\]
+For the last column the exact derivative is
+\(\sqrt{1-.01v^2}-w/2-\sqrt{1-(.6+.4v)^2}\).
+For each integral on \([0,t]\) sum the right endpoints of \(N=200000\) equal subintervals, rounding each square root down to a multiple of \(10^{-9}\). The integrands decrease from at most one to at least zero. The upper and lower endpoint sums therefore differ by at most \(t/N\), and rounding loses at most \(t\,10^{-9}\). This proves a lower and an upper bound without an assumption about floating-point accuracy.
+
+The script also bounds \(\pi\) by the alternating arctangent series in Machin's identity, checks the small margins in Sections 8 and 9, and verifies rounding. In particular
+\[
+ 1.97559 < \Ls < 1.97560,\qquad
+ 2.91322 < \Lw < 2.91323 .
+\]
+Thus the two integer arguments in the supplied \texttt{FinalQuestion} are \(19756\) and \(29132\). The program checks numerical inequalities only. The geometric argument is given above.
+
+\lead{Scope of the check on [2].} That draft doubles the square side and uses total perimeter as its headline objective. On the unit square that objective is \(4+2L\) for the model partition. Its conversion gives exactly \(\sqrt2+k\) for internal length. The key point in its sharp bound is that only one of two opposite pairs of faces needs the extra weighted perimeter. Our two pairs of arms have disjoint interiors, so the extra terms in (1) never charge the same arc twice. Section 4 checks the support function, the reflection factor and the signed projection explicitly. Sections 1--3 supply the topological hypotheses directly from the problem. No assertion about uniqueness or arbitrary disconnected measurable pieces is needed here.
+
+\lead{References}\par
+{\small
+[1] MEI, \href{https://mei.org.uk/resource/ritangle-2020/}{Ritangle 2020}, \href{https://meirezblobs.blob.core.windows.net/99c6478c-3d61-4d28-ef4d-08db94026dc7/2f8c70dcb1c0df7dd4b72ba05fd5b15c.pdf\#page=53}{answers, Stage 3, pp.\ 53--59}. The proposed constructions and their lengths.
+
+[2] aishvar, \href{https://github.com/aishvar/square-partition/blob/main/source/square-partition.tex}{The least perimeter of four equal-area regions in a square}, revision 3, research draft, especially the construction and Section 1.
+
+[3] A. Figalli, F. Maggi and A. Pratelli, \href{https://people.math.ethz.ch/~afigalli/papers-pdf/A-mass-transportation-approach-to-quantitative-isoperimetric-inequalities.pdf}{A mass transportation approach to quantitative isoperimetric inequalities}, Theorem 2.3, \emph{Inventiones Mathematicae} 182 (2010), 167--211.
+
+[4] J. Cuf\'i and J. Verdera, \href{https://arxiv.org/abs/1306.6832}{A general form of Green Formula and Cauchy Integral Theorem}, arXiv:1306.6832. We use the formula for rectifiable Jordan curves with smooth integrands.
+}
+\end{document}

@@ -1,0 +1,14 @@
+PASS one-disc rates, area exclusions and Q > 0.85 where used
+PASS one-disc bounds, ratio and preliminary middle-radius exclusions
+PASS straight rows and clearance inputs 28 choices
+PASS eight-arc count below r^2 = 9.5
+PASS interior triangles 84 intervals, 34 edge projections, 50 joint rows
+PASS analytic angle bound, 24205132 joint tests, 1515358 column queries
+PASS density comparisons for k = 6 up to R = 235
+PASS density comparisons for k = 4 up to R = 460
+PASS density comparisons for k = 4 up to R = 110
+PASS density comparisons for k = 5 up to R = 235
+PASS density comparisons for k = 6 up to R = 190
+PASS density comparisons for k = 7 up to R = 135
+PASS density comparisons for k = 9 up to R = 95
+PASS analytic reduction: 110 < R < 460, s < 1, 25/2 <= r^2 < 196

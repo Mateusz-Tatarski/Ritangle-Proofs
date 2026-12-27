@@ -1,0 +1,4 @@
+PASS half-integer centres, 13 hand-proved intervals, 581/64 <= q <= 594/64
+PASS interior triangles 789 intervals, 413 edge projections, 363 joint rows
+PASS analytic angle bound, 124178765 joint tests, 13261423 column queries
+PASS shared 02a and 05 bound, 1916 direct intervals and 789 weighted rows

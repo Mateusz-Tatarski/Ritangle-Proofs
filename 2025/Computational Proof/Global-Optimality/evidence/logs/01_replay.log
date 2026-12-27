@@ -1,0 +1,58 @@
+PASS grid 128 radius 14 caps 623
+PASS grid 64 radius 100 caps 31440
+PASS ratio >= 8 collar 80/1000, 1 large, 1969375 boxes
+PASS ratio >= 8 collar 80/1000, 2 large, 469 boxes
+PASS ratio >= 12 collar 110/1000, 1 large, 3526511 boxes
+PASS ratio >= 12 collar 110/1000, 2 large, 733 boxes
+PASS boundary k=4 R=58..75 r=2915..3356 p=13 boxes 7450
+PASS boundary k=5 R=67..75 r=3800..4030 p=19 boxes 736
+PASS boundary k=6 R=67..75 r=3800..4030 p=19 boxes 736
+PASS boundary k=7 R=63..75 r=3800..4611 p=30 boxes 4888
+PASS boundary k=9 R=58..65 r=3800..5900 p=25 boxes 2040
+PASS boundary k=9 R=65..70 r=3800..5900 p=37 boxes 12340
+PASS boundary k=9 R=70..75 r=3800..5900 p=43 boxes 19154
+PASS boundary k=12 R=51..60 r=3800..7438 p=29 boxes 9284
+PASS boundary k=12 R=60..65 r=3800..5510 p=33 boxes 3464
+PASS boundary k=12 R=60..65 r=5400..7438 p=38 boxes 2876
+PASS boundary k=12 R=65..70 r=3800..7438 p=44 boxes 12186
+PASS boundary k=12 R=70..75 r=3800..5610 p=43 boxes 4928
+PASS boundary k=12 R=70..75 r=5500..7438 p=51 boxes 3340
+PASS boundary k=14 R=49..60 r=3800..5502 p=25 boxes 2654
+PASS boundary k=14 R=60..75 r=3800..5502 p=40 boxes 6296
+PASS boundary k=16 R=51..75 r=3800..4611 p=26 boxes 2056
+PASS boundary k=21 R=55..75 r=3800..4290 p=20 boxes 366
+PASS boundary total 94794
+k 4 s 0-1000 boxes 3407601 boundary 7989 open 0
+k 5 s 1000-1118 boxes 3434634 boundary 40 open 0
+k 6 s 1118-1250 boxes 3356155 boundary 881 open 0
+k 7 s 1250-1408 boxes 3205027 boundary 6569 open 0
+k 9 s 1408-1578 boxes 2908815 boundary 23620 open 0
+k 12 s 1578-1834 boxes 2258071 boundary 39243 open 0
+k 14 s 1834-2057 boxes 1736429 boundary 40717 open 0
+k 16 s 2057-2164 boxes 1323090 boundary 23617 open 0
+k 21 s 2164-2500 boxes 1291996 boundary 16334 open 0
+k 24 s 2500-2688 boxes 963970 boundary 0 open 0
+k 28 s 2688-2910 boxes 959287 boundary 0 open 0
+k 32 s 2910-3097 boxes 929684 boundary 0 open 0
+k 37 s 3097-3354 boxes 63829 boundary 0 open 0
+k 41 s 3354-3535 boxes 43438 boundary 0 open 0
+k 44 s 3535-3605 boxes 42585 boundary 0 open 0
+k 48 s 3605-3800 boxes 42585 boundary 0 open 0
+4 58 2915 uses 7989
+5 67 3800 uses 40
+6 67 3800 uses 881
+7 63 3800 uses 6569
+9 58 3800 uses 6563
+9 65 3800 uses 7827
+9 70 3800 uses 9230
+12 51 3800 uses 9324
+12 60 3800 uses 9117
+12 60 5400 uses 2881
+12 65 3800 uses 8690
+12 70 3800 uses 7385
+12 70 5500 uses 1846
+14 49 3800 uses 11091
+14 60 3800 uses 29626
+16 51 3800 uses 23617
+21 55 3800 uses 16334
+PASS  P >= 322 implies R > 75

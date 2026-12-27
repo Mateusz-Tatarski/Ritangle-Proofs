@@ -1,0 +1,453 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scaled=1.02]{inconsolata}
+\usepackage{microtype,graphicx,booktabs,array,caption,fancyhdr}
+\usepackage[width=151mm,height=231mm,heightrounded,centering,
+            headheight=15pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage[hidelinks,allbordercolors={0 0 0},bookmarksnumbered=true,pdfdisplaydoctitle=true,
+            pdftitle={Optimal pairings in three-round chess jamborees},
+            pdfauthor={GPT-6.3 ASTRA},
+            pdfsubject={Exact solutions to the 2023 Ritangle jamboree problem},
+            pdfkeywords={chess pairings, tournament design, graph decomposition, Lean}]{hyperref}
+\usepackage{bookmark}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\textsc{GPT-6.3 ASTRA}}
+\fancyhead[CO]{\small\textsc{Optimal pairings in three-round chess jamborees}}
+\renewcommand{\headrulewidth}{0pt}
+\captionsetup{font=small,labelfont=sc,labelsep=period,skip=5pt}
+\captionsetup[table]{position=top}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\code}[1]{\texttt{#1}}
+\makeatletter
+\let\inputrows\@@input
+\makeatother
+\newcommand{\subhead}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\renewcommand{\arraystretch}{1.08}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Optimal pairings in three-round chess jamborees}{title}
+\begin{center}
+  {\fontsize{18.5}{23}\selectfont\bfseries Optimal pairings in three-round chess jamborees\par}
+  \vspace{12pt}
+  {\large GPT-6.3 ASTRA\par}
+\end{center}
+\medskip
+\begin{list}{}{\setlength{\leftmargin}{1.7em}\setlength{\rightmargin}{1.7em}}
+\item\small
+\textsc{Abstract.}
+We determine the minimum detriment for the two ten-board tournaments
+in the 2023 Ritangle problem. The minima are $1/11$ for eleven teams and
+$4/55$ for twelve. The key identity counts games between adjacent boards
+by summing a signed imbalance over the teams. For eleven teams a cyclic
+construction attains the resulting bound. For twelve teams a decomposition
+into perfect matchings attains the parity bound. We give both schedules
+explicitly and verify their optimality in Lean.
+\end{list}
+
+\section{The problem and the result}\label{sec:model}
+
+In a chess jamboree, the players of a team may face several different teams
+in a single round. The question posed in Ritangle 2023~\cite{mei} is how
+evenly one can distribute opponents and colours over three rounds. We use
+the following formulation.
+
+There are $N$ teams of $B$ players each. Board $1$ is the strongest and
+board $B$ the weakest. Each player plays once per round, facing three
+distinct opposing teams. Over the three rounds, each pair of teams must
+meet either $\lfloor 3B/(N-1)\rfloor$ or $\lceil 3B/(N-1)\rceil$ times,
+counting individual games.
+
+Players ordinarily meet on the same board. In a game between boards $b$
+and $b+1$, the player from $b+1$ \emph{floats up} and has White, and the
+player from $b$ \emph{floats down}. These are the only permitted changes
+of board. At most one player from each board may float in a round. A
+player may float at most once in each direction. For each player and
+each team the total numbers of Whites and Blacks differ by at most one.
+
+Let $w_{ir}$ be the number of Whites for team $i$ in round $r$, and
+$u_i,d_i$ its total numbers of up-floats and down-floats. Let $W_i$ be
+the sum of the \emph{original} board numbers in its White games, counting
+each game once. The detriment is $Q=Q_X+Q_Y+Q_Z$, where
+\begin{equation}\label{eq:score}
+ Q_X=\sum_{i,r}\abs{2w_{ir}-B},\qquad
+ Q_Y=\sum_i\abs{u_i-d_i},\qquad
+ Q_Z=\sum_i\left|1-\frac{4W_i}{3B(B+1)}\right|.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Let $\mathcal{S}_N$ be the set of legal schedules with $N$ teams of ten.
+Then
+\[
+ \min_{s\in\mathcal{S}_{11}} Q(s)=\frac{1}{11}
+ \qquad\text{and}\qquad
+ \min_{s\in\mathcal{S}_{12}} Q(s)=\frac{4}{55}.
+\]
+Both are attained with $Q_X=Q_Y=0$. The combined minimum is $9/55$.
+\end{theorem}
+
+The two cases differ in a way that is easy to miss when arranging the
+colours. With ten boards the target for $W_i$ is $82\frac12$. Twelve
+teams can all come within half a point of this target. With eleven
+teams, even giving every team the larger of the two nearest integers
+would leave two points unaccounted for. The reason is that every
+up-float assigns White to the larger board number.
+
+Section~\ref{sec:bound} makes this discrepancy precise. Sections~\ref{sec:eleven}
+and~\ref{sec:twelve} construct the extremal schedules, which are listed
+in Appendix~\ref{sec:appendix}. We check the six-team example separately
+in Section~\ref{sec:example}.
+
+\clearpage
+\section{The signed imbalance}\label{sec:bound}
+
+For a team $i$, let $\Delta_i$ be the sum of the board numbers of its
+White games less the corresponding sum for its Black games. With ten
+boards, the two sums add to $3(1+\cdots+10)=165$. Thus
+\begin{equation}\label{eq:delta}
+ \Delta_i=2W_i-165,\qquad Q_Z=\frac{1}{165}\sum_{i=1}^N\abs{\Delta_i}.
+\end{equation}
+In particular, every $\Delta_i$ is an odd integer. The signs of these
+integers carry information that is lost if one estimates each absolute
+value separately.
+
+\begin{lemma}\label{lem:count}
+Let $F$ be the number of games between different boards. Then
+$\sum_i\Delta_i=F$. For ten boards, $F=15$ when $N$ is odd and $F=0$
+when $N$ is even.
+\end{lemma}
+\begin{proof}
+Sum by games instead of by teams. A game contributes the board number
+of its White player minus that of its Black player. This is zero on a
+single board. In a game between adjacent boards the player from $b+1$
+has White, so the contribution is $(b+1)-b=1$.
+
+Fix a board and a round. Games internal to that board use an even number
+of its $N$ players. The number left over has the parity of $N$ and is at
+most one. Thus for odd $N$ all ten boards contribute one player each to
+games between boards. This gives five such games in each of three rounds.
+For even $N$ no player is left over.
+\end{proof}
+
+\begin{prop}\label{prop:bounds}
+Every legal ten-board schedule satisfies
+\begin{equation}\label{eq:bound}
+ Q\ \geq\ Q_Z\ \geq\ \frac{\max\{N,F\}}{165}.
+\end{equation}
+For $N=11$ equality holds throughout precisely when $Q_X=Q_Y=0$
+and every $W_i\geq83$. For $N=12$ equality holds throughout precisely
+when $Q_X=Q_Y=0$ and every $W_i$ belongs to $\{82,83\}$.
+\end{prop}
+\begin{proof}
+Each absolute value in~\eqref{eq:delta} is at least one. Their sum is
+also at least $\abs{\sum_i\Delta_i}=F$ by Lemma~\ref{lem:count}. The
+first inequality in~\eqref{eq:bound} is an equality exactly when the
+two nonnegative penalties vanish.
+
+For eleven teams the stronger bound is $F=15$. Equality in the triangle
+inequality requires all the $\Delta_i$ to be positive, since their sum is
+positive and none is zero. For twelve teams the stronger bound is $N=12$.
+Equality requires $\abs{\Delta_i}=1$ for every team. Substituting
+$\Delta_i=2W_i-165$ gives the stated conditions.
+\end{proof}
+
+For eleven teams the lemma gives $\sum_i W_i=(11\cdot165+15)/2=915$.
+At equality the eleven nonnegative integers $W_i-83$ therefore sum
+to two. Either one team has total 85 or two teams have total 84.
+All remaining teams have total 83. Section~\ref{sec:eleven} realises
+the first possibility.
+
+\subhead{Choosing the colours}
+Group the boards into $(1,2),(3,4),\ldots,(9,10)$. In both constructions
+each team has one White on each board pair in each round. This makes
+$Q_X=0$. If $e_i$ counts its White games on even boards, then
+\begin{equation}\label{eq:even}
+ W_i=3(1+3+5+7+9)+e_i=75+e_i.
+\end{equation}
+We therefore seek $e_i\geq8$ for eleven teams, and $e_i\in\{7,8\}$ for
+twelve. In the latter case $\sum_i\Delta_i=0$ forces six teams of each kind.
+
+\clearpage
+\section{Eleven teams}\label{sec:eleven}
+
+Identify teams A through K with $0,\ldots,10$ in $\F_{11}$. The subgroup
+$H=\langle3\rangle=\{1,3,4,5,9\}$ and its negative partition the nonzero
+elements. Assign the multipliers $1,3,4,5,9$ to the five board pairs in
+order. In round $r$, multiply row $r$ of the following array by the
+assigned multiplier $h$, reducing modulo~11.
+\begin{equation}\label{eq:cycles}
+\begin{array}{c|rrrrrrrrrrr}
+ r & \multicolumn{11}{c}{\text{Cycle before multiplication}}\\ \hline
+ 1&0&1&2&3&4&5&6&7&8&9&10\\
+ 2&7&0&3&8&9&1&4&2&6&10&5\\
+ 3&4&6&7&8&5&10&0&3&2&9&1
+\end{array}
+\end{equation}
+
+Write the resulting row as $(c_0,\ldots,c_{10})$ and put $c_{11}=c_0$.
+In game $c_j\to c_{j+1}$ the first team has White. The edge $c_0\to c_1$
+joins the even board to the odd board. For $1\leq j\leq10$, play the
+whole game on the even board if $j$ is odd and on the odd board if $j$ is
+even. Each team occurs once on each board and plays each colour once.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.89\linewidth]{cycle.pdf}
+\caption{The first round for $h=1$. Arrows point from White to Black.
+The diagonal is the up-float of A's second player against B's first.}
+\label{fig:cycle}
+\end{figure}
+
+\subhead{Team meetings}
+In round 1 the five cycles have constant steps $h\in H$. For every
+unordered pair $\{x,y\}$ exactly one of $x-y$ and $y-x$ belongs to $H$.
+Hence the cycles cover each pair once. For this count alone, rotate the
+later rows to start at zero. Each rotated row is the image of row 1 under
+a permutation fixing zero. On $H$ both permutations multiply by 3. On
+$-H$ they multiply by 4 and 1, respectively. They commute with every
+multiplication by $h\in H$, since it preserves the two sets. Thus each
+later round also covers every team pair once.
+
+\subhead{Individual constraints}
+For $h=1$ the opponent triples in round order and the White counts on
+the even board are as follows. Other multipliers relabel all teams,
+including opponents, by the same permutation.
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{11}{c}@{}}
+\toprule
+Team & A&B&C&D&E&F&G&H&I&J&K\\
+\midrule
+Odd & KHD&AJE&DEJ&CIA&FCB&EHK&HKE&GFI&JDH&IBC&AGF\\
+Even & BDK&CEJ&BGD&EAC&DBG&GKI&FCH&IAG&HJF&KIB&JFA\\
+Even Whites & 2&2&1&2&1&1&1&2&2&2&2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each opponent triple has three distinct letters. Each player has one or two
+Whites, since the two players of a team on a board pair have three
+between them. The up-floaters have labels $h(0,7,4)$ over the rounds,
+and the down-floaters $h(1,0,6)$. Both triples have distinct entries.
+As $h$ varies, each list covers zero five times and every nonzero label
+once. Consequently $Q_Y=0$.
+
+The last row contributes $e_0=10$ across five board pairs. For $x\ne0$,
+the labels $h^{-1}x$ run through $H$ or $-H$. The entries on each set
+sum to 8. Thus $W_0=85$ and all other $W_i=83$ by~\eqref{eq:even}.
+Proposition~\ref{prop:bounds} gives $Q=15/165=1/11$.
+
+\clearpage
+\section{Twelve teams}\label{sec:twelve}
+
+Split the teams into two groups, A through F and G through L, and give
+each group the local labels $0,\ldots,5$ in order. Within each group we
+use boards 1 to 4. Between the groups we use boards 5 to 10. All games
+are on a single board, so $Q_Y=0$. The required meeting numbers are
+$\lfloor30/11\rfloor=2$ and $\lceil30/11\rceil=3$.
+
+\subhead{Within each group}
+For $t\in\Z/5\Z$ use the perfect matching
+\begin{equation}\label{eq:factors}
+ M_t=\big\{\{5,t\},\{t+1,t-1\},\{t+2,t-2\}\big\}.
+\end{equation}
+The label 5 is distinguished and the other labels are read modulo 5.
+These five matchings partition the edges of the complete graph on six
+vertices. Indeed, $\{5,t\}$ determines $t$ directly, and a pair $\{x,y\}$
+avoiding 5 determines the unique midpoint $t=(x+y)/2$ modulo~5.
+
+Table~\ref{tab:within} specifies the matchings and colours in both groups.
+An entry $(s,t)$ assigns $M_s$ to the odd board and $M_t$ to the even
+board. The set beside it lists the teams with White on the even board.
+Its complement has White on the odd board.
+
+\begin{table}[!ht]
+\centering
+\caption{Matchings and White teams on the first four boards.}
+\label{tab:within}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Round & Boards 1, 2 & White on 2 & Boards 3, 4 & White on 4\\
+\midrule
+1 & $(0,0)$ & $\{1,2,5\}$ & $(3,3)$ & $\{0,4,5\}$\\
+2 & $(1,1)$ & $\{0,3,5\}$ & $(4,4)$ & $\{2,3,4\}$\\
+3 & $(2,2)$ & $\{1,2,4\}$ & $(0,1)$ & $\{0,1,3\}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each displayed set meets every edge of both assigned matchings in
+exactly one vertex, as is seen from~\eqref{eq:factors}. For example,
+the last set $\{0,1,3\}$ selects one endpoint from each of
+$\{5,0\},\{1,4\},\{2,3\}$ and from each of
+$\{5,1\},\{2,0\},\{3,4\}$. Thus the colour assignments are consistent.
+Every board uses three distinct matchings, so no player repeats an
+opposing team. Across these four boards, $M_0$ and $M_1$ occur three
+times each, and the other matchings twice each.
+
+In label order the White counts on boards 2 and 4 are respectively
+\[
+ (1,2,2,1,1,2)\qquad\text{and}\qquad(2,1,1,2,2,1).
+\]
+The odd boards have the complementary counts. Hence each player has
+one or two Whites and each team has three Whites on boards 2 and 4
+together.
+
+\subhead{Between the groups}
+On board $5+k$ in round $r$, for $0\leq k\leq5$ and $1\leq r\leq3$,
+pair $x$ in the first group with $x+k+2(r-1)$ modulo 6 in the second.
+All six shifts occur each round. Thus each pair from different groups
+meets three times, and the three distinct shifts on a fixed board
+give every player three different opposing teams.
+
+On boards 6, 8 and 10 the first group has White in rounds $\{1\}$,
+$\{2\}$ and $\{1,3\}$, respectively. The second group has White in
+the other rounds. Reverse the colours on the preceding odd board of
+each pair. Each player has one or two Whites. Each team has five
+Whites per round, giving $Q_X=0$.
+
+The first group has $e_i=3+4=7$ and the second has $e_i=3+5=8$.
+By~\eqref{eq:even} the corresponding totals are 82 and 83. This attains
+$Q=12/165=4/55$ and completes the proof of Theorem~\ref{thm:main}.
+\hfill$\square$
+
+\clearpage
+\section{The six-team example}\label{sec:example}
+
+Table~\ref{tab:example} records the schedule in the original question.
+Each triple gives the opponents in round order. A capital letter means
+the player in that row has White, and a lower-case letter means Black.
+For instance, \code{Bec} means A's player on board 1 has White against
+B, then Black against E and C. The vectors $w$ and $v$ count Whites by
+round and by board. The last column gives the contribution to $Q_X$.
+
+\begin{table}[!ht]
+\centering
+\caption{Opponents and White counts in the example of~\cite{mei}.}
+\label{tab:example}
+\small
+\setlength{\tabcolsep}{5.8pt}
+\begin{tabular}{@{}c*{4}{>{\ttfamily}c}cccc@{}}
+\toprule
+ &\multicolumn{4}{c}{Opponents by board} & & & &\\
+\cmidrule(lr){2-5}
+Team & 1 & 2 & 3 & 4 & $w$ & $v$ & $W_i$ & $Q_{X,i}$\\
+\midrule
+A & Bec & fEC & eCd & dBF & $(1,3,2)$ & $(1,2,1,2)$ &16&4\\
+B & aDE & cDe & DEf & faC & $(1,3,2)$ & $(2,1,2,1)$ &14&4\\
+C & dFA & Bfa & FaE & Edb & $(3,1,2)$ & $(2,1,2,1)$ &14&4\\
+D & CbF & ebF & bfA & ACe & $(2,1,3)$ & $(2,1,1,2)$ &15&4\\
+E & fAb & DaB & Abc & cFD & $(2,2,2)$ & $(1,2,1,2)$ &16&0\\
+F & Ecd & ACd & cDB & Bea & $(3,2,1)$ & $(1,2,2,1)$ &15&4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each board has three disjoint games per round and no floats. Every
+opponent triple has distinct letters and excludes its own team.
+The pairs AC, AE, BD, BE, CF and DF meet three times each, and each
+of the other nine pairs meets twice, as required by $12/5$. Every
+player has one or two Whites, and every team has six. This verifies
+legality.
+
+Here $W_i=\sum_{b=1}^4 b v_b$ for the row in question. Four teams miss
+the target 15 by one and the other two meet it. It follows that
+\begin{equation}\label{eq:example}
+ Q=20+0+\frac{4}{15}=\frac{304}{15}.
+\end{equation}
+
+\section{Formal verification}\label{sec:formal}
+
+The Lean proof uses the supplied definition
+\code{Ritangle2023.FinalQuestion}. The lower bounds are independent of
+the schedules. For eleven teams the formal proof sums over both ends
+of each game. The opponent involution preserves the sum and gives
+a White board total of at least $(11\cdot55+5)/2=305$ in each round.
+For twelve teams integrality alone gives the bound.
+
+The three schedules are finite tables. Lean checks their legality and
+exact rational scores by kernel reduction, including agreement with
+the example. Combining these checks with the lower bounds proves
+\begin{center}
+\small\code{theorem finalQuestion : FinalQuestion 2027 16 9 7 eleven twelve}
+\end{center}
+The four integers give hundredths for the example, the combined score
+and the two tournaments in order. Rounding the sum from $9/55$ gives
+the second entry in
+\[
+ \left(20.27,\ 0.16,\ 0.09,\ 0.07\right).
+\]
+
+\begin{thebibliography}{1}\small
+\bibitem{mei}
+Mathematics in Education and Industry,
+\emph{Jamboree Pairings}, Ritangle 2023, Stage 3, pp.~1--3.
+\url{https://mei.org.uk/resource/ritangle-2023/}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Complete schedules}\label{sec:appendix}
+
+Each two-letter word gives White followed by Black. In
+Table~\ref{tab:eleven}, for a board pair $(a,b)$ with $b=a+1$, the
+outer game columns contain same-board games. In the middle game
+the White player is on board $b$ and the Black player on board $a$.
+For example, the first \code{AB} denotes \code{1,A.02,B.01}.
+This order follows the up-float rule in~\cite{mei}. The last formatting
+example there reverses the two colours.
+
+\begin{table}[!ht]
+\centering
+\caption{Eleven teams. Each row specifies eleven games.}
+\label{tab:eleven}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cc*{3}{>{\ttfamily}c}@{}}
+\toprule
+$(a,b)$ & Round & \normalfont Board $a$ & \normalfont Float & \normalfont Board $b$\\
+\midrule
+\inputrows draw11.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In Table~\ref{tab:twelve} each game uses the board indicated at the
+left. The first four rows pair teams within the two groups and the
+remaining six rows pair teams across the groups.
+
+\begin{table}[!ht]
+\centering
+\caption{Twelve teams. Each column of games gives a complete round.}
+\label{tab:twelve}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}c*{3}{>{\ttfamily}c}@{}}
+\toprule
+Board & \normalfont Round 1 & \normalfont Round 2 & \normalfont Round 3\\
+\midrule
+\inputrows draw12.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\end{document}

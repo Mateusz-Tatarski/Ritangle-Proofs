@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ritangle. The critical middle radius},pdfsubject={An analytic replacement for the critical-radius stars}}
+\definecolor{ink}{HTML}{163348}\definecolor{green}{HTML}{00685D}
+\definecolor{rust}{HTML}{AD4715}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Ritangle \enspace / \enspace Global optimality}
+\fancyhead[R]{\small\sffamily\color{green}The critical middle radius}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\sub}[1]{\subsection*{\color{green}#1}}
+\newcommand{\key}[1]{\textbf{\color{green}#1}}
+\newcommand{\rt}{\sqrt{3}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\degx}{^{\circ}}
+\newcommand{\two}[1]{{\color{green}\boldsymbol{#1}}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\huge\bfseries\color{ink} The critical middle radius}\\[3pt]
+{\large\color{green}A nearby missed site replaces the star searches}
+\end{center}
+
+In the critical radius interval a middle disc can cover 32 lattice sites. To bound the density, we need to count the excess over 30 per disc. We account for it with \emph{one} nearby miss for each centre too far from a half-integer point. Its short distance limits how often the same miss can be used. For centres close to half-integer points we count all twelve outer sites with equal weight.
+
+\sub{Statement}
+Consider closed discs with disjoint interiors covering $\ZZ^2$, with radii $s<r<R$. Use the notation of the cutoff report. The densities of the large, middle and small discs are $K,J,S$, with
+\[
+ D=K+J+S,\qquad Q=\pi R^2K,\qquad \LL=2\pi RK=2Q/R.
+\]
+Of the exterior sites (strictly outside all large discs), let $U$ be the density reached by middle discs. The others are misses. Split their density as $H_n+H_f$ according as the distance to the nearest large centre is at most $R+.97$ or greater. Thus $E=U+H_n+H_f$ is the exterior density.
+
+\key{Theorem.} Suppose $17/2\le q=r^2\le581/64$. Let $I'$ count pairs of middle and large centres at distance at most $R+.97+\sqrt2\,r$, per unit area. Then
+\[
+ \boxed{\quad 2U\le60J+27H_f+9I',\qquad
+ I'\le\frac{1+5.24/R}{5.38}\LL.\quad}                                      \tag{1}
+\]
+Use large squares and a common convergent subsequence for the bounded densities, as on p.~2 of the cutoff report. All transfers are over bounded distances at fixed radii, giving only perimeter errors. No common period with the grid is needed.
+
+\sub{How this gives the two exclusions}
+When $s<1/\sqrt2$, three lattice sites cannot lie in a small disc since two would be at least $\sqrt2$ apart. Thus $2S\ge H_n+H_f$. For $R\ge250$ we have $4.5I'\le .855\LL$, so
+\[
+ 30D\ \ge\ 30K+E+14H_n+\tfrac12 H_f-4.5I'
+     \ \ge\ 1-Q+(14h-e-.855)\LL                                      \tag{2}
+\]
+whenever $H_n\ge h\LL$ and $E\ge1-Q-e\LL$. The existing moving-arc and exterior estimates give the following margins.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Range and source & $h$ & $e$ & $14h-e-.855$\\
+\midrule
+$250\le R\le900$, proof route p.~3 & $.079$ & $.086$ & $.165$\\
+$R\ge900$, cutoff and addendum & $.120$ & $.1073$ & $.7177$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row this gives $30D>1-\delta$ for $\delta=\pi/(2\rt)$, since $Q\le\delta$. The second gives $30D\ge1-Q+.6\LL$, as required by (6) of the cutoff. Indeed this is at least $1-\delta+1.2\delta/R$. For $75<R<250$ the original five rows need just $U\le32J$, also clear from pp.~3 and 6 below.
+
+\newpage
+\sect{1 \quad Counting each miss at most three times}
+For each middle centre choose a nearest point of $(1/2,1/2)+\ZZ^2$, breaking ties arbitrarily. Call the centre \emph{rounded} if this point is within $.36$ of it, and \emph{unrounded} otherwise. A rounded centre receives a \emph{grant} of the 32 sites within $\sqrt{17/2}$ of the chosen point and a \emph{shell} of the 12 sites at distance $\sqrt{25/2}$. Write $\GG$ for the union of all grants. The grant contains the true footprint since $r+.36<3.373<\sqrt{25/2}$.
+
+\sub{Three local facts}
+\textbf{A.} For each rounded centre let $t$ count its grant sites shared with another grant and $W$ its shell sites outside $\GG$. No site is triply granted, and $t+W\ge4$ (p.~3).
+
+\textbf{B.} Every unrounded centre has a lattice site \emph{strictly within} $\sqrt2\,r$ that is missed by every middle disc (pp.~4--5). It need not be exterior.
+
+\textbf{C.} For an unrounded centre let $F$ be its true footprint outside $\GG$. Let $w(F)$ count all incidences of sites in $F$ with rounded shells. Then $2|F|+w(F)\le69$ (pp.~6--8).
+
+\sub{Adding the contributions}
+All sums here are per unit area. By A, twice the size of $\GG$ is the sum over rounded centres of $64-t\le60+W$. Add $2|F|$ for each unrounded centre to bound $2U$. Each term of $W$ on a site reached by a middle disc is included at least once in the $w(F)$ terms, since only an unrounded disc could reach it outside $\GG$. Apply C. We have now accounted for $60J$, leaving
+\begin{itemize}\setlength\itemsep{1pt}
+\item one unit for each shell incidence outside $\GG$ missed by all middle discs,
+\item nine units for each unrounded centre, assigned to one site supplied by B.
+\end{itemize}
+Both assignments travel less than $\sqrt2\,r$ from the true centre, since $\sqrt{25/2}+.36<\sqrt2\,r$. At most three centres can send to any one site. Four rays would include two at angle at most $90\degx$, giving squared separation strictly below $4r^2$. This pays at most $27H_f$ on far misses.
+
+Every other receiving site is within $R+.97$ of some large centre. Choose one such centre and charge the pair in $I'$. For a rounded centre the chosen half-integer point is at least $R+r-.36>R+.97$ from that large centre. Every contributing shell offset therefore projects positively towards it. Antipodal pairing allows at most six units for this pair. An unrounded centre sends just nine units in total. This proves the first inequality in (1).
+
+\sub{The incidence bound}
+Around one large centre the relevant radii lie between $R+r$ and $R+.97+\sqrt2\,r<R+5.24$, a band of width below $2.222$. For a successive angular gap $\theta$, the cosine rule gives
+\[
+ 4(R+5.24)^2\sin^2(\theta/2)\ge 34-2.222^2>5.38^2 .
+\]
+Thus each gap costs at least $5.38/(R+5.24)$ radians. The resulting count bound also holds for zero or one neighbour. Multiply by $K$ to obtain (1).
+
+\newpage
+\sect{2 \quad Equal weights on the outer shell}
+Take the chosen point to be $C=(1/2,1/2)$. Write $B$ for its grant and $T$ for its shell. Thus $B$ is the square $\{-2,\ldots,3\}^2$ without its four corners. The offsets of $T$ from $C$ are the signed permutations of $(3.5,.5)$ and $(2.5,2.5)$.
+\begin{center}
+\begin{tikzpicture}[scale=.55]
+\draw[step=1,ink!12,very thin] (-3,-3) grid (4,4);
+\draw[green!60] (.5,.5) circle (2.91548);
+\draw[rust!60,dashed] (.5,.5) circle (3.53553);
+\foreach \x in {-2,...,3}{\foreach \y in {-2,...,3}{
+  \pgfmathtruncatemacro{\sq}{(2*\x-1)^2+(2*\y-1)^2}
+  \ifnum\sq<35 \fill[green] (\x,\y) circle (.124);\fi}}
+\foreach \x/\y in {-3/0,-3/1,4/0,4/1,0/-3,1/-3,0/4,1/4,-2/-2,-2/3,3/-2,3/3}
+ \draw[fill=white,rust,thick] (\x,\y) circle (.145);
+\fill[ink] (.5,.5) circle (.095);
+\node[anchor=west,text=ink] at (5.5,2.3) {$C$ \quad chosen half-integer point};
+\fill[green] (5.9,.5) circle (.124);
+\node[anchor=west,text=green] at (6.5,.5) {$B$ \quad 32 granted sites};
+\draw[rust,thick] (5.9,-1.3) circle (.145);
+\node[anchor=west,text=rust] at (6.5,-1.3) {$T$ \quad 12 sites of weight one};
+\end{tikzpicture}
+\end{center}
+
+Two rounded points have separation at least $\sqrt{34}-.72>\sqrt{26}$. Their difference is integral, and neither 27 nor 28 is a sum of two squares (reduce modulo four, dividing 28 by four first). Thus their squared separation is at least 29. No site lies in three grants. Two of the three directions from it would form an angle of at most $120\degx$, giving squared separation at most $3(17/2)<29$.
+
+\sub{Four directions suffice}
+For a neighbour displaced by $d$, put $a=|T\cap(B+d)|$ and $b=|B\cap(B+d)|$. Only $29\le |d|^2<42$ matters, by the sum of the two radii. Up to signs and interchange of coordinates this gives the following intersections, read directly from the six rows of $B$.
+\begin{center}
+\begin{tabular}{@{}c*{7}{c}@{}}
+\toprule
+$d$ & $(4,4)$ & $(5,2)$ & $(5,3)$ & $(5,4)$ & $(6,0)$ & $(6,1)$ & $(6,2)$\\
+\midrule
+$a$ & 1&3&2&1&2&2&1\\
+$b$ & 2&2&1&0&0&0&0\\
+$a-b$ & $-1$&1&1&1&2&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each positive difference has a unique signed major axis. For the east direction $x=5,6$ and $-4\le y\le4$. Two ordinates must differ by at least 6, since $1+5^2<29$. Hence there are at most two neighbours there, and a contribution of two at $(6,0)$ or $(6,\pm1)$ excludes every other one there. Each of the four directions contributes at most two. Since $t=\sum b$ and $12-W\le\sum a$, we obtain $12-W-t\le8$. This proves A.
+
+\sub{The index-30 construction is unchanged}
+For the lattice generated by $(6,0),(3,5)$ the shortest spacing is $\sqrt{34}$, by separating vertical offsets $0,\pm5$ and those of magnitude at least 10. In $B$, rows $-1,0,1,2$ each meet all six residues horizontally. The two shorter rows $-2,3$ together meet all six after a shift by three. This gives all 30 classes used on p.~15 of the cutoff report.
+
+\newpage
+\sect{3 \quad When two sites must share a disc}
+Put a middle centre at the origin. Take two sites $P,Q$ with distances in $(r,\sqrt2\,r]$ and $|P-Q|\le\sqrt2$. Their angle $\gamma$ at the origin is less than $60\degx$ by the cosine rule. Suppose two distinct other middle discs cover $P,Q$ respectively. We first reduce both centre distances to $2r$.
+
+\sub{A necessary angular inequality}
+Use units of $r$ temporarily. Let $d=|P|/r,\ e=|Q|/r$ and let $a,b$ be the two centre distances in these units, in $[2,1+\sqrt2]$. Define
+\[
+ \phi(a,d)=\arccos\frac{a^2+d^2-1}{2ad},\qquad
+ \Gamma(a,b)=\arccos\frac{a^2+b^2-4}{2ab}.
+\]
+The first angle bounds the deviation of a covering centre from the site ray. The second is the least possible angle between the centres. Hence
+\[
+ \gamma+\phi(a,d)+\phi(b,e)\ \ge\ \Gamma(a,b).                       \tag{3}
+\]
+Shrinking either centre distance to 2 preserves (3). Indeed $\sin\phi\le1/a$ by the sine rule, so
+\[
+ -\partial_a\phi=\frac{a^2+1-d^2}{2a^2d\sin\phi}
+ \ \ge\ \frac{a^2-1}{2ad}\ \ge\ \frac{3}{4\sqrt2}>\tfrac12.
+\]
+On $[2,5/2]^2$, $\Gamma$ decreases in each argument since $a^2+4-b^2>0$ and likewise with $a,b$ interchanged. Thus $\Gamma\le60\degx$ and $\cos\Gamma\le .68$. In particular
+\[
+ 0<-\partial_a\Gamma=\frac{a^2+4-b^2}{2a^2b\sin\Gamma}
+ \le\frac1{4\sin\Gamma}<\tfrac12 .
+\]
+The same comparison holds for $b$, with tangencies covered by continuity.
+
+\sub{A quadratic test}
+At $a=b=2$ we may turn the site rays apart by a total of $60\degx-\gamma$ within the two allowed deviations. This gives two possible centres at distance $2r$, exactly $60\degx$ apart in the order of the sites. Return to the original units. With $P$ counterclockwise from $Q$, rotate $P$ by $-30\degx$ and $Q$ by $+30\degx$, obtaining $A,B'$. The corresponding centres coincide at a point $Z$ of norm $2r$, within $r$ of both rotated sites.
+
+For $0\le\lambda\le1$ set $M=\lambda A+(1-\lambda)B'$ and $V=\lambda(1-\lambda)|A-B'|^2$. Taking the same weighted mean of the squared distances gives $|Z-M|^2+V\le q$. The triangle inequality and weighted Cauchy inequality now force
+\[
+ \boxed{\qquad
+ \Phi=\frac{|M|^2}{.55}+\frac{q-V}{.45}-4q\ \ge\ 0 .
+ \qquad}                                                            \tag{4}
+\]
+Indeed $2r\le |M|+\sqrt{q-V}$. A negative value in (4) rules out distinct owners, including owners that cover a site only on their boundary.
+
+\newpage
+\sect{4 \quad Finding a miss on one line}
+Fold the grid about $C=(.5,.5)$ so that the unrounded centre is
+\[
+ O=C+(u,v),\qquad 0\le v\le u\le .5,\qquad u^2+v^2>.36^2.
+\]
+Thus $u>.254$. Write $X=(4,1)$ and $Y=(1,4)$. There are two ways to find a line of four sites outside the disc at $O$.
+
+\textbf{If $X$ is outside}, take the sites $(4,j)$, $j=-1,0,1,2$. The nearest to $O$ is $X$, possibly tied. Relative to $O$ they have coordinates $(h,t+k)$ for $k=-2,-1,0,1$, with $h=3.5-u$ and $t=.5-v$. Thus $3\le h\le3.25$, $0\le t\le.5$ and $h\le3+t$.
+
+\textbf{If $X$ is inside or on the disc and $Y$ is outside}, take $(j,4)$ instead. Here $q\ge9$ and $.5-v\le\sqrt{q-9}<.28$. Interchange coordinates to get the same description, now with $3\le h\le3.28$ and $0\le t\le.5$. In both cases $h^2+4<17$, so every site lies strictly within $\sqrt2\,r$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.60,every node/.style={font=\small}]
+\foreach \x/\r in {0/2.95,13/3.012}{
+  \draw[green,thick] (\x,-0) ++(-37:\r) arc (-37:32:\r);
+  \fill[ink] (\x,0) circle (.085) node[left] {$O$};
+}
+\draw[ink!60,dashed] (0,0)--(3.18,-1.70) (0,0)--(3.18,1.30);
+\draw[ink!60] (0,0)--node[above,pos=.46] {$h$} (3.18,0);
+\draw[rust,thick] (3.18,-1.7)--(3.18,1.3);
+\foreach \y in {-1.7,-.7,.3,1.3} \fill[rust] (3.18,\y) circle (.105);
+\node[anchor=west,text=ink] at (3.7,.3) {$X$};
+\node[anchor=west,text=ink] at (3.7,-1.7) {$(4,-1)$};
+\node[anchor=west,text=ink] at (3.7,1.3) {$(4,2)$};
+\draw[rust,thick] (16.01,-.99)--(17.01,.01)--(16.01,1.01);
+\foreach \x/\y in {16.01/-.99,17.01/.01,16.01/1.01} \fill[rust] (\x,\y) circle (.105);
+\node[anchor=west,text=ink] at (17.15,0) {$(5,1)$};
+\node[anchor=south,text=ink] at (16.86,1.02) {$(4,2)$};
+\node[anchor=north,text=ink] at (16.86,-1) {$(4,0)$};
+\node[text=green] at (8.9,0) {\shortstack{Pairs tested\\in orange}};
+\end{tikzpicture}
+\end{center}
+\sub{Each adjacent pair has to share an owner}
+Reflect in the horizontal axis as necessary. For the chosen pair write $P=(h,y+1/2)$, $Q=(h,y-1/2)$, with $0\le y\le1.5-t$. For the first line we also have $y\le4.5-h$. The rotations in (4) give
+\[
+ M_0=\frac{A+B'}2=\left(\frac{\rt h}2+\frac14,\frac{\rt y}2\right),\qquad
+ \Delta=A-B'=(y,-h+\rt/2),\qquad M_0\cdot\Delta=y .
+\]
+Use $\lambda=5/12$, so $M=M_0-\Delta/12$ and $V=35|\Delta|^2/144$. Substituting,
+\[
+ \Phi=\frac{(\rt h/2+1/4)^2+3y^2/4-y/6}{.55}
+ +c\big((h-\rt/2)^2+y^2\big)+q(1/.45-4),
+ \qquad c=\frac{1/.55-35/.45}{144}.
+\]
+This decreases in $q$ and is convex in $(h,y)$, since the two quadratic coefficients are $3/(4\cdot .55)+c>0$ with no cross term. The table gives strict upper bounds at the vertices, using $1.733$ for $\rt$ in the displayed expression, which increases it since $c<0$.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Domain & $q$ & $(3,0)$ & $(3,1.5)$ & $(b,0)$ & $(b,d)$\\
+\midrule
+$b=3.25,\ d=1.25$ & $8.5$ & $-2.74$ & $-1.32$ & $-1.01$ & $-.08$\\
+$b=3.28,\ d=1.50$ & $9$   & $-3.63$ & $-2.21$ & $-1.68$ & $-.26$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus distinct owners are impossible for adjacent sites on this line. If all four sites were reached, one disc would cover the two ends, three units apart. Its centre is within $\sqrt{r^2-9/4}$ of their midpoint by averaging the squared distances. Its distance from $O$ would be at most
+\[
+ \sqrt{h^2+1/4}+\sqrt{r^2-9/4}<2r .
+\]
+Check $(h,r)=(3.25,\sqrt{8.5})$ and $(3.28,3)$, since $2r-\sqrt{r^2-9/4}$ increases here. This contradicts separation and proves B unless both $X,Y$ are reached by the disc at $O$.
+
+\newpage
+\sect{5 \quad The corner case and the four footprints}
+If the disc at $O$ reaches both $X,Y$, then $q\ge9$ and $u\ge v\ge.487$, since $r<3.013$. Take $h=3.5-u$, $t=.5-v$. Thus $3\le h\le3.014$ and $0\le t\le.014$. The three sites $(5,1),(4,0),(4,2)$, relative to $O$, are
+\[
+ P=(h+1,t),\qquad Q_\pm=(h,t\pm1).
+\]
+They lie outside the disc and strictly within $\sqrt2\,r$, since $9+.986^2>q$ and $(4.014)^2+.014^2<18$. Apply (4) to $P$ and either $Q=Q_\pm$, reflecting if necessary to put $P$ counterclockwise from $Q$. With $A,B'$ as on p.~4 we have
+\begin{align*}
+ |A|^2&<16.113,\quad |B'|^2<10.113,\quad |A|^2+|B'|^2>25.97,\\
+ 2A\cdot B'&=P\cdot Q+\rt\,|\det(P,Q)|\\
+ &\le4.014\cdot3.014+.014\cdot1.014+1.733(4.014+.014)<19.094 .
+\end{align*}
+Use $\lambda=1/3$. Then $|M|^2<(16.113+4\cdot10.113+2\cdot19.094)/9$ and $V>2(25.97-19.094)/9$. Even at $q=9$ these give $\Phi<-.25$. Hence if all three sites were reached, one disc would cover both $Q_\pm$. Its centre would be within $\sqrt{3.014^2+.014^2}+\sqrt{r^2-1}<2r$ of $O$, checking at $r=3$ as before. This finishes B.
+
+\sub{Bounding the true footprint}
+Keep the same coordinates and now write $P_0=(3,3)$. Only $P_0,X,Y$ can be added to the original grant $B$. Indeed a reached site has distance at most $r+\sqrt{.5}<\sqrt{14.5}$ from $C$, leaving only $T$ outside $B$. All other members of $T$ have squared distance at least $9.25$ from $O$. Put
+\begin{align*}
+ A_0&=B\setminus\{(-2,-1),(-1,-2),(-2,2)\},\\
+ A_1&=(A_0\setminus\{(-2,0)\})\cup\{P_0,X\},\\
+ A_2&=(A_0\setminus\{(2,-2)\})\cup\{P_0\},\\
+ A_3&=(A_1\setminus\{(2,-2),(0,-2)\})\cup\{Y\}.
+\end{align*}
+The three sites removed in $A_0$ have squared distance at least $8.5+5u-3v+u^2+v^2>581/64$. Use $A_0$ if there are no extras. If $Y$ is reached, $u\ge v\ge.487$ and the other three deletions in $A_3$ follow from $2.987^2+.5^2>581/64$. Use $A_3$ in this case.
+
+Otherwise, if $X$ is reached, $u\ge.487$ and the same bound removes $(-2,0)$, so use $A_1$. For just $P_0$ we have $u+v\ge5-\sqrt{2q}>.738$. When $u\ge.42$, the squared distance to $(-2,0)$ is at least $(2.5+u)^2+(1.238-u)^2\ge2.92^2+.818^2>q$, so use $A_1$. When $u<.42$ we have $v>.318$ and the squared distance to $(2,-2)$ exceeds $1.08^2+2.818^2>q$. Use $A_2$.
+
+\newpage
+\sect{6 \quad Counting the extra shell incidences}
+Take the applicable set $A_i$ from p.~6 and write $A=A_i$. Every site of $A$ is within $3.34$ of $O$, even a site not actually reached. In $A_0$, column $-2$ has only rows 0 and 1. In row $-2$ the squared distance is at most $(1.5-v)^2+(2.5+v)^2\le10$. In the rest of $A_0$ it is at most $2^2+2.5^2$. Where $P_0$ or $X$ was added we have $u>.369$, so their squared distances are bounded by $2.131^2+2.5^2$ and $3.131^2+.5^2$. The site $Y$ is added only if reached.
+
+No site of $A$ belongs to two rounded grants. Otherwise it is within $3.36$ of three true centres, since $\sqrt{8.5}+.36<3.36$. Two directions make an angle at most $120\degx$, contradicting $3(3.36)^2<34$.
+
+For each rounded point $C+d$ set $b_A(d)=|A\cap(T+d)|-2|A\cap(B+d)|$. Enlarge $F$ to $A\setminus\GG$, subtract twice every grant overlap (these are disjoint in $A$), and allow all shell hits in $A$ even on removed sites. This gives
+\[
+ 2|F|+w(F)\le 2|A|+\sum_{C+d\ {\rm rounded}}\max\{0,b_A(d)\}.          \tag{5}
+\]
+
+\sub{A table of four polynomial products}
+Here are all positive coefficients $b_A(x,y)$, specified by the abscissas $x$ in each row $y$. \key{Bold green} means coefficient two, ordinary type means one. A dash means none.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$y$ & $A_0$ & $A_1$ & $A_2$ & $A_3$\\
+\midrule
+$7$ & -- & -- & -- & $0,1$\\
+$6$ & $-2,\two{-1,0,1},2$ & $-2,\two{-1,0,1,2},3$ & $-2,\two{-1,0,1,2},3$ & $\two{-2,3}$\\
+$5$ & $-4,4$ & $-4,5$ & $-4,5$ & $-4,5$\\
+$4$ & $5$ & -- & -- & --\\
+$3$ & $\two{-5}$ & $\two{-5,6}$ & $\two{-5},6$ & $\two{-5,6}$\\
+$2$ & $-5,6$ & -- & $-5,\two{6}$ & --\\
+$1$ & $-6,\two{6}$ & $-6,7$ & $-6,\two{6}$ & $-6,7$\\
+$0$ & $\two{-6,6}$ & $-6,7$ & $\two{-6,6}$ & $-6,7$\\
+$-1$ & $-6,\two{6}$ & -- & $-6,\two{6}$ & --\\
+$-2$ & $6$ & $\two{-5,6}$ & $6$ & $\two{-5,6}$\\
+$-3$ & $-5$ & -- & $-5$ & --\\
+$-4$ & $-4,5$ & $-4,5$ & $-4,5$ & $-4,5$\\
+$-5$ & $-3,4$ & $-3,4$ & $-3,2,\two{3}$ & $\two{-2,3}$\\
+$-6$ & $-1,\two{0,1},2$ & $-1,\two{0,1},2$ & $-1,\two{0},1$ & $0,1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To reproduce the entries, let $p_D(z,w)=\sum_{(i,j)\in D}z^i w^j$. Multiply
+\[
+ p_A(z,w)\left(p_T(z^{-1},w^{-1})-2p_B(z^{-1},w^{-1})\right).
+\]
+The coefficient of $z^xw^y$ is $b_A(x,y)$ by subtraction of coordinates. For a hand calculation, write $R_j(D)=\sum_{(i,j)\in D}z^i$ and let a bar invert $z$. Then row $y$ is
+\[
+ \sum_j R_j(A)\left(\overline{R_{j-y}(T)}-2\overline{R_{j-y}(B)}\right).
+\]
+For example the top two rows of $A_1$ both have polynomial $L=z^{-1}+1+z+z^2+z^3$. Row 6 of the product is $L(1+z^{-1})$. Row 5 is
+\[
+ L\big(1+z^{-1}+z^2+z^{-3}-2(z+1+z^{-1}+z^{-2})\big),
+\]
+whose only positive terms are $z^{-4}+z^5$. The other entries follow by the same row addition.
+
+\newpage
+\sect{7 \quad Separation bounds the sum}
+The selected displacements $d$ in (5) are pairwise separated by at least $\sqrt{29}$. Group the positive entries of p.~7 into the following regions. The four rectangular regions have squared diameter $26$ and each corner group has squared diameter at most $8$. Thus each region supplies at most one term.
+\begin{center}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Region & Coordinates & Maximum value\\
+\midrule
+East, north & $[6,7]\times[-2,3]$ and its transpose & 2 each\\
+West, south & $[-6,-5]\times[-2,3]$ and its transpose & 2 each\\
+Northwest & $(-4,5)$ & 1\\
+Northeast & $(4,5),(5,4),(5,5)$ & 1\\
+Southwest & $(-4,-4),(-5,-3),(-3,-5)$ & 1\\
+Southeast & $(4,-5),(5,-4)$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{The three sets of size 29}
+The elementary bound is 12. Equality would require a northern value two at $(x,6)$ together with both northern corners. Separation from $(-4,5)$ forces $x\ge2$, and then every northeast entry is too close. Hence the sum is at most 11, giving $2\cdot29+11=69$.
+
+\sub{The set $A_1$ of size 30}
+The north and its two corners together contribute at most three. Indeed a positive northern entry lies at $(x,6)$ with $-2\le x\le3$. To coexist with the northwest corner requires $x\ge2$, and to coexist with the northeast corner $(5,5)$ requires $x\le-1$. Similarly the south and its two corners contribute at most three. For $A_1$ a southern entry lies at $(x,-6)$ with $-1\le x\le2$. Either southwest choice requires $x\ge2$, while either southeast choice requires $x\le-1$.
+
+With east and west the bound is now ten. Equality forces both lateral values to be two and the northern and southern groups each to total three. The north must use a value two, so $-1\le x\le2$, and one corner. By reflection $x\mapsto1-x$ of the $A_1$ column of the table, take $(2,6)$ and $(-4,5)$.
+
+The west and east values two have abscissas $-5$ and 6 respectively, with ordinates $-2$ or 3. The northwest corner excludes $(-5,3)$ and $(2,6)$ excludes $(6,3)$. Thus both lateral entries have ordinate $-2$. They now exclude \emph{both} southern corners, a contradiction. The sum is at most nine, giving $2\cdot30+9=69$. This proves C and completes (1).
+
+\sub{Scope of the replacement}
+Use (1)--(2) in place of the star and shell estimates on pp.~7--9 of \emph{Ritangle cutoff of 1000}, their use in the 900 addendum, and the last paragraph of p.~3 of \emph{Ritangle proof route}. The local coefficients and incidence band have changed. The argument retains the existing near-miss and exterior estimates. The optional \texttt{shell.py} checks the displayed arithmetic, the four polynomial products and the index-30 residues. The proof uses no subdivision of centres or radii, no search over owners and no enumeration of compatible subsets.
+\end{document}

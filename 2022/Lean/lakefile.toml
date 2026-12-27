@@ -1,0 +1,15 @@
+name = "ritangle2022"
+version = "0.1.0"
+# Problem.lean uses the traditional import syntax.
+allowNonModules = true
+defaultTargets = ["Solution"]
+moreLeanArgs = ["-s", "131072"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Problem", "Solution"]

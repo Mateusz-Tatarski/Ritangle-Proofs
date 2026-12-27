@@ -1,0 +1,453 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=24mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{213C51}
+\definecolor{hint}{HTML}{416A69}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Ritangle \enspace / \enspace Global optimality}
+\fancyhead[R]{\small\sffamily\color{hint}Mathematical optimisation}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength\parindent{1.2em}
+\setlength\parskip{2pt}
+\setlength\abovedisplayskip{7pt}
+\setlength\belowdisplayskip{7pt}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\sub}[1]{\subsection*{\color{ink}#1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\casefile}[1]{\textsf{#1}}
+\newcommand{\dd}{\mathrm d}
+\renewcommand{\arraystretch}{1.1}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Shorter estimates for the global upper bound}\\[6pt]
+{\large Periodic coverings of the square lattice by discs}\\[7pt]
+{\small Research note \quad 16 December 2026}
+\end{center}
+\noindent
+The proposed upper bound is $P<L_*=30/(1-\pi/(2\sqrt3))$ for every periodic covering of $\mathbb Z^2$ by closed discs with disjoint interiors and at most three positive radii. We assume finitely many discs modulo two independent real periods. Here $P$ is the reciprocal of the disc density. The matching sequence is treated separately in the achievability paper.
+
+\sect{1. Where the argument can be shortened}
+The largest reduction in the geometry of the existing proof comes from changing the variables in a triangle of centres. For a face with one large vertex, fix the nearer radial distance and look along the opposite edge. The point of support bounds the direction of this edge. A one-variable derivative then reduces the unweighted case to two endpoint shapes. In the final, weighted calculation the difference of the two radial distances plays the same role.
+
+\begin{center}\small
+\begin{tabular}{@{}lrp{.46\linewidth}@{}}
+\toprule
+Stage in the source chain & Recorded boxes & Proposed replacement\\\midrule
+1\quad Minimum radius & 5,497,088 & Two ordinary parameter choices\\
+7\quad Boundary chains & 63,023,898 & Four ordinary parameter choices\\
+8\quad Weighted packing & 24,848,278 & Eleven weighted choices and filler bounds\\
+10\quad Final exclusion & 64,526,992 & Three choices with edge allowances\\\midrule
+Total & \textbf{157,896,256} & Sections 3--6 below\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+These counts are the archived mixed-face visits, including subdivisions. They measure the scope of the proposed replacement. They give no direct estimate of elapsed time or Lean code length. The separate real-face tests with shrunken radius $.885$ in stages 2 and 5 are outside this table.
+
+\sub{Other reductions}
+A six-site argument gives $s<1.7$ once the largest radius $R$ is at least 75. This supplies the input formerly taken from the competitor restrictions. A concavity estimate also removes the mesh in the narrow-gap path proof. Finally, dominance among middle-radius bins reduces 9,106 final scalar comparisons to 296, with all original boxes retained.
+
+\sub{Scope of the investigation}
+The following proofs use the local geometric assumptions stated in the source papers. The accompanying script checks the numerical endpoints and the reductions of the archived data. The full chain still requires the earlier radius exclusions, the triangulation theorems, and the remaining geometric certificates. No claim of formal verification is made here.
+
+\newpage
+\sect{2. Removing two preliminary dependencies}
+Write $s<r<R$ when three radii occur. The corrected minimum-radius result gives $R>75$ under $P\ge L_*$. The cutoff paper, p.~22, supplies the three-size conclusion and $r\ge\sqrt{17/2}$. The following bound replaces the use of $s<1.94060748455$ in stage 5 and hence the need for the historical companion certificate for that input.
+
+\begin{prop}
+In an admissible covering containing a disc of radius $R\ge75$, some disc has radius less than $1.7$.
+\end{prop}
+\begin{proof}
+Suppose all radii are at least $b=1.7$. Put $L=75$, $Q=6.18$, $h=.708$. With $u=1/L$, $v=1/Q$, $w=1/b$ one has
+\[
+  1/h>u+v+w+2\sqrt{uv+uw+vw}.
+\]
+By the enlarged-disc triple test of stage 1, p.~2, an exterior grid site of height less than $2h$ above the large circle can have no owner of radius at least $Q$. Indeed the original discs enlarged by $h$ cover the plane. The enlarged owner meets the enlarged large circle in a proper arc. At its endpoint a third enlarged disc must meet both, since the rest of the circle is covered by the other enlarged discs. An owner is a disc covering the site.
+
+Use the switch inequality of stage 6, p.~3. For consecutive sites on a unit segment exterior to the circle, with respective height bounds $u_1\le u_2<b$, put
+\[
+ G(a;u_1,u_2)=
+ 2\sqrt{\frac{ab}{(1+a/L)(1+b/L)}}-
+ \sqrt{u_1(2a-u_1)}-\sqrt{u_2(2b-u_2)} .
+\]
+If $2Lu_2+u_2^2\le2Lb$, $a\ge b$ bounds the first owner's radius from below, and $G>1$, the owners coincide. Indeed each deviation term is bounded by the indicated square root by stage 6, p.~3, and radial projection has speed at most one on this segment. For $n$ consecutive sites of one owner, if the midpoint of the ends has height at most $x<\min(b,(n-1)/2)$, an owner of radius $\rho$ has its centre at distance at least $\rho-x$ from the midpoint. Averaging squared distances to the ends gives $\rho^2\ge(\rho-x)^2+(n-1)^2/4$, so $\rho$ is at least
+\[
+ M(n,x)=\frac{(n-1)^2/4+x^2}{2x}.
+\]
+Let $t\in[0,1)$ be the depth of the highest grid row at or below the top. If $t>.601$, take six sites on the row above, centring their midpoint within $1/2$ of the vertical diameter. The heights are at most $.399+9/150=.459$ and $G(b;.459,.459)>1$. But $M(6,.399+1/600)>Q$.
+
+For $t\le.601$ take the first six sites strictly to the right of the chord on the row at depth $t$. The same choice works for the point chord at $t=0$. At offset at most $j$ from the right endpoint the height is at most $e_j=.1266j+j^2/150$, since $.1266^2>2(.601)/75$. All heights are below one. The table gives strict lower bounds, with the lower bound on the current radius in column two.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $a$ & $G(a;e_{n-1},e_n)$ & $M(n,e_{(n+1)/2})$\\\midrule
+2&1.700&1.730&.712\\
+3&1.700&1.249&1.926\\
+4&1.926&1.001&3.320\\
+5&3.320&1.233&4.767\\
+6&4.767&1.267&6.217\\\bottomrule
+\end{tabular}
+\end{center}
+Each switch is impossible, while the final radius exceeds $Q$.
+\end{proof}
+
+\newpage
+\sect{2.1. Scope of the shorter route}
+The preceding argument strengthens the two-row proposal of the archived replay study. For its general form choose $L,b,Q,h=.708$ passing the triple test, and split the depth at $\tau$. For $k$ sites above the circle the uniform height and midpoint bounds are
+\[
+ u=1-\tau+k^2/(8L),\qquad x=1-\tau+1/(8L).
+\]
+For $m$ sites adjacent to the chord use $e_j=j\sqrt{2\tau/L}+j^2/(2L)$. For a radius box with $b\le s\le S\le r_0\le r\le z$, if $r_0\ge Q$ the owner can only be small, so use the upper bound $\min(S,Q)$. Otherwise use $\min(z,Q)$. Once $M>S$, the owner has radius at least $r_0$. Every height used must satisfy the switch and midpoint conditions of Section 2 as applicable, and every site must lie at height below $2h$.
+
+The script checks these conditions for the pre-existing 2,352 distinct proposals and matches their source rows against the canonical step 6 and 7 archives. Their recorded costs are 29,438,078 and 787,056 visits respectively. Each replacement excludes its whole parameter box. They can therefore be substituted in the same interval union without changing any endpoints. They overlap the benefit of the new $1.7$ bound. No further savings for that bound are added to these totals.
+
+\sub{Equality and the large-radius tail}
+Use the contradiction hypothesis $P\ge L_*$ throughout. All truncations to $322$ and $322.23$ are downwards. The large-radius tail and the small-radius argument already give strict conclusions, and the final comparison contradicts the weak hypothesis. Consequently the rationality proof and its two pilot exclusions in stage 4 can be omitted from the main implication. Rationality remains a separate result of interest.
+
+For stage 2 keep the base argument, its middle-radius threshold and the 900 addendum. Use the joint real-face calculation of stage 5 for the common rows. The enlarged pair-test allowance $.250000$ contains the old $.249849$ range. A successful exclusion on the enlargement suffices for both uses with the common hypotheses. The arc, anchor, discrepancy and mixed-face bounds retain their respective hypotheses. The archived study reports 149,306,410 visits for the shared run against 447,908,174 across the three runs. This comparison was taken from that study.
+
+\sub{What still needs to be checked}
+The simplification removes the identified use of the historical competitor certificate. It makes no claim about the other theorems in that report. Keep the corrected minimum-radius argument, including its centre allowance $.708$ times the square side. The remaining numerical work includes the actual small-radius face exclusions, the angular recurrences, the high-count lattice tests, and the coupled boundary estimates. In particular, a saved coverage table alone cannot justify the geometric bounds for its rows.
+
+\newpage
+\sect{2.2. A mesh-free narrow-gap estimate}
+The lattice path of stage 6, p.~2, uses a rectangular search to establish its inequality (1). The following argument supplies that inequality directly. Retain the path, the reach bound for a third disc, and the definitions
+\[
+ b=.707,\quad Y=\sqrt{(R+b)^2-(R+g)^2},\quad
+ l_g(x)=\sqrt{\max(0,R^2-(R+g-|x|)^2)}.
+\]
+Here $R\ge75$, $0\le g\le.5$, and $|x|,|x'|\le.5$ are successive path abscissae. Write $d$ for the step height. We require
+\[
+              Y-l_g(x)> d+\sqrt{b^2-{x'}^2}.                 \tag{1}
+\]
+For $|x|\le g$ the left side is at least $\sqrt{(75+b)^2-75.5^2}>5$. Otherwise it increases with $g$ since $|x|(R+b)<b(R+g)$. At $g=0$ it increases with $R$ since $R(b-|x|)>b|x|$. Both signs follow by differentiation and squaring positive quantities. Thus set $R=75,g=0$ on the left. Concavity of $z\mapsto\sqrt{150z-z^2}$ gives the tangent bound
+\[
+ Y-l_g(x)>1.676+8.6(.5-|x|).
+\]
+In particular $|x|\le.43$ suffices since the right side of (1) is at most $\sqrt2+b$.
+
+Let $(c,t),(-t,c)$ be the rotated lattice basis with $0\le t\le c$ and $c^2+t^2=1$. Three possible steps remain for $|x|>.43$.
+
+\begin{enumerate}
+\item For $(c,t)$ one has $d=t\le1/\sqrt2$, so $d+b<1.415$.
+\item For $(-t,c)$ the vector $(x,d+\sqrt{b^2-{x'}^2})$ is the sum of $(t,c)$ and $(x',\sqrt{b^2-{x'}^2})$. Its length is at most $1+b$, whence the right side of (1) is at most $\sqrt{(1+b)^2-.43^2}<1.676$.
+\item For $(c-t,c+t)$ the rule gives $.5-c<x<t-.5\le.208$. Hence $x<-.43$ and $.5-|x|\ge1-c\ge t^2/2$. Also $x'=x+c-t>.5-t$. By Cauchy--Schwarz,
+\[
+ \sqrt{b^2-{x'}^2}\le b\sqrt{1+.57^2}-.57x'<.530+.57t .
+\]
+The right side of (1) is below $1.530+1.57t-t^2/2$. Subtract $4.3t^2$ from this bound. The resulting quadratic has maximum
+\[
+                  1.530+\frac{1.57^2}{19.2}<1.676.
+\]
+This proves (1) in the last case.
+\end{enumerate}
+
+Thus the existing path argument excludes $g\le.5$ without the numerical mesh in \texttt{gap.py}. The next step of that argument yields the clearance used in the subsequent reductions.
+
+\newpage
+\sect{3. Mixed triangles and their charges}
+Scale the middle radius to one. Let $A=R/r$ and let $\sigma$ be the radius of the empty support disc tangent to the three discs of the face. We use the saturated triangulation and opposite-edge property in the source papers. Write $\Delta$ for the area of the triangle of centres. All inequalities below compare \emph{twice} its area with \emph{twice} the charges.
+
+A large vertex of angle $\theta$ costs $(A^2+2cA)\theta$. A real unit vertex of angle $\phi$ costs at most $W\phi/\pi$, where $W=2\sqrt3 f$. A filler of radius $.94$ costs zero. For the ordinary $f=1$ rows the saturation instead uses unit fillers, which we charge as real units. We use $\sigma\le1$ in that case and $\sigma\le.94$ otherwise.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{\qquad}rrr@{}}
+\toprule
+Source & $A_0$ & $c$ & $f$ & $A_0$ & $c$ & $f$\\\midrule
+Minimum & 8&.080&1&12&.110&1\\
+Chains &16&.122&1&24&.126&1\\
+&31&.128&1&35&.129&1\\
+Weighted &40&.1232&1.008&40&.1248&1.006\\
+&40&.1265&1.004&40&.1282&1.002\\
+&38&.1230&1.008&36&.1226&1.008\\
+&35&.1200&1.010&31&.1190&1.010\\
+&30&.1170&1.012&25&.1140&1.014\\
+&24&.1100&1.018&&&\\\bottomrule
+\end{tabular}
+\end{center}
+Each choice applies for $A\ge A_0$ subject to the other hypotheses of its source. In particular the weights for faces with only middle vertices still require the high-count tests. Call these seventeen choices the ordinary rows.
+
+\sub{The final three choices}
+For the coupled calculation in stage 10 take $W=2\sqrt3(1.018)<3.527$. An edge from a large vertex to a real unit vertex has gap $u$, its length minus $A+1$. In the full-weight check its allowance is $p(u)=(\beta-\lambda u)_+$. It contributes $2p(u)$ to the available doubled area.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$A_0$&$c$&$\beta$&$\lambda$\\\midrule
+40&.300&.193&.880\\
+48&.315&.205&.870\\
+55&.320&.210&.880\\\bottomrule
+\end{tabular}
+\end{center}
+Here $A\ge A_0$, and the half-gap of two large discs is at least $.120$. The remaining sections prove the local inequality for these and the ordinary rows. None of the new bounds require an upper cutoff on $A$.
+
+\newpage
+\sect{4. Two unit neighbours of one large disc}
+We begin with the seventeen ordinary rows. Let $O$ be the large centre and let $X,Y$ be the unit centres ordered so that $p=|OX|\le |OY|$. Set $l=|XY|$, $e=(Y-X)/l$, $t=(X-O)\cdot e$, $H=\sqrt{p^2-t^2}$ and $C=A^2+2cA-W/\pi$. Thus $p\ge A+1$, $2\le l\le4$ and $t\ge-l/2$. The desired inequality is
+\[
+ F=lH-C\theta\ge W,\qquad
+ \theta=\angle XOY=\arctan\frac{lH}{p^2+lt}.                 \tag{2}
+\]
+The denominator is positive. The two unit angles sum to $\pi-\theta$.
+
+\sub{Reducing the three distances to endpoints}
+At fixed $p,t$, the derivative in $l$ is $H(1-C/|OY|^2)>0$. Reduce $l$ to $\max(2,-2t)$. This is a relaxation of the formula and does not require a new supported triangle. If $t<-1$, the endpoint has equal radial distances. Along that isosceles family $F=p^2\sin\theta-C\theta$ increases with $\theta$ since $p^2-l^2/2>C$. Its minimum occurs at $l=2$.
+
+For $l=2$ the derivative in $t$ has the sign of
+\[
+               -t(p^2+4t+4)+C(t+2).
+\]
+This concave quadratic is positive at $-1$. Hence a minimum on $[-1,t_0]$ occurs at one of its endpoints. We next give upper bounds $t_0$ that hold for the original triangle, also when its original $l$ exceeds two.
+
+\sub{The support constraint}
+The support centre lies on the perpendicular bisector of $XY$, at distance $w=\sqrt{(1+\sigma)^2-l^2/4}$ from its midpoint. Its squared distance to $O$ gives
+\[
+   lt\le 2wH-(1+\sigma)^2+(A+\sigma)^2-p^2.                 \tag{3}
+\]
+Only $t\ge0$ needs an upper bound. Dropping the negative terms gives $t\le\sqrt3 H$, hence $H\ge p/2>2$. The expression $2wH-(1+\sigma)^2$ increases with $\sigma$ and decreases with $l$. Use $l=2$ and the largest support radius.
+
+For $\sigma\le1$ we get $t+2\le\sqrt3 H$, giving
+\[
+ t_0=(\sqrt3\,U-1)/2,\qquad U=\sqrt{p^2-1}.
+\]
+At $t_0$, $H=(U+\sqrt3)/2$ and $\tan\theta=1/U$. Thus the two endpoint values are $2U-2C\arctan(1/U)$ and $U+\sqrt3-C\arctan(1/U)$. Since $W=2\sqrt3$, the excess over $W$ at the second endpoint is exactly half that at the first.
+
+\newpage
+\sect{4.1. The remaining endpoint tests}
+For the weighted rows, $(A+\sigma)^2-p^2\le-.12p+.0036$. Equation (3) therefore gives
+\[
+ t+1.88+.06p\le\sqrt{1.94^2-1}\ H .
+\]
+Write $b=1.94$ and $a=\sqrt{b^2-1}$. The tangent inequality for the convex function $t-a\sqrt{p^2-t^2}$ at $ap/b$ gives
+\[
+ t\le (a/b-.06/b^2)p-1.88/b^2 < .842p-.49=t_0 .
+\]
+At this extended endpoint, $H\ge .539p+.69$ for $p\ge25$. As $\arctan z\le z$ for $z\ge0$,
+\[
+ F\ge 2(.539p+.69)
+ \left(1-\frac{(p-1)^2+.258(p-1)-1.10}{p^2+2(.842p-.49)}\right)>3.527 .
+\]
+The height inequality follows by squaring. In the second inequality clear the positive denominator. In both cases the resulting quadratics have positive constant and nonnegative higher coefficients in $p-25$.
+
+\sub{One common tangent test}
+It remains to take $t=-1$ and $l=2$. For fixed $A$, $2U-2C\arctan(1/U)$ increases in $p$, so take $p=A+1$. Put $U=\sqrt{A^2+2A}$. We require
+\[
+              2U-2C\arctan(1/U)\ge W .                     \tag{4}
+\]
+The derivative of the left side, multiplied by $(A+1)U/2$, is at least
+\[
+ 1-2c-W/\pi+\frac{2(A+c)}{3(A+1)}>0.
+\]
+Indeed $z-\arctan z=\int_0^z v^2/(1+v^2)\,\dd v\ge z^3/[3(1+z^2)]$ for $z=1/U$. The last sign follows from $A\ge8$, $c\le.129$, and $W<3.527$.
+
+Only $A=A_0$ remains in each row. The rational upper bound
+$\arctan z\le z-z^3/3+z^5/5$ follows by integrating the finite geometric expansion. All seventeen margins in (4) exceed $.00066650$ with this bound. The smallest lower bound occurs for $(A_0,c,f)=(40,.1232,1.008)$. The checker rounds square roots outwards and uses $3.141592<\pi<3.141593$.
+
+This proves the ordinary one-large inequality with two unit neighbours. The same tangent test will also control a limiting configuration with two large vertices.
+
+\newpage
+\sect{5. One large disc with unequal radial distances}
+This section treats the final coupled rows and all cases with $.94$ fillers. Take $A\ge24$ and $\sigma\le.94$. Write the two centre distances from $O$ as $A+x\le A+y$ and their radii as $a,b\in\{.94,1\}$ in that order. Thus $a\le x\le a+1.88$, $b\le y\le b+1.88$. Set
+\[
+ d=y-x,\quad z=x+y,\quad l=|XY|,\quad h=\sqrt{l^2-d^2},
+ \qquad P_0=(A+x)(A+y).
+\]
+The cosine rule gives $h=2\sqrt{P_0}\sin(\theta/2)$ and $2\Delta=P_0\sin\theta$. The function $2\Delta-C\theta$ increases in $h$ at fixed $x,y$ for $0\le C\le A^2+2cA$, since
+\[
+ P_0\cos\theta-C=A^2+Az+(x^2+y^2-l^2)/2-C>0
+\]
+using $l\le4$, $c\le.32$. For a lower bound $h_0\le h$ with $h_0\le2$, evaluate at the corresponding smaller angle. At this angle $P_0\theta^2/6\le (2/3)/(1-1/24^2)<.67$ and $\theta\ge h_0/(A+z/2)$. Consequently
+\[
+ 2\Delta-C\theta\ \ge\
+ h_0\frac{A(z-2c)+xy+A^2+2cA-C-.67}{A+z/2}.                 \tag{5}
+\]
+Here $\sin\theta\ge\theta-\theta^3/6$ and the bracket is positive.
+
+\sub{A transverse lower bound from the support}
+For each row below, $h\ge\sqrt{l_0^2-d^2}$ when $d\le d_0$, and $h\ge h_*$ when $d\ge d_0$. The last column allows an adverse shift of the support centre.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$(a,b)$&$l_0$&$d_0$&$h_*$& $z_0$ & $K$ & $E$\\\midrule
+$(1,1)$&2&1.68&1.08&3.68&1.663&0\\
+$(1,.94)$&1.94&1.65&1.015&3.65&1.734&0\\
+$(.94,1)$&1.94&1.65&.85&3.53&1.734&.12\\\bottomrule
+\end{tabular}
+\end{center}
+The first statement follows from $l\ge l_0=a+b$. At $d_0$ both lower bounds apply. For the second, suppose $h<h_*$, $d\ge d_0$. Write $M=(X+Y)/2$ and the support centre as $M+q e+w n$ with $e=(Y-X)/l$ and a unit normal $n$. Then
+\[
+ q=\frac{(a+\sigma)^2-(b+\sigma)^2}{2l},\qquad
+ |w|\le\sqrt{1.94^2-l_0^2/4},\qquad 2|w|/l\le K .
+\]
+The altitude from $O$ is $H=2\Delta/l\le h(A+z/2)/l$. Also $(M-O)\cdot e=d(A+z/2)/l$. Expanding the squared support distance gives
+\[
+ (Kh+E)(A+z/2)\ \ge\
+ A(z-2\sigma)+xy-h^2/2+(a^2+b^2)/2+\sigma(a+b).
+\]
+Indeed $2qd/l\ge-E$ and $q^2+w^2=((a+\sigma)^2+(b+\sigma)^2)/2-l^2/4$.
+
+\newpage
+\noindent
+For fixed $x,y,h$ the right side is minimised in $\sigma$ at $.94$. Since $x\ge.94$ and $y\ge.94+1.65$, it exceeds $A(z-1.88)+4.4$. Yet $z\ge z_0$, $Kh_*+E<z_0-1.88$ and $(Kh_*+E)z_0/2<4.4$. This is impossible at $z=z_0$ and the right side increases faster in $z$. The transverse bounds follow.
+
+\sub{5.1. The coupled two-unit inequality}
+Take $x=1+u$, $y=1+v$, $u\le v$, $s'=u+v=2u+d$. Use $C=A^2+2cA-W/\pi$ with the maximum $W$ of Section 3. Set $h_0=\sqrt{4-d^2}$ for $d\le1.68$ and $h_0=1.08$ beyond that point. Equation (5) gives
+\[
+ 2\Delta-C\theta\ \ge\
+ h_0\left(2-2c+.95\min(s',2.1)\right).                    \tag{6}
+\]
+Indeed $xy\ge1+s'$ and $W/\pi>1.12$. The resulting fraction
+$[A(2-2c+s')+1.45+s']/[A+1+s'/2]$ is increasing in $s'$. Up to $2.1$ the required inequality follows from
+\[
+  1.45+s'+40(.05)s'\ge(1.4+.95s')(1+s'/2)
+\]
+by concavity of the difference and its two endpoint values.
+
+If $s'\ge2.1$, the right side of (6) already exceeds $3.527$. Otherwise add $2p(u)+2p(u+d)$ to it. At fixed $d$ this new expression is minimised at $u=0$. Indeed the slope of the geometric term is $1.9h_0$. When $d\le\beta/\lambda<.24$ this exceeds $4\lambda$. For larger $d$ at most one allowance varies and $1.9h_0>2\lambda$.
+
+It suffices to verify
+\[
+ h_0(2-2c+.95d)+2\beta+2(\beta-\lambda d)_+>3.527 .
+\]
+On $[0,1.68]$ the product of $\sqrt{4-d^2}$ with this positive increasing affine factor is concave by differentiation. Split at $\beta/\lambda$ and check the endpoints. Above $1.68$ the lower bound increases. The following values are rounded down, using $1.08$ at the last endpoint.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$A_0$&$0$&$\beta/\lambda$&$1.68$\\\midrule
+40&3.572&3.583&3.621\\
+48&3.560&3.575&3.613\\
+55&3.560&3.570&3.612\\\bottomrule
+\end{tabular}
+\end{center}
+This replaces the three most expensive cases of the final mixed-face calculation, comprising 63,345,965 recorded boxes.
+
+\newpage
+\sect{5.2. Faces with fillers}
+For two fillers the monotonicity preceding (5) suffices, since at $h=0$ the expression vanishes and there is no unit charge. For one filler take $C=A^2+2cA$ and denote the angle at the real unit by $\phi$. We must cover $W\phi/\pi$, allowing the indicated edge payment only in the final rows.
+
+\sub{The nearer disc is the filler}
+The cosine rule gives $\phi\le\pi/2$. Here $z\ge1.88+d$, $xy>.67$ and $A+z/2\le1.12A$. Thus (5) bounds the surplus below by
+\[
+            h_0(1.24+d)/1.12.
+\]
+Use $h_0=\sqrt{1.94^2-d^2}$ to $d=1.65$ and $.85$ thereafter. Concavity on the first interval and monotonicity on the second reduce the test to $d=0,1.65$, taking the lower value at the break. Both exceed $3.527/2$.
+
+\sub{The nearer disc is the real unit}
+Now $x=1+u$, $z=2+2u+d$ and $d\le1.82$. From the cosine rule
+\[
+ \cos\phi=\frac{h^2}{2l(A+x)}-\frac{d}{l}\ge-\frac{d}{l}.
+\]
+In particular $\phi/\pi\le1/2+d/3.88$ by convexity of arcsine on $[0,1]$. Also $h\ge1.015$, so $d/l\le1.82/\sqrt{1.82^2+1.015^2}<.89<\cos(\pi/7)$. This gives $\phi/\pi\le6/7$.
+
+Take $h_0=\sqrt{1.94^2-d^2}$ up to $1.65$ and $1.015$ thereafter. In the ordinary weighted rows, $c\le.129$ and $A\ge24$, so (5) is at least $h_0(1.742+d)/1.12$. In the final rows $A\ge40$, hence (5) plus the doubled allowance is at least
+\[
+ \frac{h_0(1.36+2u+d)}{1.072}+2(\beta-\lambda u)_+
+ \ \ge\ \frac{h_0(1.36+d)}{1.072}+.386.
+\]
+The last inequality uses $2h_0/1.072>2\lambda$.
+
+Compare each bound with $3.527(1/2+d/3.88)$ on $[0,1.5]$ and $3.527(6/7)$ thereafter. Concavity reduces the first two intervals to their endpoints, and the lower bounds increase after $1.65$. At $d=1.5$ the affine angle bound is the larger one. The following table uses conservative rounding.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+$d$ & Ordinary lower & Coupled lower & Required upper\\\midrule
+0 &3.017&2.847&1.764\\
+1.5&3.561&3.668&3.128\\
+1.65&3.073&3.235&3.024\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\sect{6. Faces with two large vertices}
+We adapt the minimisation in stage 9, pp.~4--5. The mixed-face bound here requires no edge allowance for \emph{any} two-large face. Put the large centres at $(\pm h,0)$, $h=A+g$, and the third at $(x,y)$ with $x,y\ge0$. Its radius is $b$, its full weight $w$ is $W$ for a real unit and zero for a $.94$ filler. By support tangency $g\le\sigma\le b$, $x\le2$. The opposite-edge property gives $y\ge b$. With $C=A^2+2cA-w/\pi$ we need
+\[
+ 2hy-C\left(\arctan\frac y{h-x}+\arctan\frac y{h+x}\right)\ge w. \tag{7}
+\]
+Set $P_1=A+b$. The left side increases in $y$ since both squared distances are at least $P_1^2>C$. Thus reduce $y$ to $\max(b,\sqrt{P_1^2-(h-x)^2})$. On the square-root branch its derivative in $x$ is
+\[
+ \frac{2h}{y}\left[h-x-\frac{C(h+x)}{P_1^2+4hx}\right]>0.
+\]
+The numerator in brackets after clearing is
+$(h-x)(P_1^2-C)+2x[2h(h-x)-C]$, positive for $A\ge8$, $x\le2$, $c\le.32$. On the horizontal branch $y=b$ one has $h-x\ge h_*=\sqrt{P_1^2-b^2}$. Thus the area is at least $2h_*b$ and each arctangent is at most $\arctan(b/h_*)$. The same comparison holds at a transition reached by decreasing $x$ on the square-root branch.
+
+It suffices to evaluate at $x=0$, $Y=\sqrt{P_1^2-h^2}$. The resulting function $2hY-2C\arctan(Y/h)$ is concave in $h$ since its derivative is $4Y-2(P_1^2-C)/Y$. For $b=1$ and unit saturation, use $h\in[A,h_*]$. The far endpoint is exactly (4). For a filler extend to $h=A+.94$, giving zero at that far endpoint. For a real unit with $.94$ saturation, $h\le A+.94<h_*$ and the far endpoint gives
+\[
+ 2Y(h^2-C)/h\ge 2\sqrt{2A(.06)}\frac{2(.94-c)}{1+.94/A}>3.527.
+\]
+The final sign uses $(A,c)=(24,.129)$ or $(40,.320)$ as appropriate.
+
+\sub{Near endpoints}
+Use $g=0$ for ordinary rows and $g=.12$ for the final rows. Write $V=Y^2/h=2(b-g)+(b-g)^2/h$. We have $C\ge h^2$. At these endpoints the left side of (7) divided by $2Y$ is at least
+\[
+  2(g-c)+\frac{2cg-g^2+w/\pi}{h}
+    +\frac C{h^2}\left(\frac V3-\frac{V^2}{5h}\right) .       \tag{8}
+\]
+This follows from the same degree-five arctangent bound used in (4).
+
+\newpage
+\noindent
+For real units $V\le2.125$ and $w/\pi>1.10>V^2/5$. It is enough to check
+\[
+  2\sqrt{2A_0(1-g)}
+     \left(2(g-c)+\frac{2(1-g)}3\right)>w.
+\]
+The twenty endpoint tests pass. For fillers $w=0$. In ordinary rows use $A\ge24$, $V\le1.92$, $c\le.129$ in (8). For the coupled rows use $h\ge40$, $V\le1.78$, $c\le.32$. Both give a positive lower bound. This completes (7).
+
+\sub{Restoring the actual middle-disc weight}
+In stage 10 the actual weight is $W' u_D/N$, where $W'=2\sqrt3 f\le W$, $N=n-4$ and $u_D$ is the positive part of the number of sites assigned to $D$ minus four. Put $d_D=N-u_D$. For two large vertices (7) has already paid the entire charge. The original two-edge deficit check is therefore unnecessary.
+
+For one large vertex, a positive allowance requires gap below $.24$. At its incident real unit, the cosine rule bounds the cosine of the angle by $4/82+.30/1.94<.21$ since the two radial distances differ by at most $.30$ in the direction that raises the cosine. The angle therefore exceeds $1.30$ radians. The decrease in doubled charge is at least
+\[
+        \frac{2\sqrt3(1.30)}{\pi}\,\frac{d_D}{N}
+          >2(.71)\,\frac{d_D}{N}.
+\]
+This pays for replacing $p(u)$ by $(\beta-\lambda u-.71d_D/N)_+$ on the single incident large edge. When summing one may still use the original nonnegative allowances for all nearby pairs, exactly as required by the boundary test.
+
+\sect{7. Compressing the final density comparisons}
+For a fixed row let $B$ denote the upper large radius, $G$ the certified half-gap bound, $\eta$ the boundary coefficient, $c$ the collar coefficient and $n$ the uniform site cap. Put
+\[
+ q=.9069\left(\frac B{B+G}\right)^2,\qquad
+ v_j=j/1000,\qquad \mu_j=\frac{n-4}{3.464101\,v_j^2 f_j}.
+\]
+Here $f_j$ is the actual certified factor of the active middle-radius bin. After the cancellation in stage 10, pp.~3 and 9, the necessary inequality for a competitor is
+\[
+ 1\le\frac4{322.23}+
+ \left(1+\frac{\eta}{3.141592R}-\frac4{3.141593R^2}\right)Q
+ +\mu_j\left[1-(1+2cv_j/R)Q\right].                       \tag{9}
+\]
+We use $0\le Q\le q$ and $R/v_j\ge40$. The bracket is positive since $q\le.9069$.
+
+\newpage
+\sect{7.1. A dominance test before taking endpoints}
+Suppose $i\le j$ in the same row and $i^2 f_i\le j^2 f_j$. Then $\mu_i\ge\mu_j$ and $v_i\le v_j$. Both factors of the last product in (9) for $i$ dominate those for $j$ at the same $R,Q$. This comparison is made \emph{before} taking the endpoint in $R$. The surviving test for $i$ uses the entire row's $R,Q$ bounds, so it need not assume that a covering in bin $j$ also belongs to bin $i$.
+
+Scan the active bins in increasing order. Keep the first and each strict new minimum of the integer $j^2(10^5f_j)$. Only at those indices set
+\[
+ t_i=\eta/3.141592-2c\mu_i v_i,\quad
+ p_i=1-\mu_i+t_i/B-4/(3.141593B^2).
+\]
+Check $t_i\le0$. Since $R\le B$, the right side of (9) is at most
+\[
+          4/322.23+\mu_i+\max(0,p_i q).
+\]
+The supplied checker reconstructs the active bins from the 109 boxes, matches the stage 9 output to the stage 10 input, and uses the recorded factors as inputs. It regenerates the retained rational margins from the row data. There are 296 retained tests over 295 rows. Only row 269 requires a second index.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$j$ & $10^5 f_j$ & $j^2(10^5 f_j)$\\\midrule
+4506 &101400&2,058,829,250,400\\
+4527 &100400&2,057,570,391,600\\\bottomrule
+\end{tabular}
+\end{center}
+The smallest retained slack is greater than $8.38949\cdot10^{-7}$ at row 294, $j=5124$. This is a local density margin. The score gap over the entire admissible family can tend to zero.
+
+\sect{8. Verification and remaining work}
+Run \texttt{python check\_estimates.py} in this folder. The script uses integer square roots and rational arithmetic, with the original stage archives in the parent directory. It checks endpoint constants, matches the previous two-row witnesses, and tests the reduced density comparisons. For the source locations see stages 1 (pp.~7--8), 6 (pp.~2--3), 7 (p.~5), 8 (pp.~4--6), 9 (pp.~4--5) and 10 (pp.~3--9). The geometric derivations themselves are pen-and-paper arguments. The comparison reduction still requires the certified factors and capacities of all active bins, including the 177 distinct values of $j$.
+
+The principal remaining tasks for a unified proof are to justify the surviving boundary recurrences and the real-face transfer checks, and to verify the interval covers and their implementation. The endpoint estimates above leave the original certificates intact, so these tasks can be reviewed independently. The counts in Section 1 refer to the current source argument. They should be revised if the geometric hypotheses or weights change.
+\end{document}
+

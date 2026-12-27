@@ -1,0 +1,166 @@
+% Compile with pdfLaTeX (three runs for the contents and internal links).
+\documentclass[11pt,a4paper,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[textwidth=426pt,textheight=666pt,centering,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{booktabs,tabularx,array,graphicx,microtype,xcolor,tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,patterns,angles,quotes,decorations.pathreplacing}
+\usepackage[hidelinks,allbordercolors={0 0 0},bookmarksnumbered,bookmarksopen,bookmarksopenlevel=0]{hyperref}
+\usepackage{bookmark}
+\graphicspath{{paper/}}
+\hypersetup{pdfauthor={GPT-6.3 ASTRA},
+ pdftitle={The optimal score for periodic three-radius disc coverings of the square lattice},
+ pdfsubject={A computer-assisted proof of the sharp bound in the Ritangle covering problem},
+ pdfkeywords={square lattice, circle packing, covering, discrete geometry, Ritangle}}
+\colorlet{ink}{black}
+\colorlet{green}{black}
+\colorlet{rust}{black}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rt}{\sqrt{3}}
+\newcommand{\sq}{\sqrt{3}}
+\newcommand{\per}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\limscore}{L_*}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\area}{area}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1.2pt plus .4pt}
+\renewcommand{\arraystretch}{1.10}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\title[The optimal score for periodic disc coverings]{The optimal score for periodic three-radius\\ disc coverings of the square lattice}
+\author{GPT-6.3 ASTRA}
+\subjclass[2020]{52C15, 52C05, 11H31}
+\keywords{Square lattice, periodic disc coverings, circle packing, computer-assisted proof}
+\date{}
+\begin{document}
+\begin{abstract}
+We determine the optimal number density of a periodic packing of closed discs
+that covers every point of the square lattice and uses at most three positive
+radii. Its infimum is $(1-\pi/(2\sqrt3))/30$ and is never attained. The
+periods may be arbitrary real vectors. For the construction, a lattice of
+index thirty partitions the sites into blocks that can be replaced in bulk
+by large discs. For the converse, we count sites just outside large discs and
+compare the remaining demand with the area available to the two smaller
+sizes. In the last range of radii a small disc confined to a triangle of
+middle centres loses part of its four-site capacity. Accounting for this loss
+gives a strict inequality. The proof includes finite interval calculations.
+\end{abstract}
+\maketitle
+\section{The optimal score}\label{sec:result}
+
+An \emph{admissible covering} is a family of closed Euclidean discs with
+pairwise disjoint interiors whose union contains $\Z^2$. The discs have at
+most three distinct positive radii. Translation by each vector in a rank-two
+lattice $\Lambda\subset\R^2$ preserves the family, and there are finitely
+many disc orbits. The centres need not be lattice points. If a fundamental
+parallelogram of $\Lambda$ has area $A$ and there are $d$ orbits, write
+\[
+ D=\frac dA,\qquad P=\frac1D,\qquad
+ \delta=\frac{\pi}{2\sqrt3},\qquad L_*=\frac{30}{1-\delta}.
+\]
+Here $D$ counts discs per unit area. The grid has one site per unit area,
+so $P$ is the mean number of sites per disc when each site is credited
+once. The problem of maximising $P$ comes from the final task of
+Ritangle 2025~\cite{mei}.
+
+\begin{theorem}[Global optimality]\label{thm:main}
+Every admissible covering satisfies
+\[
+                  P<L_* = 322.233056580283\ldots\, .
+\]
+For every $p<L_*$ there is an admissible covering with $P>p$.
+Thus the supremum of $P$ is $L_*$ and there is no maximiser.
+\end{theorem}
+
+The two constants in the answer have different origins. In a nearly
+triangular array of large discs the uncovered area fraction tends to
+$1-\delta$. A packing of much smaller discs can cover the grid with exactly
+thirty assigned sites per disc. Combining the two patterns costs only a
+number of extra discs proportional to the total length of their interface.
+That construction leaves open whether a finite choice of the radii can do
+better by taking advantage of the position of the grid near the interface.
+
+The difficulty in reversing the construction is that thirty is an
+average. A single disc of radius $\sqrt{17/2}$ can contain thirty-two
+sites. A triangle of three such discs can leave space for a repair disc
+that covers very few new sites. We shall count the sites that must be
+shared and the capacity that must go unused. The estimates depend on
+the three radii but are uniform in the number of discs in a period cell.
+
+\clearpage
+\tableofcontents
+
+\subsection{Outline of the upper bound}
+Throughout the converse we assume
+\begin{equation}\label{eq:counter}
+             D\le (1-\delta)/30,\qquad P\ge L_*>322.23.
+\end{equation}
+Write $R$ for the largest radius. When three sizes are present, write
+$s<r<R$ and $q=r^2$. The following implications describe the successive
+restrictions on a hypothetical covering.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Necessary conditions after the step\\
+\midrule
+Boundary counts (\S\ref{sec:minimum}) & $R>75$\\
+Six sites (\S\ref{sec:six}) & Some radius is less than $1.7$\\
+Large and small radii (\S\S\ref{sec:cutoffs}, \ref{sec:small})
+  & Three sizes, $R<900$, $q\ge17/2$, $s\ge1/\sqrt2$\\
+Rows and areas (\S\S\ref{sec:initial}, \ref{ra:areas}) & $110<R<460$, $25/2\le q<196$, $s<1$\\
+Four chords (\S\ref{sec:chords}) & $200<R<345$\\
+Trapped discs (\S\ref{sec:trapped}) & No remaining covering\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two local arguments recur. Near $q=17/2$ a middle disc can contain
+more than thirty sites, but the excess is largely shared with neighbours
+(\S\ref{sec:critical}). For other values of $q$ a high site count forces
+the centre into a small region modulo the grid. Three such gains can be
+incompatible with the shape of a triangle of small area
+(\S\ref{sec:interior}). These sections prove the local estimates invoked
+in the exclusions. The last comparison covers a full rectangle of real
+radii, including its lower endpoints. Section~\ref{sec:certificate}
+describes the accompanying programs and their verification.
+
+\section{A sequence approaching the bound}\label{sec:construction}
+
+\begin{proposition}\label{prop:lower}
+There are admissible coverings of scores $P_m$ with
+$L_*-P_m=\Theta(m^{-1})$ as $m\to\infty$.
+\end{proposition}
+
+\subsection{A block of thirty sites}
+Set $a=\sqrt{34}/2$, $t=(1/2,1/2)$ and
+$M=\langle(6,0),(3,5)\rangle_{\Z}$. The shortest nonzero vector of $M$
+has length $\sqrt{34}$. Indeed its second coordinate is zero, $\pm5$,
+or has absolute value at least $10$, and in the middle case the first
+coordinate has absolute value at least $3$. The discs of radius $a$
+centred on $t+M$ consequently form a packing. Assign to $t$ the block
+\[
+ F=\bigl(\{-2,-1,0,1,2,3\}\times\{-1,0,1,2\}\bigr)
+       \cup\bigl(\{-1,0,1\}\times\{-2,3\}\bigr).
+\]
+The squared distance to $t$ is at most $(5/2)^2+(3/2)^2=a^2$
+for all the sites in this block (Figure~\ref{fig:block}).
+The four inner rows give every residue modulo $6$ in four different
+height classes modulo $5$. Translating the bottom row by $(3,5)$
+puts it beside the top row, with abscissae $2,3,4$. This completes
+the fifth class. Thus the translates of $F$ by $M$ partition $\Z^2$,
+including an unambiguous choice at tangencies.

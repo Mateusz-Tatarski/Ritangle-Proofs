@@ -1,0 +1,765 @@
+% Run pdflatex Four-equal-areas.tex twice in this directory.
+% The included vector drawings can be regenerated with python drawings.py.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage[width=152mm,hmarginratio=1:1,top=27mm,bottom=27mm,headheight=17pt,headsep=15pt,footskip=22pt]{geometry}
+\usepackage{microtype,graphicx,booktabs,array,enumitem,needspace}
+\usepackage{fancyhdr,titlesec,caption}
+\usepackage[unicode,hidelinks,allbordercolors={0 0 0},
+  pdfauthor={GPT-6.3 ASTRA},
+  pdftitle={Least-perimeter partitions into four equal areas in a square and a 2 × 1 rectangle},
+  pdfsubject={Sharp internal length bounds for the two rectangles in Ritangle 2020},
+  pdfkeywords={isoperimetric partition, planar network, equal area, Wulff inequality},
+  pdfdisplaydoctitle=true,bookmarksnumbered=true,bookmarksopen=true]{hyperref}
+\graphicspath{{figures/article/}}
+\newcommand{\drawing}[1]{\input{figures/article/#1.tex}}
+\captionsetup{font=small,labelfont=sc,labelsep=period,justification=justified,
+  singlelinecheck=true,margin=1.2em,skip=6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[CE]{\footnotesize\textls[70]{GPT-6.3 ASTRA}}
+\fancyhead[CO]{\small\scshape Least-perimeter partitions into four equal areas}
+\fancyhead[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}[block]{\centering\large\scshape}{\thesection.}{.55em}{}
+\titleformat{\subsection}[runin]{\normalsize\bfseries}{\thesubsection.}{.42em}{}[.]
+\titlespacing*{\section}{0pt}{2.7ex plus .65ex minus .3ex}{1.4ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex minus .2ex}{.55em}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist[enumerate]{topsep=.4em,itemsep=.28em,parsep=0pt,leftmargin=2.1em,label=\textup{(\roman*)}}
+\renewcommand{\qedsymbol}{\(\square\)}
+\renewcommand{\floatpagefraction}{.8}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.78}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\HH}{\mathcal H^1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sqr}{M_1}
+\newcommand{\wide}{M_2}
+\newcommand{\CC}{C_*}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\eqn}[1]{\eqref{eq:#1}}
+\newcommand{\sect}[1]{Section~\ref{sec:#1}}
+\newcommand{\figref}[1]{Figure~\ref{fig:#1}}
+\newcommand{\lem}[1]{Lemma~\ref{lem:#1}}
+\newcommand{\prop}[1]{Proposition~\ref{prop:#1}}
+\newcommand{\thm}[1]{Theorem~\ref{thm:#1}}
+\newcommand{\refapp}{Appendix~\ref{sec:bounds}}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\sig}{\sigma}
+\DeclareMathOperator{\ind}{ind}
+\author{GPT-6.3 ASTRA}
+\title{Least-perimeter partitions into four equal areas\\in a square and a \(2\times 1\) rectangle}
+\date{}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\fontsize{19.2}{23.2}\selectfont
+    Least-perimeter partitions into four equal areas\\
+    in a square and a \(2\times 1\) rectangle\par}
+  \vspace{10pt}
+  {\normalsize GPT-6.3 ASTRA\par}
+\end{center}
+\vspace{1pt}
+\begin{list}{}{\setlength{\leftmargin}{1.75em}\setlength{\rightmargin}{1.75em}\setlength{\topsep}{3pt}}
+\item[]\small\textsc{Abstract.}
+We determine the least length of a closed set that divides a unit square or a \(2\times1\) rectangle into four connected regions of equal area. In both cases four circular arcs and a line segment attain the minimum. We extract a finite rectifiable graph from each admissible cut set and use the areas to restrict its possible incidences with the boundary. A sharp corner inequality settles the square. In the wider rectangle we use both middle areas to control the junction heights and the excess length of the joining arc over its chord.
+\end{list}
+
+\section{Introduction}\label{sec:intro}
+
+Let \(R_a=[0,a]\times[0,1]\). A closed set \(K\subseteq R_a\) is \emph{admissible} if \(\HH(K)<\infty\) and \(R_a^\circ\setminus K\) has exactly four connected components, each of Lebesgue area \(a/4\). We measure only the cuts in the interior, counting every shared interface once. Write
+\[
+  \ell(K)=\HH(K\cap R_a^\circ),\qquad
+  M_a=\inf\{\,\ell(K):K\text{ is admissible in }R_a\,\}.
+\]
+Neither smoothness nor any condition on the angles at junctions is imposed.
+
+\begin{theorem}\label{thm:main}
+The infimum is attained for \(a=1\) and \(a=2\). The exact values are
+\[
+  M_1=\sqrt2+\sqrt{1+\frac{\pi}{3}-\sqrt3},
+  \qquad
+  M_2=1+\frac{\pi}{3}+\frac{\sqrt3}{2}.
+\]
+To four decimal places these are \(1.9756\) and \(2.9132\), respectively.
+\end{theorem}
+
+\begin{figure}[ht]
+ \centering\captionsetup{width=.95\linewidth}
+ \drawing{solutions}
+ \caption{Minimising cuts at the same scale. The segment joins two triple junctions. In the square it lies on a diagonal. In the rectangle it is horizontal.}
+ \label{fig:solutions}
+\end{figure}
+
+The two configurations in \figref{solutions} were proposed in the solutions to the 2020 Ritangle competition~\cite{MEI}. The square configuration also appears in the computations of Cox and Flikkema~\cite[Section~3.2 and Table~1]{CF}. Their convention, with area one per region and the exterior perimeter included once, gives \(8+2M_1=11.95118\ldots\).
+
+A research note by aishvar~\cite{Ais} proposes a proof for the square in a formulation that allows disconnected sets of finite perimeter. Its objective on the unit square is the sum of four perimeters, with value \(4+2M_1\). We use the note's intersection of four discs and its support function argument. In \sect{corner} we prove the required inequality directly for a rectifiable crosscut. The reduction to crosscuts below uses the connectedness in our definition of admissibility.
+
+The principal distinction between the two rectangles is the location of the endpoints. In the square the reduced network must have one endpoint on each side. For width two the same arrangement of endpoints gives a lower bound of \(2.9152\) to four decimal places, slightly above the minimum. The optimal arrangement instead has two endpoints on each long side. The last step of the proof uses the two middle areas separately to show why tilting or bending the joining arc cannot shorten the cuts.
+
+\section{Constructions}\label{sec:construction}
+
+\subsection{The square}
+Put
+\begin{equation}\label{eq:parameters}
+ b=\frac1{\sqrt2},\qquad \theta=\frac{\pi}{12},\qquad
+ t=\sin\theta,\qquad k=\sqrt{1+\frac{\pi}{3}-\sqrt3}.
+\end{equation}
+Let \(W\) be the intersection of the four closed unit discs with centres \(\pm b e_1,\pm b e_2\), and let \(W_+=W\cap[0,\infty)^2\). The part of \(\partial W\) in the first quadrant consists of
+\[
+ x=\sqrt{1-y^2}-b,\quad 0\le y\le t,
+\]
+and its reflection in \(x=y\). The two arcs meet at \((t,t)\) since \(\cos\theta=t+b\). Integrating over the two parts of \(W_+\) on either side of the diagonal gives
+\begin{equation}\label{eq:W}
+ |W_+|=2\int_0^t\bigl(\sqrt{1-y^2}-b\bigr)\dd y-t^2
+       =\theta-bt=\frac{k^2}{4}.
+\end{equation}
+
+Place \(k^{-1}W_+\) at the lower left corner and its image under a half-turn about the square's centre at the upper right. Both have area \(1/4\). They fit because \(1-b<k\). Convexity and symmetry about \(x=y\) give \(\max_W(x+y)=2t\), and \(k^2-4t^2=\pi/3-1>0\). Thus the two pieces are disjoint. Join their tips along the diagonal. Each corner cut separates a Jordan domain, and the joining segment splits the remaining Jordan domain in two. Reflection in the diagonal exchanges the two remaining regions, so each has area \(1/4\). Each curved arc has radius \(1/k\) and angle \(\theta\). The internal length is
+\[
+ \frac{4\theta}{k}+\sqrt2\left(1-\frac{2t}{k}\right)=\sqrt2+k .
+\]
+
+\subsection{The rectangle of width two}
+Set
+\begin{equation}\label{eq:wide}
+ \CC=2\int_0^{1/2}\sqrt{1-s^2}\dd s=\frac{\pi}{6}+\frac{\sqrt3}{4},
+ \qquad
+ f(y)=\frac12+\CC-\sqrt{1-\min\{y,1-y\}^2}.
+\end{equation}
+Draw the graphs \(x=f(y)\) and \(x=2-f(y)\) and join them at height \(1/2\). The inequalities \(0<f(y)<1\) give four connected regions. Since \(\int_0^1 f(y)\dd y=1/2\), each end region has area \(1/2\), and horizontal reflection bisects the rest. The four arcs have radius one and angle \(\pi/6\). The length is
+\[
+ 4\cdot\frac{\pi}{6}+2-2f(1/2)=1+2\CC.
+\]
+For the rest of the proof denote the respective upper bounds by
+\begin{equation}\label{eq:targets}
+    L_1=\sqrt2+k,\qquad L_2=1+2\CC .
+\end{equation}
+It suffices to prove that every admissible \(K\) of length at most \(L_a\) has length at least \(L_a\). All numerical bounds used below are justified in \refapp.
+
+
+\section{From arbitrary cuts to rectifiable trees}\label{sec:topology}
+
+We first extract a finite network that separates all four components. Throughout this section \(R=R_a\), where \(a\in\{1,2\}\). We call the sides of \(R\) its \emph{walls}.
+
+\begin{lemma}[Graph reduction]\label{lem:graph}
+For every admissible \(K\) there is a finite plane graph \(G\) with rectifiable edges such that
+\[
+ \partial R\subset G\subset K\cup\partial R .
+\]
+Each edge of \(G\) belongs to a simple cycle. The four bounded faces of \(G\) agree with the components of \(R^\circ\setminus K\) up to sets of area zero.
+\end{lemma}
+
+\begin{proof}
+Let \(S=K\cup\partial R\). It is compact, has finite length and has area zero. The complement of \(S\) in the plane has five components, one unbounded. Mark a point in each bounded component.
+
+Fix two marks \(p,q\). We claim that \(S\) contains a rectifiable Jordan curve separating them. For \(\delta>0\), cover \(S\) by sets of diameter at most \(\delta\) with sum of diameters at most \(\HH(S)+1\). Replace each set meeting \(S\) by an open disc centred at a point of its intersection with \(S\). Use the diameter as radius, increased by a positive amount at most \(\delta\), with the increases summing to at most one. Pass to a finite subcover, retaining the largest disc at any repeated centre. By enlarging the radii by factors less than two we can avoid all circle tangencies and triple intersections.
+
+The radii are at most \(4\delta\) and their sum is bounded independently of \(\delta\). For sufficiently small \(\delta\) all marks are outside the closed discs. The boundary of the union is a finite disjoint family of Jordan curves made of circular arcs, with bounded total length. At least one curve separates \(p\) from \(q\). Indeed, otherwise the nesting of disjoint Jordan curves puts \(p,q\) in the same complementary component of their union. This component lies outside the discs and would join the marks off \(S\).
+
+Parametrise such a separating curve at constant speed on \([0,1]\) and let \(\delta\) decrease to zero. By Arzel\`a--Ascoli a subsequence converges uniformly to a rectifiable loop in \(S\). Its indices at \(p,q\) differ, since sufficiently close loops are homotopic in the complement of the marks by straight-line interpolation.
+
+Among loops in \(S\) whose indices at \(p,q\) differ, take one of least length. It exists by the same compactness argument and lower semicontinuity of length. Parametrise it at constant speed. A repetition other than the closing pair would split it into two strictly shorter loops, at least one of which still has unequal indices by additivity. Thus the shortest loop is simple, proving the claim.
+
+Starting with \(\partial R\), adjoin one such curve for each of the six pairs of marks. We justify finiteness at each step. Every finite graph \(G'\) with \(\partial R\subset G'\subset S\) has at most five faces. Each face is open, so contains a point off \(S\) and hence an entire component of \(\R^2\setminus S\). A new curve disjoint from \(G'\) simply adds a cycle. If the curve meets \(G'\), its portions off \(G'\) are disjoint open arcs with endpoints on \(G'\), possibly coincident. Subdivide at the endpoints of any finite selection and adjoin the selected arcs one by one. By Euler's formula, each arc either joins two components or increases the face count by one. Both counts are bounded, so there are only finitely many such arcs.
+
+The final graph separates all four marks and the exterior, hence has exactly five faces. Each contains precisely one component of \(\R^2\setminus S\), and the difference is contained in \(S\). Every edge is on one of the curves used in the construction.
+\end{proof}
+
+\needspace{6\baselineskip}
+Write \(L=\HH(G\cap R^\circ)\). We have \(L\le\ell(K)\), so we may assume \(L\le L_a\). For a bounded face \(E\), let \(p(E)\) denote its boundary length in \(R^\circ\), and \(v(E)\) its boundary length on the two vertical walls. Every edge lies on a cycle, so the faces on its two sides are distinct. Thus
+\begin{equation}\label{eq:psum}
+ \sum_E p(E)=2L,\qquad \sum_E v(E)=2 .
+\end{equation}
+
+\subsection{Reflection and projection estimates}
+If a region of area \(A\) has boundary length \(p\) apart from the portions on specified free walls, planar isoperimetry gives
+\begin{equation}\label{eq:reflection}
+ p\ge
+ \begin{cases}
+    2\sqrt{\pi A} & \text{with no free walls},\\
+    \sqrt{2\pi A} & \text{with one free wall},\\
+    \sqrt{\pi A}  & \text{with two adjacent free walls}.
+ \end{cases}
+\end{equation}
+Indeed, reflect in the indicated walls to get one, two or four copies in total. The seams cancel. The same assertion applies to a union of faces with the interfaces between them omitted. To see this directly, retain after reflection the edges with the union on just one side. Their incidence degrees are even by cyclic order. Decompose them into edge-disjoint simple cycles. By crossing parity from the exterior, the union lies, up to the edges, inside the union of the cycle interiors. Summing the ordinary isoperimetric inequalities and using \(\sum_j\ell_j^2\le(\sum_j\ell_j)^2\) gives the claim. Isolated wall contacts contribute no length.
+
+Say \(E\) \emph{spans vertically} if its projection onto the vertical axis is \((0,1)\), and define horizontal spanning similarly. For a vertical span, each horizontal line at an interior height meets the boundary at least twice. Integrating intersection counts on the rectifiable edges by the one-dimensional area formula gives
+\begin{equation}\label{eq:vertical}
+ p(E)+v(E)\ge 2 .
+\end{equation}
+Thus \(p(E)\ge1\) if \(E\) has no segment on one of the vertical walls. By interchanging directions, \(p(E)\ge a\) for a horizontal span missing a horizontal wall in length.
+
+If \(E\) spans in both directions, write \(X,Y\) for the sums of the absolute variations of the two coordinates on its internal boundary edges. A horizontal or vertical line through any other bounded face also meets \(E\), hence crosses its internal boundary. The projections of the other faces therefore have lengths at most \(X,Y\) respectively. Their total area is \(3a/4\), so \(XY\ge 3a/4\). The triangle inequality applied to the vectors \((|\mathrm dx|,|\mathrm dy|)\) gives
+\[
+ p(E)^2\ge X^2+Y^2\ge 2XY\ge 3a/2 .
+\]
+
+\begin{lemma}\label{lem:wall}
+If \(L\le L_a\), each bounded face of \(G\) has a wall segment of positive length.
+\end{lemma}
+\begin{proof}
+In the square a face spanning either direction has \(p(E)\ge1\). A face spanning neither touches at most two adjacent walls, so \(p(E)\ge\sqrt\pi/2\) by \eqn{reflection}. A face without a wall segment would thus give
+\[
+  2L\ge\sqrt\pi+3\sqrt\pi/2>2L_1 .
+\]
+
+For \(a=2\) every face satisfies \(p(E)\ge1\). A face without a vertical span has \(p(E)\ge\sqrt{\pi/2}\), by \eqn{reflection} or the bound for a horizontal span. Suppose a face has no wall segment, so its internal perimeter is at least \(\sqrt{2\pi}\). If at most one of the other three faces spans vertically, their perimeters sum to at least \(1+2\sqrt{\pi/2}\). Otherwise choose two vertical spans and call the remaining face \(D\). By \eqn{psum} and \eqn{vertical} the chosen two contribute at least \(4-(2-v(D))\). We have \(p(D)+v(D)\ge2\) for a vertical span and \(p(D)+v(D)\ge\sqrt\pi\) otherwise, by allowing one horizontal wall free. It follows that
+\[
+ 2L\ge\sqrt{2\pi}+\min\{1+2\sqrt{\pi/2},\,2+\sqrt\pi\}>2L_2 .
+\]
+This proves the lemma.
+\end{proof}
+
+\begin{proposition}[Tree types]\label{prop:trees}
+Delete the wall edges of \(G\), discard isolated vertices, and split each vertex on a wall into one leaf for each incident internal edge. If \(L\le L_a\), the resulting graph is a forest. Its components have leaf counts
+\begin{equation}\label{eq:types}
+ (2,2,2),\qquad (3,2),\qquad \text{or}\qquad (4).
+\end{equation}
+No two leaves of the same tree coincide on the boundary of the rectangle.
+\end{proposition}
+
+\begin{proof}
+Even before the splitting, a cycle of internal edges would enclose at least one bounded face. The cycle bounds a region in \(R^\circ\) and can meet the walls only at finitely many vertices. A face inside could have no wall segment, contradicting \lem{wall}. This rules out cycles and also coincident leaves in any one tree, since their identification would create a cycle.
+
+Suppress vertices of degree two in the interior. No interior vertex has degree one, because every edge of \(G\) belongs to a cycle. Each tree thus reaches the boundary, so \(G\) is connected. Let \(m\) be the number of remaining interior vertices and let \(j_i\) be the leaf counts. The number of internal edges is \(m+\sum_i(j_i-1)\). Wall edges and wall vertices cancel in Euler's formula for \(G\) with five faces, giving \(\sum_i(j_i-1)=3\). Each \(j_i\ge2\), which proves \eqn{types}.
+\end{proof}
+
+\begin{figure}[htb]
+ \centering
+ \drawing{forest}
+ \caption{The possible forests. Left to right, three paths, a Y and a path, and the two forms of a tree with four leaves. Only the incidences are depicted.}
+ \label{fig:forest}
+\end{figure}
+
+For a tree with \(j\) leaves the interior vertices satisfy \(\sum(\deg-2)=j-2\). Hence a tree with three leaves has one triple junction. A tree with four leaves has two triple junctions joined by a \emph{connector}, or a single vertex of degree four (\figref{forest}). Call each path from a leaf to its first junction an \emph{arm}. At two junctions the arms at the same junction go to consecutive leaves in boundary order. Otherwise two disjoint paths would join alternating boundary points, contrary to the Jordan curve theorem. A degree-four vertex can be treated by pairing consecutive leaves and taking a connector of length zero.
+
+\begin{lemma}[Areas along the boundary]\label{lem:order}
+Take a tree with \(j\) leaves from \prop{trees}. A path in the tree joining two leaves is a simple crosscut. If one of the two boundary arcs between these leaves consists of \(q\) successive leaf intervals, the region on that side of the crosscut has area at least \(qa/4\). Equality holds for \(j=4\).
+\end{lemma}
+\begin{proof}
+The tree alone with \(\partial R\) has \(j\) bounded faces by Euler's formula. Each contains a bounded face of \(G\), so has a wall segment by \lem{wall}. Each open interval between consecutive leaves borders just one face of the tree. Thus the \(j\) intervals and \(j\) faces correspond bijectively. On the indicated side of the crosscut the \(q\) faces contain at least \(q\) faces of \(G\). For \(j=4\) the bounds on the two sides sum to \(a\).
+\end{proof}
+
+When a leaf lies at a corner, assign it to either incident closed wall. The estimates below allow the corresponding wall segment to have length zero. Leaves in different trees may coincide, since the argument in \lem{order} uses one tree at a time.
+
+Each path between leaves has length at least \(\sqrt\pi/2\) in the square or one in the wider rectangle. For opposite walls use projection. On one wall or two adjacent walls, apply \eqn{reflection} to the area of at least \(a/4\) given by \lem{order}. This excludes three separate paths in both cases.
+
+\needspace{12\baselineskip}
+\section{The corner estimate and the square}\label{sec:corner}
+
+\subsection{A marked point on a corner cut}
+We adapt the weighted perimeter argument of \cite[Section~1]{Ais}. The following form accounts for the position of a junction along an otherwise arbitrary curve.
+
+\begin{lemma}[Corner inequality]\label{lem:corner}
+Take coordinates based at a corner and pointing into the rectangle. Let \(\gamma\) be a simple rectifiable crosscut from the bottom wall to the left wall enclosing area \(A\) at that corner. For any \(P=(x,y)\in\gamma\),
+\begin{equation}\label{eq:corner}
+ \operatorname{length}(\gamma)\ge b(x+y)+k\sqrt A ,
+\end{equation}
+where \(b,k\) are given by \eqn{parameters}.
+\end{lemma}
+
+\begin{figure}[htb]
+ \centering
+ \drawing{corner}
+ \caption{Left, the set \(W\) from four unit discs, with its first quadrant shaded more darkly. Right, the path split at \(P\). The normal integrals on \(\gamma_1\) and \(\gamma_2\) recover \(y\) and \(x\), respectively.}
+ \label{fig:corner}
+\end{figure}
+
+\begin{proof}
+For a unit vector \(n\) set \(H_W(n)=\max_{w\in W}w\cdot n\). Both \(W+b e_1\) and \(W+b e_2\) lie in the closed unit disc about the origin. Hence
+\[
+  H_W(n)+bn_1\le1,\qquad H_W(n)+bn_2\le1 .
+\]
+Orient \(\gamma\) from bottom to left, so the region at the corner lies to its left. Its outward normal satisfies \(n\dd s=(\mathrm dy,-\mathrm dx)\) almost everywhere. Integrate the first inequality from the bottom wall to \(P\) and the second from \(P\) to the left wall. We obtain
+\[
+  \operatorname{length}(\gamma)\ge b(y+x)+\int_\gamma H_W(n)\dd s .
+\]
+
+Reflect the corner region in both axes to obtain a set \(E\) of area \(4A\). The planar Wulff inequality \cite[Theorem~2.3]{FMP} for the interior of \(W\) states that the perimeter of a finite-perimeter set \(E\), weighted by \(H_W\) on its outer normal, is at least \(2\sqrt{|W|\,|E|}\). Here Green's formula for rectifiable Jordan curves~\cite{CV} identifies the distributional derivative of each region's indicator with minus the outer normal times arclength. Thus the four regions have finite perimeter, and their wall contributions cancel in pairs. Since \(W\) is invariant under both reflections, the inequality and \eqn{W} give
+\[
+   4\int_\gamma H_W(n)\dd s\ge 2\sqrt{|W|\,4A}=4k\sqrt A .
+\]
+This proves \eqn{corner}, including when one wall segment degenerates to a point.
+\end{proof}
+
+\begin{corollary}\label{cor:four}
+If a four-leaf tree has one leaf assigned to each wall, then
+\begin{equation}\label{eq:four}
+ L\ge \frac{a+1}{\sqrt2}+k\sqrt a.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The two pairs of arms cut off opposite corners. After reflection take these to be the lower left and upper right corners, with junctions \(P,Q\), respectively. Each of the two corner regions has area \(a/4\). By \lem{corner} their four arms have combined length at least
+\[
+ b(P_x+P_y)+b(a+1-Q_x-Q_y)+2k\sqrt{a/4}.
+\]
+The connector has length at least \((Q-P)\cdot(b,b)\). The junction coordinates cancel upon addition. This argument also applies when \(P=Q\).
+\end{proof}
+
+\subsection{Completion of the square case}
+If the forest consists of a Y and a path, sum the lengths of the three paths joining pairs of leaves of the Y. Each is at least \(\sqrt\pi/2\), and each arm occurs twice. With the separate path this gives \(L\ge 5\sqrt\pi/4>L_1\).
+
+It remains to consider a single tree with four leaves. If two leaves are assigned to the same wall, choose two consecutive such leaves. The corresponding face has internal perimeter at least \(\sqrt{\pi/2}\). Another wall has no assigned leaf, so its relative interior belongs to a different boundary interval. The associated face spans that direction and has internal perimeter at least one. The two remaining faces contribute at least \(\sqrt\pi\) together. Hence \(2L\ge\sqrt{\pi/2}+1+\sqrt\pi>2L_1\).
+
+The only possibility is one leaf on each wall. By \eqn{four}, \(L\ge\sqrt2+k=L_1\), as required. For later use, note that at \(a=2\) the same estimate yields
+\begin{equation}\label{eq:gap}
+ L\ge 3/\sqrt2+k\sqrt2>2.9152>L_2 .
+\end{equation}
+
+\section{Boundary incidences in the rectangle of width two}\label{sec:wide}
+
+We now take \(a=2\) and \(L\le L_2\). The reflection bounds suffice for many of the remaining trees. For the others we use signed area integrals on individual arms.
+
+\subsection{An estimate for an arm}
+For \(h\ge0\) and \(|p|h\le1\) define
+\[
+ F_p(h)=\int_0^h\sqrt{1-p^2s^2}\dd s,\qquad F=F_1,\qquad
+ C(h)=F(h)+F(1-h)\quad(0\le h\le1).
+\]
+In particular \(C(1/2)=\CC\), as in \eqn{wide}. Measure distance \(s\) inwards from a wall and let \(z\) be either choice of unit coordinate parallel to it.
+
+\begin{lemma}\label{lem:arm}
+Let \(\gamma\) run from the wall \(s=0\) to a point with \(s=h\). For every real \(p\) such that \(|ps|\le1\) along \(\gamma\),
+\begin{equation}\label{eq:arm}
+ \operatorname{length}(\gamma)\ge p\int_\gamma s\dd z+F_p(h).
+\end{equation}
+In particular, if a bottom-to-top crosscut through \((x,h)\) has area \(A\) to its left and length \(\ell\), then
+\begin{equation}\label{eq:span}
+ \ell\ge C(h)+|x-A|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take the scalar product of \((\mathrm dz,\mathrm ds)\) with the unit vector \((ps,\sqrt{1-p^2s^2})\) and integrate. The second term is the differential of \(F_p(s)\), so \eqn{arm} needs no monotonicity assumption. Split the crosscut at the marked point and orient each part from its wall to that point. Write \(J_0=\int y\dd x\) on the lower part and \(J_1=\int(1-y)\dd x\) on the upper part. Green's formula, integrating \(x\dd y\) up the crosscut, gives \(A=x-J_0-J_1\). Applying \eqn{arm} to both parts with the same sign \(p=\pm1\) proves \eqn{span}.
+\end{proof}
+
+\begin{lemma}\label{lem:loss}
+With \(\lambda=11/16\) one has
+\begin{equation}\label{eq:loss}
+ \frac{\pi}{4}\le C(h)\le\CC,\qquad
+ 0\le\CC-C(h)\le\lambda(h-1/2)^2
+ \quad(0\le h\le1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first bounds follow from concavity and symmetry. In the interior,
+\[
+ -C''(h)=g(h)+g(1-h),\qquad g(h)=\frac{h}{\sqrt{1-h^2}}.
+\]
+By convexity of \(g\) the sum is increasing to the right of \(1/2\). For \(0<z<1/2\) the quotient
+\[
+ \frac{\CC-C(1/2+z)}{z^2}
+   =\int_0^1(1-t)\bigl[-C''(1/2+tz)\bigr]\dd t
+\]
+therefore increases to \(4(\CC-\pi/4)=\sqrt3-\pi/3<11/16\). Continuity and symmetry prove the estimate on the full interval.
+\end{proof}
+
+\subsection{Excluding a Y and a path}
+The separate path has length at least one. Thus the Y would have length at most \(L_2-1<23/12\). If its leaves meet both vertical walls, a path in the Y already has length at least two. The other possibilities are as follows.
+
+\begin{enumerate}
+\item
+Suppose the leaves are on the top, the bottom and the left wall, with junction \((x,h)\). The two regions at the left of the Y have total area \(A\ge1\) by \lem{order}. Each is bounded by a pair of arms of combined length at least \(\sqrt{\pi/2}\). Subtracting each pair in turn shows that the bottom and top arms each have length below \(23/12-\sqrt{\pi/2}<2/3\). Thus \(1/3<h<2/3\). The left arm has length at least \(x\), so \eqn{span} and \eqn{loss} give a total of at least
+\[
+ A+C(h)\ge 1+\CC-\lambda/36>1.93>23/12.
+\]
+
+\item
+Suppose two leaves are on the bottom and one on the top. The bottom pair encloses area \(A\ge1/2\) on a single wall and has length at least \(\sqrt\pi\). If the junction height \(h\) is at most \(4/5\), the total is at least \(\sqrt\pi+1/5>23/12\). Otherwise apply \eqn{arm} to the two lower arms with \(p=1\) and opposite horizontal coordinates, chosen so that the two signed integrals sum to \(A\). Their combined length is at least \(A+2F(h)\). Concavity gives \(F(h)\ge hF(1)=\pi h/4\), hence the total is at least
+\[
+ \tfrac32+(\pi/2-1)h>23/12 .
+\]
+
+\item
+If the three leaves lie on one wall or two adjacent walls, order them along those walls. The two successive intervals enclose areas at least \(1/2\), and the interval from the first to the last encloses area at least one. Summing the three crosscut bounds in \eqn{reflection} counts the Y twice. Its length is at least \(\sqrt{\pi/2}+\sqrt\pi/2>23/12\).
+\end{enumerate}
+
+\subsection{Four leaves}
+Each of the four boundary intervals now corresponds to one face of area \(1/2\). We call a face \emph{paired} if its two bounding leaves are paired at a junction. Its internal boundary consists of just the corresponding arms.
+
+Suppose first that no leaf is assigned to the bottom. The face along it spans horizontally, so has \(p\ge2\) unless it also has a top segment. In that event its boundary interval contains an entire vertical wall, and the other three faces together have at most two adjacent free walls. Their combined area \(3/2\) gives the stronger bound \(p\ge\sqrt{3\pi/2}\) for the same separating path. Some wall has two consecutive leaves, giving a different face with \(p\ge\sqrt\pi\). Each remaining face either has at most two adjacent free walls or spans horizontally without a bottom segment. Hence
+\[
+  2L\ge 2+\sqrt\pi+2\sqrt{\pi/2}>2L_2 .
+\]
+
+We may therefore assume that both horizontal walls receive leaves. In the order top, bottom, right, left, the five possible counts up to reflection are shown in \figref{walls}.
+
+\begin{figure}[htb]
+ \centering
+ \drawing{walls}
+ \caption{Leaf counts when both horizontal walls receive leaves. One pairing is drawn for each count. Both pairings of consecutive leaves are allowed.}
+ \label{fig:walls}
+\end{figure}
+
+\begin{enumerate}
+\item \emph{One leaf on each wall.} This is excluded by \eqn{gap}.
+
+\item \emph{Two leaves on the right.}
+Let the lengths of the two arms from the right be \(b_1,b_2\). The paired faces are either the two right corners or the left end and the region between the two right leaves. The connector length \(e\) therefore satisfies
+\[
+ e\le L-\min\{2\sqrt{\pi/2},1+\sqrt\pi\}<5/12 .
+\]
+Follow either right leaf to its first meeting \((x,h)\) with the bottom-to-top path. This branch has length at least \(2-x\), and neither it nor the path uses the other right arm \(b_j\). The bottom-to-top path cuts off area \(1/2\) on the left. Splitting it at the meeting point and using \eqn{span} gives
+\[
+ L\ge C(h)+x-\tfrac12+(2-x)+b_j\ge \pi/4+\tfrac32+b_j .
+\]
+Thus \(b_1,b_2<2/3\). The region between the right leaves has internal perimeter at most \(b_1+b_2+e<7/4<\sqrt\pi\), contradicting \eqn{reflection}.
+
+\item \emph{Three leaves on the top.}
+Write the top leaves in order as \(A,B,C\) and the bottom leaf as \(D\). One paired path joins two top leaves and has length at least \(\sqrt\pi\), while the other joins top and bottom and has length at least one. Thus \(e\le L-1-\sqrt\pi<1/7\). The \(AC\) path cuts off area one on the top, so has length at least \(\sqrt{2\pi}\). The \(BD\) path has length at least one. Together they use all four arms and the connector twice, giving \(L+e\ge1+\sqrt{2\pi}>L_2+1/7\).
+
+\item \emph{Two leaves on the top, one on the bottom and one on the right.}
+In cyclic order the faces are the left end \(A\), the top region \(B\), the upper right corner \(C\) and the lower right corner \(D\). If \(B,D\) are paired, then \(L\ge\sqrt\pi+\sqrt{\pi/2}>L_2\). The pairing \(A,C\) is considered in \sect{mixed}.
+
+\item \emph{Two leaves on each horizontal wall.}
+If the top leaves are paired together, so are the bottom leaves, giving \(L\ge2\sqrt\pi\). The remaining possibility pairs the arms at the two ends. This is the case of \sect{ends}.
+\end{enumerate}
+
+\section{The asymmetric configuration}\label{sec:mixed}
+
+Consider case (iv) of \sect{wide} with \(A,C\) paired. Denote their junctions by
+\[
+  P=(x,1-u),\qquad Q=(2-w,1-v)
+\]
+as in \figref{mixed}. Here \(u,v\) are the vertical distances below the top wall and \(w\) is the horizontal distance of \(Q\) from the right wall.
+
+\begin{figure}[htb]
+ \centering
+ \drawing{mixed}
+ \caption{The asymmetric configuration. The four arms separate the pairs \(A,D\), \(A,B\), \(B,C\) and \(C,D\). The connector separates \(B\) from \(D\).}
+ \label{fig:mixed}
+\end{figure}
+
+\begin{proposition}\label{prop:mixed}
+Every tree of this type has length greater than \(L_2\).
+\end{proposition}
+
+\begin{proof}
+Suppose that \(L\le L_2\). The argument first bounds the positions of the junctions and then combines three of the area identities with different weights.
+
+\emph{Location of the junctions.}
+Since \(p(B)\ge\sqrt\pi\), the two arms outside its boundary give
+\[
+   1-u+w\le L-\sqrt\pi<8/7 .
+\]
+Apply \eqn{span} to the arms of \(A\), add the signed horizontal displacement \(2-w-x\) of the connector and use \(p(C)\ge\sqrt{\pi/2}\). By symmetry of \(C(h)\) this yields
+\[
+ w\ge\tfrac32+C(u)+\sqrt{\pi/2}-L
+ \ge\tfrac32+\pi/4+\sqrt{\pi/2}-L_2>5/8.
+\]
+In particular \(u>5/8-1/7=27/56\). If \(u\le3/5\), then \(|u-1/2|\le1/10\). By \eqn{loss}, \(C(u)\ge\CC-\lambda/100>0.94\). The last lower bound for \(w\), with \(C(u)\) retained, gives \(w>3/4\), whereas \(w<u+1/7<3/4\). We have proved that
+\begin{equation}\label{eq:box}
+ 3/5\le u\le1,\qquad 5/8\le w\le8/7,\qquad 0\le v\le1 .
+\end{equation}
+
+\emph{Combining the areas.}
+Use \((X,Y)\) as integration coordinates. Orient the arms from their walls to the junctions, with subscripts denoting the adjacent faces, and set
+\[
+ \begin{aligned}
+ J_{AD}&=\int_{AD}Y\dd X, & J_{AB}&=\int_{AB}(1-Y)\dd X,\\
+ J_{BC}&=\int_{BC}(1-Y)\dd X, & J_{CD}&=\int_{CD}(2-X)\dd Y.
+ \end{aligned}
+\]
+Let \(J=\int_P^Q(1-Y)\dd X\) along the connector. Green's formula on \(A,B,C\), respectively, gives
+\begin{equation}\label{eq:areas}
+ x-\tfrac12=J_{AD}+J_{AB},\qquad
+ \tfrac12=J_{AB}+J-J_{BC},\qquad
+ \tfrac12-wv=J_{BC}+J_{CD}.
+\end{equation}
+For the last identity, integrate \((X-2)\dd Y\) from the top wall to \(Q\) and on to the right wall. Integration by parts on the first arm gives \(wv+J_{BC}\), and reversing the orientation on the second gives \(J_{CD}\).
+
+Multiply the three equalities in \eqn{areas} by \(3/5,\,2/5,\,1/2\), respectively, and add \(3(2-w-x)/5\) to both sides of their sum. The horizontal displacement of the connector cancels the unknown \(x\), and the coefficients of the first two areas sum to one. More explicitly, the resulting identity is
+\begin{align*}
+ \frac{27}{20}-\frac35 w-\frac{wv}{2}
+  &=\frac35 J_{AD}+J_{AB}+\frac1{10}J_{BC}+\frac12 J_{CD}\\
+  &\quad+\frac35\int_P^Q\mathrm dX+\frac25 J .
+\end{align*}
+Each arm coefficient \(p\) satisfies \(|ps|\le1\) on its arm, even on \(CD\) where \(s=2-X\) can reach two. The terms involving the connector combine into \(\int_P^Q q(1-Y)\dd X\), where
+\[
+ q(s)=\frac35+\frac25s,\qquad
+ G_0(t)=\int_0^t\sqrt{1-q(s)^2}\dd s .
+\]
+Taking the scalar product of its tangent with \((q(1-Y),\sqrt{1-q(1-Y)^2})\) bounds the connector length from below by this integral plus \(G_0(u)-G_0(v)\). Adding the four applications of \eqn{arm} now gives
+\begin{equation}\label{eq:mixed}
+ \begin{aligned}
+ L&\ge \Phi(u)+\Psi(w,v),\\
+ \Phi(u)&=F_{3/5}(1-u)+F(u)+G_0(u),\\
+ \Psi(w,v)&=\frac{27}{20}-\frac35w+F_{1/2}(w)+F_{1/10}(v)
+                  -\frac{wv}{2}-G_0(v).
+ \end{aligned}
+\end{equation}
+
+\emph{Minimisation on the box.}
+The function \(\Phi\) is concave, as is \(\Psi\) in \(w\) for fixed \(v\). It suffices to consider the endpoints of the \(u,w\) intervals in \eqn{box}. For \(0<v<1\),
+\[
+ \partial_v^2\Psi
+  =\frac{2q(v)}{5\sqrt{1-q(v)^2}}
+          -\frac{v}{100\sqrt{1-v^2/100}}>\frac14 .
+\]
+Indeed the first term is at least \(3/10\), and the subtracted term is less than \(0.011\). For any \(v_0\in(0,1)\), Taylor's inequality and completion of the square therefore give
+\begin{equation}\label{eq:tang}
+ \Psi(w,v)\ge \Psi(w,v_0)-2\bigl(\partial_v\Psi(w,v_0)\bigr)^2
+ \qquad (0\le v\le1).
+\end{equation}
+The endpoint values satisfy \(\Phi(3/5)>1.369\) and \(\Phi(1)>1.344\). For the two choices
+\[
+ (w,v_0)=(5/8,1/3),\qquad (w,v_0)=(8/7,3/4)
+\]
+we have \(\Psi(w,v_0)>1.5705\) and \(|\partial_v\Psi(w,v_0)|<0.015\). The short calculation is given in \refapp. Hence \(\Psi>1.57\) throughout the box. From \eqn{mixed} we conclude that \(L>1.344+1.57=2.914>L_2\), a contradiction.
+\end{proof}
+
+\section{The configuration with two end regions}\label{sec:ends}
+
+The last case has two leaves on each horizontal wall. A bottom arm and a top arm meet at each of \(P=(x_1,h_1)\) and \(Q=(x_2,h_2)\), with \(P\) incident to the left end region \(E_1\) and \(Q\) to the right end region \(E_2\). Write \(T,B\) for the middle regions adjacent to the top and bottom walls. We do not assume that the connector is straight or that \(x_1<x_2\).
+
+\begin{figure}[htb]
+ \centering
+ \drawing{ends}
+ \caption{The two end regions and the connector from \(P\) to \(Q\). The dashed chord has length \(r\). The region between the connector and its chord represents a signed area \(S\), with multiplicities if the two curves cross.}
+ \label{fig:ends}
+\end{figure}
+
+Write \(c\) for the length of the connector and define
+\begin{equation}\label{eq:coords}
+ \begin{aligned}
+ d&=x_2-x_1, & \Delta&=h_1-h_2, & r&=\sqrt{d^2+\Delta^2},\\
+ H&=(h_1+h_2)/2, & m&=H-1/2, & S&=\int_P^Q Y\dd X-dH .
+ \end{aligned}
+\end{equation}
+By reflecting the rectangle in its horizontal midline we may take \(m\ge0\). Use the horizontal coordinate \(z=X\) on the left arms and \(z=2-X\) on the right arms. Direct each arm inwards from its wall. Let \(J_B\) be the sum of \(\int Y\dd z\) on the two bottom arms and \(J_T\) the sum of \(\int(1-Y)\dd z\) on the top arms. Green's formula gives
+\begin{equation}\label{eq:both}
+ J_B=\tfrac12-dH-S,\qquad J_T=\tfrac12-d(1-H)+S .
+\end{equation}
+Indeed, going from left to right via \(P,Q\), we have \(\int Y\dd X=1/2\) on the upper boundary of \(B\) and \(\int(1-Y)\dd X=1/2\) on the lower boundary of \(T\).
+
+The sum \(J_B+J_T=1-d\) yields an estimate that is sharp at the proposed minimiser. It controls the tilt of the chord but loses a term proportional to \(m^2\). We recover that term by using the difference \(J_T-J_B\).
+
+\begin{lemma}\label{lem:location}
+If \(L\le L_2\), then
+\begin{equation}\label{eq:loc}
+ 0\le m<1/14,\qquad 5/8<c<11/12,\qquad d>3/5 .
+\end{equation}
+Every point of an arm is at distance at most \(2/3\) from the wall at which that arm starts.
+\end{lemma}
+
+\begin{proof}
+The relative perimeters of \(B,T\) are each at least \(\sqrt\pi\) by \eqn{reflection}. The two bottom arms together have length \(L-p(T)\le L_2-\sqrt\pi<8/7\), and likewise for the two top arms. The former length is at least \(h_1+h_2=1+2m\). Also \(p(T)+p(B)=L+c\), while each end has a bottom-to-top path of length at least one. Thus
+\[
+ 5/8<2\sqrt\pi-L_2\le c\le L_2-2<11/12 .
+\]
+
+Taking \(p=1\) in \eqn{arm} on all four arms and adding the length of the connector gives
+\begin{equation}\label{eq:baseline}
+ L\ge 1+c-d+C(h_1)+C(h_2).
+\end{equation}
+Since \(L\le1+2\CC\), \eqn{loss} implies
+\begin{equation}\label{eq:tilt}
+ \frac6{11}\Delta^2\le\frac{\Delta^2}{2c}\le r-d\le c-d
+ \le 2\lambda m^2+\frac{\lambda}{2}\Delta^2 .
+\end{equation}
+Here \(\Delta^2=(r-d)(r+d)\) and \(r+d\le2c\), so the inequality does not require a sign assumption on \(d\). As \(\lambda=11/16\),
+\[
+ \Delta^2\le\frac{2\lambda}{6/11-\lambda/2}\,m^2\le\frac{64}{9}m^2 .
+\]
+Substitution in \eqn{tilt} now gives \(c-d\le4m^2<1/40\), and hence \(d>5/8-1/40=3/5\).
+
+Finally, suppose an arm reaches distance \(s\) from its starting wall and ends at distance \(t_1\). Its length is at least \(2s-t_1\). The other arm from that wall has length at least its final distance \(t_2\), where \(|t_1-t_2|=|\Delta|\). Consequently
+\[
+ 2s\le 8/7+|\Delta|\le 8/7+8m/3<4/3 .
+\]
+This bound includes arms that turn back towards their starting walls.
+\end{proof}
+
+\needspace{9\baselineskip}
+\begin{lemma}[Signed area of the connector]\label{lem:area}
+The connector and chord in \eqn{coords} satisfy
+\begin{equation}\label{eq:sag}
+ |S|^2\le\frac{c^3}{6}(c-r).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(r>0\) take orthonormal coordinates \((\xi,\zeta)\) along and normal to the chord, with origin \(P\) and \(Q=(r,0)\). If \(r=0\) any orthonormal coordinates based at \(P\) suffice. Parametrise the connector by arclength \(s\in[0,c]\). Closing by the reversed chord shows that \(S\) is the integral of \(Y\dd X\) on a closed curve. Its absolute value is unchanged by the change of coordinates, as follows by writing the integral as \(\tfrac12\oint(Y\dd X-X\dd Y)\). Since the chord lies on \(\zeta=0\),
+\[
+ |S|=\left|\int_0^c\zeta\,\xi'\dd s\right|\le\int_0^c|\zeta|\dd s .
+\]
+The function \(|\zeta|\) vanishes at both endpoints. Integration by parts against \(s-c/2\) and the Cauchy--Schwarz inequality give
+\[
+ \left(\int_0^c|\zeta|\dd s\right)^2
+ \le \frac{c^3}{12}\int_0^c(\zeta')^2\dd s
+ \le \frac{c^3}{6}\int_0^c(1-\xi')\dd s=\frac{c^3}{6}(c-r),
+\]
+using \((\zeta')^2=1-(\xi')^2\le2(1-\xi')\) almost everywhere.
+\end{proof}
+
+
+\begin{proposition}\label{prop:last}
+A four-leaf tree with the two paired end regions of \figref{ends} has \(L\ge L_2\).
+\end{proposition}
+
+\begin{proof}
+It suffices to treat \(L\le L_2\). Apply \eqn{arm} with \(p=1-m\) on the bottom arms and \(p=1+m\) on the top arms. This is legitimate by \lem{location}, since \(|ps|\le(15/14)(2/3)=5/7\). The change in the integral terms relative to \eqn{baseline} is, by \eqn{both},
+\begin{equation}\label{eq:change}
+ m(J_T-J_B)=2dm^2+2mS .
+\end{equation}
+
+For the change in the four \(F_p\) terms, put
+\[
+ U(h)=\int_0^h\frac{t^2}{\sqrt{1-t^2}}\dd t .
+\]
+At \(p=1\) the derivative of \(F_p(h)\) with respect to \(p\) is \(-U(h)\). For \(0\le h\le2/3\) and \(1-m\le p\le1+m\), differentiation under the integral gives
+\[
+ \left|\partial_p^2F_p(h)\right|
+  =\int_0^h\frac{t^2}{(1-p^2t^2)^{3/2}}\dd t
+ \le\frac{8}{81(1-25/49)^{3/2}}<\frac3{10}.
+\]
+Taylor's theorem therefore bounds the increase in the four terms from below by
+\begin{equation}\label{eq:taylor}
+ m\sum_{i=1}^2\big[U(h_i)-U(1-h_i)\big]-\frac35m^2.
+\end{equation}
+Regroup the sum using the intervals \([1-h_2,h_1]\) and \([1-h_1,h_2]\). Each has length \(2m\), and their midpoints are \(1/2\pm\Delta/2\). The function \(U'(t)=t^2/\sqrt{1-t^2}\) is convex on \([0,1)\). Jensen's inequality on the two intervals, counted with multiplicity, gives
+\[
+ \sum_{i=1}^2\big[U(h_i)-U(1-h_i)\big]\ge4mU'(1/2)=\frac{2m}{\sqrt3}.
+\]
+For \(m=0\) the assertion is immediate.
+
+To absorb the signed area term in \eqn{change}, complete the square in \(\sqrt{c-r}\) using \lem{area}. Since \(c<1\),
+\begin{equation}\label{eq:absorb}
+ c-r+2mS\ge c-r-2m\sqrt{c^3(c-r)/6}\ge-\frac{c^3m^2}{6}\ge-\frac{m^2}{6}.
+\end{equation}
+The modified arm estimate is therefore
+\[
+ L\ge 1+c-d+C(h_1)+C(h_2)+2dm^2+2mS
+                  +\left(\frac2{\sqrt3}-\frac35\right)m^2.
+\]
+Split \(c-d=(c-r)+(r-d)\). We use \eqn{absorb} for \(c-r+2mS\) and \eqn{tilt} for \(r-d\). By \eqn{loss} the sum of the two losses in \(C\) is at most \(2\lambda m^2+\lambda\Delta^2/2\). Since \(d>3/5\), it follows that
+\[
+ L-L_2\ge
+ \left(\frac65+\frac2{\sqrt3}-\frac35-\frac16-2\lambda\right)m^2
+ +\left(\frac6{11}-\frac{\lambda}{2}\right)\Delta^2.
+\]
+Both coefficients are positive. In particular, equality requires \(m=\Delta=0\), so both junctions are at height \(1/2\). Then \eqn{baseline} forces \(c=d\), and the connector is a horizontal segment.
+\end{proof}
+
+\begin{proof}[Proof of \thm{main}]
+The cuts of \sect{construction} attain \(L_1\) and \(L_2\). Any shorter admissible set would give, by \lem{graph} and \prop{trees}, a forest of one of the types in \eqn{types} with \(L<L_a\). Section~\ref{sec:corner} excludes this for the square. For width two, Sections~\ref{sec:corner} and~\ref{sec:wide} leave precisely the two pairings treated in Propositions~\ref{prop:mixed} and~\ref{prop:last}. Both satisfy \(L\ge L_2\). Thus \(M_a=L_a\) in each case.
+\end{proof}
+
+\appendix
+\section{Numerical bounds}\label{sec:bounds}
+
+We give details of the few close comparisons so that the proof can be checked using rational arithmetic alone. The bounds
+\[
+ 3.14159265<\pi<3.14159266
+\]
+follow, for example, from \(\pi/4=4\arctan(1/5)-\arctan(1/239)\) by taking eight and nine terms of the alternating series for each arctangent. Substitution into \eqn{parameters} and \eqn{targets}, bounding square roots by squaring positive rationals, gives
+\[
+ 1.97559<L_1<1.97560,\qquad
+ 2.91322<L_2<2.91323,\qquad
+ 3/\sqrt2+k\sqrt2>2.9152 .
+\]
+These bounds suffice also for the comparisons in \eqn{loc} and the estimates preceding \eqn{box}.
+
+For the endpoint tests in \sect{mixed}, use \(F_p(h)=F(ph)/p\) for \(p>0\) and \(G_0(v)=\tfrac52[F(q(v))-F(3/5)]\). The following approximations to \(F\) have absolute error less than \(10^{-5}\).
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}rr@{\hspace{2.6em}}rr@{\hspace{2.6em}}rr@{}}
+\toprule
+\(x\)&\(F(x)\)&\(x\)&\(F(x)\)&\(x\)&\(F(x)\)\\
+\midrule
+\(1/30\)&0.03333&\(5/16\)&0.30734&\(11/15\)&0.66089\\
+\(3/40\)&0.07493&\(4/7\)&0.53859&\(21/25\)&0.72653\\
+\(6/25\)&0.23768&\(3/5\)&0.56175&\(9/10\)&0.75604\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For verification, the binomial series integrated term by term gives
+\[
+ T_7(x)=x-\sum_{j=1}^7 a_jx^{2j+1},\qquad
+ a_1=\frac16,\qquad a_{j+1}=a_j\frac{(2j-1)(2j+1)}{(2j+2)(2j+3)} .
+\]
+If \(0\le x\le1/\sqrt2\), successive omitted terms have ratio at most \(1/2\), so
+\[
+ 0\le T_7(x)-F(x)\le 2a_8x^{17}\le a_8\sqrt2/256<5\cdot10^{-6}.
+\]
+For a larger argument take \(z=\sqrt{1-x^2}\) and use \(F(x)=\pi/4+xz-F(z)\), obtained by splitting a quarter disc. For instance, enclose \(z\) between consecutive multiples of \(10^{-10}\) by squaring. Evaluating \(T_7\) at those endpoints and using monotonicity of \(F\) gives the stated precision.
+
+\needspace{15\baselineskip}
+\subsection*{Endpoint estimates}
+With \(\Phi,\Psi\) as in \eqn{mixed}, the table gives
+\[
+ \begin{aligned}
+ \Phi(3/5)&=\tfrac53 F(6/25)+F(3/5)+\tfrac52[F(21/25)-F(3/5)]>1.369,\\
+ \Phi(1)&=\tfrac{\pi}{4}+\tfrac52[\tfrac{\pi}{4}-F(3/5)]>1.344 .
+ \end{aligned}
+\]
+The closer of the two tests for \(\Psi\) uses \(w=5/8\) and \(v_0=1/3\). At this point
+\[
+ \begin{aligned}
+ \Psi(5/8,1/3)
+  &=\frac{27}{20}-\frac38-\frac5{48}+2F(5/16)+10F(1/30)\\
+  &\hspace{2em}-\frac52\big[F(11/15)-F(3/5)\big].
+ \end{aligned}
+\]
+The sum of the absolute coefficients of the four \(F\) values is \(17\). Subtracting \(17\cdot10^{-5}\) from the value computed with the table still gives more than \(1.5707\). For the second test the four arguments in order are \(4/7,\,3/40,\,9/10,\,3/5\). The derivative is
+\[
+ \partial_v\Psi(w,v)=\sqrt{1-v^2/100}-w/2-\sqrt{1-q(v)^2}
+\]
+and its values can be bounded by squaring. The two calculations give
+\[
+\begin{array}{cccc}
+ w & v_0 & \Psi(w,v_0) & \partial_v\Psi(w,v_0)\\ \hline
+ 5/8 & 1/3 & >1.5707 & (0.007,\,0.008)\\
+ 8/7 & 3/4 & >1.5762 & (-0.011,\,-0.010)
+\end{array}
+\]
+where the last column gives enclosing intervals. In particular the common lower bound in \eqn{tang} exceeds \(1.5705-2(0.015)^2>1.57\).
+
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{3pt plus 1pt}
+\bibitem{Ais}
+aishvar, \emph{The least perimeter of four equal-area regions in a square}, research note, revision 3, December 2026.
+\href{https://github.com/aishvar/square-partition/blob/main/source/square-partition.tex}{GitHub, \texttt{aishvar/square-partition}}.
+
+\bibitem{CF}
+S.~J. Cox and E. Flikkema, \emph{The minimal perimeter for \(N\) confined deformable bubbles of equal area}, Electron. J. Combin. \textbf{17} (2010), no.~1, Research Paper 45, 25~pp.
+\href{https://doi.org/10.37236/317}{doi:10.37236/317}.
+
+\bibitem{CV}
+J. Cuf\'i and J. Verdera, \emph{A general form of Green's formula and the Cauchy integral theorem}, Proc. Amer. Math. Soc. \textbf{143} (2015), no.~5, 2091--2102.
+\href{https://doi.org/10.1090/S0002-9939-2014-12418-X}{doi:10.1090/S0002-9939-2014-12418-X}.
+
+\bibitem{FMP}
+A. Figalli, F. Maggi and A. Pratelli, \emph{A mass transportation approach to quantitative isoperimetric inequalities}, Invent. Math. \textbf{182} (2010), no.~1, 167--211.
+\href{https://doi.org/10.1007/s00222-010-0261-z}{doi:10.1007/s00222-010-0261-z}.
+
+\bibitem{MEI}
+Mathematics in Education and Industry, \emph{Ritangle 2020}, Stage~3, Rectangle Division. Question booklet, p.~35, and answer booklet, pp.~53--59, 2020.
+\href{https://mei.org.uk/resource/ritangle-2020/}{Competition materials}.
+\end{thebibliography}
+\end{document}

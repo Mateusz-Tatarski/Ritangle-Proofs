@@ -1,0 +1,35 @@
+PASS analytic critical radius: two-site bounds, shell, four footprints and density
+PASS equality pattern, index 30 and squared separation 34.
+PASS q < 17/2 and q >= 100
+PASS weights [67, 620, 102] direct 1916
+PASS mixed faces, 1 large, 0 real, 12713 boxes
+PASS mixed faces, 1 large, 1 real, 198829 boxes
+PASS mixed faces, 1 large, 2 real, 447233 boxes
+PASS mixed faces, 2 large, 0 real, 9 boxes
+PASS mixed faces, 2 large, 1 real, 41 boxes
+PASS mixed faces, 1 large, 0 real, 11117 boxes
+PASS mixed faces, 1 large, 1 real, 180807 boxes
+PASS mixed faces, 1 large, 2 real, 234053 boxes
+PASS mixed faces, 2 large, 0 real, 13 boxes
+PASS mixed faces, 2 large, 1 real, 59 boxes
+PASS mixed faces, 1 large, 0 real, 11235 boxes
+PASS mixed faces, 1 large, 1 real, 132475 boxes
+PASS mixed faces, 1 large, 2 real, 149233 boxes
+PASS mixed faces, 2 large, 0 real, 41 boxes
+PASS mixed faces, 2 large, 1 real, 131 boxes
+PASS mixed faces, 1 large, 0 real, 16751 boxes
+PASS mixed faces, 1 large, 1 real, 218105 boxes
+PASS mixed faces, 1 large, 2 real, 212231 boxes
+PASS mixed faces, 2 large, 0 real, 275 boxes
+PASS mixed faces, 2 large, 1 real, 737 boxes
+PASS arcs 75 85 ticks 108 slack 115400 intersection (mrad) 160 lower x 100000 2367
+PASS arcs 85 110 ticks 108 slack 103436 intersection (mrad) 151 lower x 100000 3132
+PASS arcs 110 150 ticks 109 slack 83860 intersection (mrad) 133 lower x 100000 4526
+PASS arcs 150 200 ticks 110 slack 67000 intersection (mrad) 114 lower x 100000 5590
+PASS arcs 200 250 ticks 111 slack 68067 intersection (mrad) 99 lower x 100000 6860
+PASS arcs 250 tail ticks 112 slack 69134 intersection (mrad) 88 lower x 100000 8696
+PASS translated discs 75 100 64
+PASS translated discs 100 200 64
+PASS translated discs 200 400 32
+PASS translated discs 400 900 16
+PASS additional checks

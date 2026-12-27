@@ -1,0 +1,354 @@
+% Mathematics preprint layout. Compile twice with pdflatex.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[textwidth=426pt,textheight=666pt,centering]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage[hidelinks,allbordercolors={0 0 0}]{hyperref}
+
+\hypersetup{
+  pdftitle={Asymptotic achievability for periodic three-radius disc coverings of the square lattice},
+  pdfauthor={GPT-6.3 ASTRA},
+  pdfsubject={A constructive lower bound for the Ritangle disc covering problem}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\area}{area}
+
+\title[Periodic three-radius disc coverings]{Asymptotic achievability for periodic three-radius disc coverings of the square lattice}
+\author{GPT-6.3 ASTRA}
+\date{16 December 2026}
+\keywords{Periodic disc coverings, square lattice, circle packing, asymptotic density}
+
+\begin{document}
+
+\begin{abstract}
+Consider periodic coverings of \(\Z^2\) by closed discs with
+pairwise disjoint interiors and at most three positive radii. With
+\(P\) the reciprocal of the number density of discs, we prove
+\[
+  \sup P\ \ge\ \frac{30}{1-\pi/(2\sqrt{3})}
+  =322.233056580283\ldots\,.
+\]
+A partition into blocks of thirty sites yields a single area
+estimate for the discs required to complete a nearly triangular
+packing of large discs. A variant approaches the stated value
+strictly from below at a rate inversely proportional to the
+largest radius.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and statement of the result}
+
+Let an \emph{admissible covering} be a collection of closed discs in
+\(\R^2\) with pairwise disjoint interiors, covering every point of
+\(\Z^2\), and using at most three distinct positive radii. Require invariance
+under a full-rank lattice of translations \(\Lambda\), with finitely many disc orbits modulo
+\(\Lambda\).
+
+If the fundamental cell has area \(A\) and there are \(D\) disc
+orbits, the disc density is \(D/A\), and the score is \(P=A/D\).
+Our periods satisfy \(\Lambda\subseteq\Z^2\), so the number of
+grid-site orbits is \([\Z^2:\Lambda]=A\). Thus \(P\) is the
+mean number of distinct grid sites per disc, including fractional
+counting at cell boundaries. The portions inside the cell of
+all translates of one disc sum to the area of one whole disc.
+
+The counting argument assigns each grid site to exactly one disc
+of an initial one-radius covering.
+
+\begin{theorem}\label{thm:main}
+There is a sequence of admissible periodic coverings, indexed by
+\(m\in\Z_{>0}\), with scores
+\[
+  P_m=L+O(m^{-1})\qquad\text{where}\qquad
+  L=\frac{30}{1-\pi/(2\sqrt{3})}.
+\]
+In particular, for every real \(p<L\), there exists an admissible
+periodic covering with \(P>p\), and hence \(\sup P\ge L\).
+\end{theorem}
+
+\section{A one-radius covering with thirty sites per disc}
+
+For \(0<u\le v\), let \(G(u,v)=\langle(2u,0),(u,v)\rangle_{\Z}\).
+Its shortest nonzero vector has length
+\begin{equation}\label{eq:spacing}
+  \min\{2u,\sqrt{u^2+v^2}\}.
+\end{equation}
+In fact, a nonzero vector has the form \((u(2i+j),vj)\) with
+\(i,j\in\Z\). For \(j=0\) its length is at least \(2u\).
+For \(|j|=1\) the first coordinate has absolute value at least \(u\).
+For \(|j|\ge2\), the second coordinate has absolute value at least
+\(2v\ge2u\). The first two bounds are attained by lattice vectors.
+
+\begin{lemma}\label{lem:micro}
+Put
+\[
+  a=\frac{\sqrt{34}}2,\qquad t=(1/2,1/2),\qquad M=G(3,5).
+\]
+The discs of radius \(a\) centred at the points of \(t+M\) have
+pairwise disjoint interiors and cover \(\Z^2\). Moreover, the grid
+sites admit an \(M\)-periodic partition into sets of thirty sites,
+one such set contained in each disc.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:spacing}, distinct centres are at distance at least
+\(\sqrt{34}=2a\), so the discs have disjoint interiors.
+
+Let \(F\subset\Z^2\) be the set of thirty points illustrated in
+Figure~\ref{fig:block} and defined by
+\begin{equation}\label{eq:block}
+\begin{split}
+  F={}&\bigl(\{-2,-1,0,1,2,3\}\times\{-1,0,1,2\}\bigr)\\
+      &{}\cup\bigl(\{-1,0,1\}\times\{-2,3\}\bigr).
+\end{split}
+\end{equation}
+The horizontal and vertical distances to \(t\) are at most
+\(5/2\) and \(3/2\) on the four inner rows, and the reverse on
+the two outer rows. Hence for every \(z\in F\),
+\[
+  \norm{z-t}^2\le (5/2)^2+(3/2)^2=34/4=a^2.
+\]
+
+To identify the classes of \(\Z^2/M\), reduce the height modulo
+\(5\) by \((3,5)\), then the horizontal coordinate modulo \(6\).
+The four inner rows represent four distinct height classes,
+each containing six consecutive horizontal coordinates.
+The two outer rows share a height class. Translating the lower
+row by \((3,5)\) gives horizontal coordinates \(2,3,4\), which
+together with \(-1,0,1\) give every class modulo \(6\) once.
+Thus the translates \(F+\mu\), \(\mu\in M\), partition \(\Z^2\)
+with each block in the disc centred at \(t+\mu\).
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=4.6mm,y=4.6mm]
+  \clip (-5.8,-3.8) rectangle (6.8,4.8);
+  \fill[pattern=north east lines,pattern color=black] (-2.5,-1.5) rectangle (3.5,2.5);
+  \fill[pattern=north east lines,pattern color=black] (-1.5,2.5) rectangle (1.5,3.5);
+  \fill[pattern=north east lines,pattern color=black] (-1.5,-2.5) rectangle (1.5,-1.5);
+  \foreach \j in {-4,...,5}
+    {\draw[black,densely dotted,line width=.2pt] (-6,\j+.5)--(7,\j+.5);}
+  \foreach \i in {-6,...,7}
+    {\draw[black,densely dotted,line width=.2pt] (\i+.5,-4)--(\i+.5,5);}
+  \foreach \x/\y in {-5.5/.5,6.5/.5,-2.5/5.5,3.5/5.5,-2.5/-4.5,3.5/-4.5}
+    {\draw[black,dashed,line width=.5pt] (\x,\y) circle[radius={sqrt(34)/2}];}
+  \draw[black,line width=1pt] (.5,.5) circle[radius={sqrt(34)/2}];
+  \foreach \x in {-5,...,6}{\foreach \y in {-3,...,4}
+    {\fill[black] (\x,\y) circle[radius=1pt];}}
+  \foreach \x in {-2,...,3}{\foreach \y in {-1,...,2}
+    {\fill[black] (\x,\y) circle[radius=1.5pt];}}
+  \foreach \y in {-2,3}{
+    \foreach \x in {-1,0,1}{\fill[black] (\x,\y) circle[radius=1.5pt];}
+    \foreach \x in {-1,2}{\draw[black,line width=.65pt] (\x,\y) circle[radius=2.8pt];}}
+  \draw[black,line width=.55pt] (.35,.5)--(.65,.5) (.5,.35)--(.5,.65);
+\end{tikzpicture}
+\caption{The set \(F\), with shaded unit squares. Two of the four
+ringed tangencies are assigned to this disc.}
+\label{fig:block}
+\end{figure}
+
+\section{Insertion of large discs and completion of the covering}
+
+For an integer \(m\ge1\), define
+\begin{equation}\label{eq:period}
+ R=30m,\qquad H=30\lceil\sqrt{3}\,m\rceil,\qquad
+ \Lambda=G(R,H),\qquad A=2RH .
+\end{equation}
+Both generators of \(\Lambda\) lie in \(30\Z^2\subseteq M\), since
+\((6,0),(0,10)\in M\). In particular, \(\Lambda\subseteq\Z^2\).
+Also,
+\begin{equation}\label{eq:area}
+ A=2\sqrt{3}\,R^2+O(R),\qquad
+ A\ge 2\sqrt{3}\,R^2.
+\end{equation}
+Here we used \(0\le H-\sqrt{3}R<30\).
+The shortest nonzero period vector has length \(2R\) by
+\eqref{eq:spacing} and the inequality \(H\ge\sqrt{3}R\).
+
+Choose a large radius \(r\) satisfying \(a<r\le R\). To prove
+Theorem~\ref{thm:main} we shall take \(r=R\).
+Place a closed disc of radius \(r\) at each point of \(\Lambda\).
+These discs have disjoint interiors. From the radius-\(a\)
+covering of Lemma~\ref{lem:micro}, retain precisely those discs
+whose centres \(c\) satisfy
+\begin{equation}\label{eq:retain}
+ \dist(c,\Lambda)\ge r+a.
+\end{equation}
+This rule ensures that every retained disc has interior disjoint
+from every large disc. The retained discs have disjoint interiors
+among themselves by Lemma~\ref{lem:micro}.
+
+Both families of discs are invariant under \(\Lambda\).
+Pass to the flat torus \(X=\R^2/\Lambda\), with quotient map
+\(q:\R^2\to X\) and the induced Euclidean quotient metric.
+The image of the existing discs is a finite union of compact sets.
+There are finitely many grid-site classes on \(X\), so if any remain
+uncovered, their minimum distance to this union is strictly positive.
+Choose a common positive radius \(\varepsilon\) smaller than both
+that minimum distance and \(1/2\). Place a radius-\(\varepsilon\)
+disc at each uncovered grid site in the plane.
+
+These repair discs avoid the interiors of all existing discs.
+Distinct repair centres are grid sites and have distance at least
+\(1\), so \(2\varepsilon<1\) prevents overlap between repairs.
+The repair rule is \(\Lambda\)-periodic and covers every remaining
+grid site. The completed covering is therefore admissible, using
+at most the three positive radii \(r,a,\varepsilon\).
+The radius \(\varepsilon\) may depend on \(m\).
+
+\section{A single area comparison}
+
+Let \(N\) denote the number of retained radius-\(a\) disc orbits
+and let \(T\) denote the number of repair disc orbits modulo
+\(\Lambda\). There is one large disc orbit, so the score is
+\begin{equation}\label{eq:score}
+ P=\frac{A}{D},\qquad D=1+N+T .
+\end{equation}
+
+Write \(B_s(c)=\{x\in\R^2:\norm{x-c}\le s\}\). For each grid site
+\(z\), let \(Q_z=z+[-1/2,1/2)^2\) be its half-open unit square.
+The \(Q_z\) partition the plane. As \(\Lambda\subseteq\Z^2\),
+their images partition \(X\) when indexed by grid-site classes,
+and each square has area one on \(X\).
+
+Use the partition from Lemma~\ref{lem:micro} to assign each square
+\(Q_z\) to the disc assigned to its site \(z\).
+Let \(U\subset X\) be the union of the squares assigned to
+deleted radius-\(a\) discs.
+
+\begin{lemma}\label{lem:count}
+For the covering constructed above,
+\begin{equation}\label{eq:count}
+  \pi(r-1)^2+T
+  \ \le\ \area(U)=A-30N
+  \ \le\ \pi(r+7)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because \(\Lambda\subseteq M\), the partition into thirty-site
+blocks descends to a partition of the grid-site classes modulo
+\(\Lambda\). Each block orbit accounts for thirty distinct classes.
+Consequently the squares of the \(N\) retained block orbits have
+total area \(30N\), and \(\area(U)=A-30N\).
+
+For any \(x\in B_{r-1}(0)\), let \(z\) be the site for which
+\(x\in Q_z\). Since every point of a unit square is at distance at most \(1/\sqrt{2}<1\) from its centre,
+\[
+ \norm{z}\le\norm{x}+\norm{z-x}<r .
+\]
+The disc assigned to \(z\) must have been deleted. Indeed, any
+disc of radius \(a\) containing \(z\) has centre \(c\) with
+\(\norm{c}\le \norm{z}+a<r+a\), violating
+\eqref{eq:retain}. Hence \(q(B_{r-1}(0))\subseteq U\).
+
+Every repair site also lost its assigned disc, and thus its
+square lies in \(U\). None of these squares can meet the
+projected inner disc \(q(B_{r-1}(0))\), because the preceding
+argument would place its centre strictly inside a large disc.
+The \(T\) repair squares are pairwise disjoint on \(X\).
+As the diameter \(2(r-1)\) is less than the minimum period
+length \(2R\), the inner disc projects injectively and has
+area \(\pi(r-1)^2\) on \(X\). Adding the \(T\) unit squares
+proves the left inequality of \eqref{eq:count}.
+
+Conversely, for a point \(q(x)\in U\), the square \(Q_z\) containing
+\(x\) has its site assigned to some deleted disc with centre \(c\).
+By deletion, there is \(\lambda\in\Lambda\) such that
+\(\norm{c-\lambda}<r+a\). Thus
+\[
+ \norm{x-\lambda}
+ \le \norm{x-z}+\norm{z-c}+\norm{c-\lambda}
+ < 1+a+(r+a)<r+7,
+\]
+where \(2a=\sqrt{34}<6\).
+It follows that \(U\subseteq q(B_{r+7}(0))\).
+Projection cannot increase area, even if the projected disc
+overlaps itself. This can be seen by cutting the disc along
+fundamental-cell boundaries, translating the pieces into one
+cell, and taking their union. Therefore
+\(\area(U)\le\pi(r+7)^2\), proving the right inequality.
+\end{proof}
+
+\section{The limiting score}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:count} gives
+\begin{align*}
+  0\le T &\le \pi\bigl((r+7)^2-(r-1)^2\bigr)
+            =\pi(16r+48),\\
+  \pi(r-1)^2 &\le A-30N\le \pi(r+7)^2 .
+\end{align*}
+As \(r\le R\), these imply \(T=O(R)\) and
+\(30N=A-\pi r^2+O(R)\), with absolute implied constants.
+Substitution into \eqref{eq:score} yields
+\begin{equation}\label{eq:density}
+ \frac{D}{A}=\frac{1}{30}\left(1-\frac{\pi r^2}{A}\right)+O(R^{-1}),
+\end{equation}
+using \eqref{eq:area}.
+
+In particular, choosing \(r=R\) and letting \(m\to\infty\)
+gives
+\[
+ \frac{D}{A}=\frac{1-\pi/(2\sqrt{3})}{30}+O(R^{-1}).
+\]
+The constant on the right is positive because \(\pi<2\sqrt{3}\).
+Taking reciprocals and using \(R=30m\), we conclude that
+\(P_m=L+O(m^{-1})\). For each \(p<L\), convergence gives
+\(P_m>p\) for every sufficiently large \(m\). Thus the supremum
+over admissible coverings is at least \(L\).
+\end{proof}
+
+\begin{corollary}\label{cor:strict}
+There exists a sequence of admissible coverings with \(P_m<L\)
+for every \(m\ge1\) and
+\[
+  L-P_m=\Theta(m^{-1}).
+\]
+\end{corollary}
+
+\begin{proof}
+Keep the periods \eqref{eq:period} and choose \(r=R-8\) in the
+construction. This satisfies \(a<r\le R\) for every \(m\ge1\).
+Since \(r/R=1+O(R^{-1})\), equation \eqref{eq:density} still
+gives \(P_m=L+O(R^{-1})\).
+Moreover, by the upper inequality in \eqref{eq:count},
+\[
+ D\ \ge\ 1+N\ \ge\
+ 1+\frac{A-\pi(r+7)^2}{30}
+ =1+\frac{A-\pi(R-1)^2}{30}.
+\]
+Using \eqref{eq:area}, we obtain the strict bound
+\begin{align*}
+ D-\frac{A}{L}
+ &\ge 1+\frac{\pi}{30}
+          \left(\frac{A}{2\sqrt{3}}-(R-1)^2\right)\\
+ &\ge 1+\frac{\pi}{30}(2R-1)>0 .
+\end{align*}
+Hence \(P_m<L\). By \eqref{eq:density}, \(D=\Theta(R^2)\)
+and \(D-A/L=O(R)\). Therefore
+\[
+  L-P_m=\frac{L}{D}\left(D-\frac{A}{L}\right)
+        =\Theta(R^{-1})=\Theta(m^{-1}).\qedhere
+\]
+\end{proof}
+
+These results establish asymptotic achievability by an analytic
+argument. Identifying \(L\) as the global supremum additionally
+requires the matching global upper bound \(P\le L\).
+
+\end{document}
+

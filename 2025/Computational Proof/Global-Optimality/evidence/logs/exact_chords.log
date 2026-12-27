@@ -1,0 +1,29 @@
+Replaying the four-chord tests with integer intervals at scale 10^60
+1000s 780 785 local / axial / upper diagonal / lower diagonal 0 0 0 0
+1000s 785 790 local / axial / upper diagonal / lower diagonal 0 0 0 0
+1000s 790 795 local / axial / upper diagonal / lower diagonal 2 0 2 1
+1000s 795 800 local / axial / upper diagonal / lower diagonal 4 2 3 2
+1000s 800 805 local / axial / upper diagonal / lower diagonal 4 11 3 3
+1000s 805 810 local / axial / upper diagonal / lower diagonal 5 21 3 2
+1000s 810 815 local / axial / upper diagonal / lower diagonal 4 30 6 7
+1000s 815 820 local / axial / upper diagonal / lower diagonal 7 33 11 12
+1000s 820 825 local / axial / upper diagonal / lower diagonal 12 41 14 18
+1000s 825 830 local / axial / upper diagonal / lower diagonal 17 44 24 26
+1000s 830 835 local / axial / upper diagonal / lower diagonal 17 51 31 41
+1000s 835 840 local / axial / upper diagonal / lower diagonal 16 73 36 50
+1000s 840 845 local / axial / upper diagonal / lower diagonal 11 94 41 66
+1000s 845 850 local / axial / upper diagonal / lower diagonal 4 129 45 85
+1000s 850 855 local / axial / upper diagonal / lower diagonal 2 167 48 96
+1000s 855 860 local / axial / upper diagonal / lower diagonal 1 217 54 109
+1000s 860 865 local / axial / upper diagonal / lower diagonal 1 272 61 113
+1000s 865 870 local / axial / upper diagonal / lower diagonal 1 346 61 115
+1000s 870 875 local / axial / upper diagonal / lower diagonal 1 415 67 130
+1000s 875 880 local / axial / upper diagonal / lower diagonal 1 492 72 139
+1000s 880 885 local / axial / upper diagonal / lower diagonal 1 582 76 144
+1000s 885 890 local / axial / upper diagonal / lower diagonal 0 672 84 142
+1000s 890 895 local / axial / upper diagonal / lower diagonal 0 772 82 140
+1000s 895 900 local / axial / upper diagonal / lower diagonal 0 837 75 130
+1000s 900 905 local / axial / upper diagonal / lower diagonal 0 839 71 117
+1000s 905 910 local / axial / upper diagonal / lower diagonal 0 780 65 105
+PASS chord indices 111 6920 1035 1793 and 270 local inequalities
+PASS all interval comparisons and floors are unambiguous

@@ -1,0 +1,97 @@
+{
+  "status": "FULL_PASS",
+  "source_sha256": {
+    "Ritangle_minimum_radius_corrected_replay.zip": "8c9815fd0c17d610b6a57463a58c6104920cb0fe6dc44766299dacdf33e0718b",
+    "Ritangle_cutoff_1000.zip": "cd848f192ec89e9212ef0d7e7346e975871fdea5a048d8cd4144acee394e878c",
+    "Ritangle_cutoff_900.zip": "2a0ffd01f8be8b1243951193ca2afc20dc3cebdec4b36874a9eba4ce6d96e492",
+    "Ritangle_proof_route.zip": "8c3c18dcc9f89a04b84d175cdb5d325198660a3980f15fbd37562ef4e2cd0c44",
+    "Ritangle_radius_reduction.zip": "cba86b29d16eb9f886f24a8c8739ce27b274deeeab6c52d23951208c2735466b",
+    "Ritangle_boundary_chains.zip": "f10cdb7a88c646efa7a7dd2a2e78e7756fa40e2fefe4e25186c1bf8caf3a96de",
+    "Ritangle_weighted_packing.zip": "9ee9801212738412862e491176f9396fd8de0bd1150c1ede188b0dd5c3876f67"
+  },
+  "critical_radius_sha256": {
+    "Critical_Radius.tex": "7ddb3cb4fea4275b5957bde0a036264f49170a87668bd323812cf18e3993f402",
+    "shell.py": "cb73cdab46e0d941335b17c42277ab6af5f376b09f6ec2bee490bb33378d8dff"
+  },
+  "face_inputs_sha256": {
+    "face_bound.cpp": "8f9462b6c384047d865626fd3dd5a10c6a362d2e8488d3e2eff94cfdcfc1c6b1",
+    "face_bound.py": "008f1a5947a55fc5c0eb074df42288cef0937e0050b85efb15ce831404de4804",
+    "projection.txt": "7b8125e959a9094e41c86e1e860507df7ae534a1ed7a2905a4ce1b8e34f76fe8"
+  },
+  "face_outputs_sha256": {
+    "02a": "dc4c2b26a43062a2c3e6c84fee6d3828ee07915888baef1e2a4265349243e65b",
+    "06": "900f8bfe072931d1532ec34cacdea7ea18f5f9552c84f129f13ae010e541c9fa",
+    "07": "b5e375753a44b6d6f08f97129b2e555a8d53901709975267f58e3a4d494fa2f7",
+    "08": "0b0dad87ce4cb8dd6fb964798911579d86f5e9dc3b494596a9471c2e8387f504"
+  },
+  "small_radius_note_sha256": "be63fef9c00f60f54dca4fbd9c23fd53ec0002755e617d52f4b92111825a9bdd",
+  "radius_reduction_sha256": {
+    "Analytic_Radius_Reduction.tex": "64bf4fa3a1241ea55024182470986513bad678dd973b9d41e7496709e453ce83",
+    "analytic.py": "6031eb2cb5066a8bf893fdf661495a4e365c981e39d6eace93e669ce3f84221d",
+    "chords.py": "49890dfa6fd5a16f598fdcff7e1e4698d5b9160e084cdb309b554aa1b5151fe3",
+    "pricing.py": "b9bb09d6786b150831a4f7fd039c1206e7fe2c795a1b9bc2f2e70c920ef8b7d8",
+    "interior.txt": "734450036d7826b76e341dbe2aaeb251c08d01e9dc06c3349207d07bd980127e"
+  },
+  "chord_reduction_sha256": {
+    "Analytic_Boundary_Reduction.tex": "3606e5665b708af12417bd9e82ef6aa729072b349d495ea608adf3ce2f0ec02f",
+    "bridge.py": "d75d00273c752cee96ba36c917dacea7cabcba171d4f2a8841fb568006de2806",
+    "directions.py": "2269b840434f23d0c8e7d607a5b1d85266650ddd7cbd84fdb6ca2d75c9cec79e",
+    "rows.py": "69e2a4ccad25f570eff72d0685a4516ce423ada2988d21de569ff650a21e4cb0",
+    "density.py": "2da0df68c438edcf5d4b08c2a1009b104a782d190001d10f7e8f3c956863eabc",
+    "inequalities.txt": "016c95c68aa0c65426f3d44ff23897a1baf9b831ea53c1f79e2c1af006bb30fc",
+    "rates.txt": "f7573983d4f92b3dd23703cc55646c5e6bc16afd1eb66821a5611fcc6760baf5",
+    "check_estimates.py": "dfb8cc77016ed322f113435b56f1396327722434b8dfdc0a5639302d0919a4e3",
+    "pricing.py": "b9bb09d6786b150831a4f7fd039c1206e7fe2c795a1b9bc2f2e70c920ef8b7d8"
+  },
+  "archived_tail": false,
+  "trapped_disc_sha256": {
+    "finish.py": "2732cc5146dd63c40d43174fbd6971ca79d84fee9792146a301cad7307d3ecdf",
+    "rates.txt": "5ab4b216b24b002d8f22dd887c5a7a755aaa143875e6552f7d9a86d4f3bc0629",
+    "crosscheck.py": "73603a085f6b0ddb2f8456f482558eee52ebb622ccff999b363a3f50a51199ac",
+    "pricing.py": "b9bb09d6786b150831a4f7fd039c1206e7fe2c795a1b9bc2f2e70c920ef8b7d8"
+  },
+  "entry_point_sha256": "dd18b32b611823f0e1ad03171c9743d3e4e8262909f16bd79143f742b9035b6a",
+  "python": "3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]",
+  "jobs": 12,
+  "stages": {
+    "01": {
+      "status": "PASS",
+      "seconds": 13.578
+    },
+    "02a": {
+      "status": "PASS",
+      "seconds": 32.735
+    },
+    "02b": {
+      "status": "PASS",
+      "seconds": 3.812
+    },
+    "03": {
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    "05": {
+      "status": "PASS",
+      "seconds": 19.578
+    },
+    "06": {
+      "status": "PASS",
+      "seconds": 17.172
+    },
+    "07": {
+      "status": "PASS",
+      "seconds": 27.172
+    },
+    "08": {
+      "status": "PASS",
+      "seconds": 22.094
+    }
+  },
+  "numpy": "2.1.3",
+  "compiler": "g++.EXE (Rev8, Built by MSYS2 project) 15.2.0",
+  "fourier_sha256": {
+    "02b": "ce0ca8cdf37d414532e98dae6aaf1abf97911544c19264639ce83272bb77242b"
+  },
+  "shared_faces_from": "02a",
+  "trapped_comparisons_sha256": "36c6265b963dbbe2ceea9753db5efe035f55e48a5b6f7083626073eb7c501201"
+}

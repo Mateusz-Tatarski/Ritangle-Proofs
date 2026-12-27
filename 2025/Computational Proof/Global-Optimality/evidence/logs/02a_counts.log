@@ -1,0 +1,16 @@
+PASS row, arc geometry, mixed angles and final margins
+Histogram [1, 1, 3, 31, 220]
+Mean lower bound x 10000 38035
+Fourier sum C (upper bound in millionths) 2028631
+PASS disk discrepancy
+Fourier sum C (upper bound in millionths) 1092857
+PASS additional disc bound down to radius 75
+PASS mixed faces, 1 large, 0 real, 10621 boxes
+PASS mixed faces, 1 large, 1 real, 121621 boxes
+PASS mixed faces, 1 large, 2 real, 591919 boxes
+PASS mixed faces, 2 large, 0 real, 7 boxes
+PASS mixed faces, 2 large, 1 real, 7 boxes
+PASS analytic critical radius: two-site bounds, shell, four footprints and density
+PASS equality pattern, index 30 and squared separation 34.
+PASS q < 17/2 and q >= 100
+PASS ['counts']

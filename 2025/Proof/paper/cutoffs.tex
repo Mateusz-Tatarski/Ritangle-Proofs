@@ -1,0 +1,671 @@
+\begingroup
+\section{Three radii and a bound at large scales}\label{sec:cutoffs}
+
+We continue under $P\ge L_*$. By Sections~\ref{sec:minimum} and
+\ref{sec:six}, $R>75$ and some disc has radius below $1.7$.
+We first show why a third size is essential. The key issue is
+how many lattice sites a large disc can cover in excess of its area.
+Write $N_t$ for the maximum number of sites in a closed disc
+of radius $t$, over all translations. Put
+\[
+  Q=\pi R^2K,\qquad \per=2\pi RK=2Q/R,
+\]
+where $K$ is the density of large discs. Call a site \emph{exterior}
+if it is strictly outside every large disc, and write $E$ for the
+density of exterior sites. We have $Q\le\delta$ and $E\ge 1-N_R K$, even with
+multiple coverage at tangencies.
+
+\begin{lemma}[Translated discs]\label{co:counts}
+For every real $R\ge75$,
+\begin{align*}
+ N_R&\le 3.141592 R^2+.54 R &&(75\le R\le900),\\
+ N_R&\le\pi R^2+.1073(2\pi R) &&(R\ge900).
+\end{align*}
+In particular $E\ge1-Q-e\per$, where $e=.086$ in the first
+range and $e=.1073$ in the second.
+\end{lemma}
+\begin{proof}
+On the bounded range use symmetry to place the centre in
+$0\le y\le x\le1/2$. For $R\in[a,b]$, cover this region by closed
+squares of side $1/m$ and count each site at its minimum distance to
+the square. It suffices to take both integer coordinates from $-b$
+through $b+1$. The four triples $(a,b,m)$ are
+\[
+ (75,100,64),\quad(100,200,64),\quad(200,400,32),\quad(400,900,16).
+\]
+
+Check the initial count strictly below $a$ and all subsequent jumps. At squared distance $d/m^2$ and cumulative count $n$ the integer test is
+\[
+ 10^6m^2 n-3141592d\le540000m\,t,\qquad 0\le t,\quad t^2\le d.
+\]
+The right side of the desired count bound increases between jumps. The final jump at each repeated distance includes all ties. The routine \texttt{disc\_count} in \texttt{verify\_branch.py} uses a floating seed only for $t$, verifies its lower-bound property, and checks the integer ranges.
+
+For the unbounded range we smooth the indicator and periodize it over $\Z^2$. Use frequencies in cycles per unit length. The transform of a radius-$t$ disc at frequency length $u>0$ equals $\pi t^2 P_0(x)$ with $x=2\pi tu$. Integrating parallel chords and expanding the exponential gives
+\[
+ P_0(x)=\frac2\pi\int_{-1}^1\sqrt{1-z^2}\cos(xz)\,dz
+       =\sum_{j\ge0}\frac{(-1)^j(x/2)^{2j}}{j!(j+1)!}.
+\]
+Indeed the even moments of the semicircle have successive ratio $(2j-1)/(2j+2)$ by integration by parts. Put $J_1=xP_0/2$ and $y=\sqrt x\,J_1$. The series gives
+\[
+ y''+k(x)y=0,\quad k=1-\frac{3}{4x^2},\qquad
+       (y^2+y'^2/k)'=-k'y'^2/k^2\le0\quad(x\ge6).
+\]
+At 6 the expression in parentheses is below $0.804^2$ by alternating sums for $J_1,J_1'$ (18 and 19 terms). Thus the transform $\sqrt{t/(2\pi)}\,u^{-3/2}y(x)$ is bounded by $0.321\sqrt t\,u^{-3/2}$ for $x\ge6$.
+
+Convolve the indicator of the disc of radius $R+\epsilon$ with
+the probability density $\rho$ obtained by convolving two uniform
+probability densities on $[-.014,.014]^2$. The support radius of
+$\rho$ is less than $\epsilon=.0396$, so the resulting function
+majorizes the original closed-disc indicator. At integer frequency
+$(i,j)$ the transform of $\rho$ is
+\[
+ M(i,j)=\operatorname{sinc}^2(\pi b i)\operatorname{sinc}^2(\pi b j),
+ \quad b=.028,\qquad \operatorname{sinc}(t)=\sin(t)/t
+\]
+with value 1 at zero in each factor. Periodizing a continuous convolution gives its sum over the integer translates. Its Fourier coefficients are the Euclidean transforms at integer frequencies by integration over translated unit squares. The absolute convergence proved below identifies this series everywhere by uniqueness.
+
+Write $u=\sqrt{i^2+j^2}$ and omit zero frequency. Define
+\[
+ C=\frac{.321}{2\pi}\sum M(i,j) u^{-3/2}.
+\]
+The code \texttt{fourier.py} gives $C\le2.028631$. Outside maximum coordinate $N=400$, bound one squared sinc by $1/(\pi bn)^2$ at the maximum coordinate $n$ and sum the other over all integers. That sum is $1/b$ by Parseval applied to the normalized length-$b$ interval on the unit circle. The tail before the prefactor is at most
+\[
+             \frac4{(\pi b)^2 b}\frac2{5N^{5/2}} .
+\]
+Inside the square use integer square roots. Distances to the nearest integer are rounded upwards to $1/10000$. A degree-13 sine polynomial at the upper argument bounds sine through $\pi/2$ by the alternating series and $\pi<3.14159265359$. At the endpoint the polynomial still exceeds one. Products round upwards. Four rotations of $1\le i\le N,\ 0\le j\le N$ cover the square without duplication.
+
+The zero frequency gives $\pi(R+\epsilon)^2$. Taking absolute
+values at all other frequencies bounds the excess over $\pi R^2$,
+divided by $2\pi R$, by
+\[
+ \epsilon+\frac{\epsilon^2}{2R}+
+     \sqrt{1+\epsilon/R}\,\frac C{\sqrt R}
+ \le .039601+1.000022\,\frac{2.028631}{30}<.1073 .
+\]
+This proves both estimates.
+\end{proof}
+
+\begin{proposition}\label{co:three}
+There are precisely three distinct radii $s<r<R$, and
+$s<1.7$ and $q=r^2\ge17/2$.
+\end{proposition}
+\begin{proof}
+A disc of diameter below $\sqrt{34}$ meets at most six consecutive grid rows, each in at most six sites. Pad with empty rows to six. Pair the outer two rows, then the next two, then the innermost two. At row separations $5,3,1$ the maximum horizontal coordinate differences are $2,4,5$ respectively, since squared intersite distances are strictly below 34. If both rows are occupied and this difference bound is $d$, the two horizontal spans sum to at most $2d$ by comparing opposite endpoints. Hence the three pairs contribute at most $6,10,12$ sites even when a row is empty. The total is 28.
+
+If every disc smaller than the largest had radius below
+$\sqrt{17/2}$, we would obtain
+\[
+ 28D\ge E\ge 1-\delta-.2146\delta/75>28/322,
+\]
+contrary to $D=1/P$. Since the smallest radius is below $1.7$,
+the size attaining at least $\sqrt{17/2}$ below $R$ must be a third size.
+\end{proof}
+
+Write $J,S$ for the densities of middle and small discs, so that
+$D=K+J+S$. Let $U$ be the density of exterior sites covered by
+one or more middle discs. The remaining exterior sites are called
+\emph{misses}, and have density $H=E-U$. Each must be covered by a
+small disc. We shall prove
+\begin{equation}\label{co:goal}
+   R\ge900\ \Longrightarrow\ s<.707,\qquad
+   s<1/\sqrt2\ \Longrightarrow\ 30D>1-\delta .
+\end{equation}
+The first implication uses a short row just outside a large disc.
+The second uses the fact that a small disc then covers at most
+two sites. Together they exclude the entire range $R\ge900$.
+
+\subsection{A row at the top of a large disc}\label{co:angular}
+Assume $R\ge900$. We measure the distance between two rays by the
+shorter arc on the circle of radius $R$. For owner radii bounded
+below by $a,b$ and heights $u,v\le H_0$ satisfying
+$2RH_0+H_0^2\le2R\min(a,b)$, the switch estimate
+\eqref{eq:switch} gives a lower bound for this distance between the
+site rays when the owners are distinct,
+\[
+ \frac{2\sqrt{ab}}{1+\max(a,b)/R}
+     -\sqrt{u(2a-u)}-\sqrt{v(2b-v)} .
+\]
+Indeed the central angle at tangency is at least
+$2\sqrt{ab/((R+a)(R+b))}$. By \eqref{eq:deviation}, the deviation bound for an owner of radius $a$ is
+\[
+ 2R\arcsin\sqrt{\frac{u(2a-u)}{4(R+a)(R+u)}}
+ \le \sqrt{u(2a-u)}
+\]
+by $\arcsin x\le x/\sqrt{1-x^2}$. This last bound also works
+with an upper radius when estimating the deviation of a single owner.
+
+About a disc of radius $R$ put the origin at its centre. Use the highest grid row strictly below the top, at depth $0<t\le1$. Its chord has half-length $h=\sqrt{2Rt-t^2}$. On either side take the first $k$ grid sites strictly beyond the chord. For a site $z$ at horizontal distance at most $j$ beyond it the height satisfies
+\[
+                  |z|-R\le e_j=j\sqrt{2/R}+j^2/(2R).
+\]
+
+We have $e_3<.147$ and $e_{12}<.646$. For adjacent sites on one side the ray distance is at most one by integrating $R(R-t)/|z|^2$ along their unit interval. Across opposite sides it is at most $2(\sqrt{2R}+k)R/(R-1)$ by the same derivative. A single owner on both sides would contain a segment crossing the original interior. With $a=b=R$ and $k=12$, the lower bound is $R-2\sqrt{2Re_{12}}$ or greater, exceeding the upper bound. Thus one side has no large owner among its first twelve sites.
+
+For $k=3$ there is even a side free of all owners of radius at least $a=1.9\sqrt R$. With $b=a$, divide by $\sqrt R$. The separation term exceeds $3.5$, whereas
+\[
+  2(\sqrt2+3/\sqrt R)R/(R-1)+2\sqrt{3.8\sqrt R\,e_3}/\sqrt R<3.4 .
+\]
+
+One owner of radius $a$ covering both ends of a run of $k$ sites requires
+\[
+             (k-1)^2/4\le 2a e_{(k+1)/2}.
+\]
+Averaging squared distances puts the centre within $\sqrt{a^2-(k-1)^2/4}$ of the midpoint, whose height is at most $e_{(k+1)/2}$. Now use separation from the original disc.
+
+Suppose $s\ge.707$. We claim that the first three sites on one
+side have only small owners. For $r\ge1.9\sqrt R$ this follows
+from the stronger three-site conclusion. Otherwise use the side
+with twelve sites free of large owners. In each row of the table,
+the last column bounds the distance required for a change from
+a middle owner to any other distinct owner, taking $b=.707$ and
+$u,v\le e_k$. Every lower bound exceeds one.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Middle radius & $a$ & $k$ & Lower bound\\\midrule
+$[2.91,5)$ &2.91&3&1.05\\
+$[5,10)$ &5&5&1.60\\
+$[10,20)$ &10&11&1.05\\
+$[20,1.9\sqrt R)$ &20&12&1.50\\\bottomrule
+\end{tabular}
+\end{center}
+
+A middle owner anywhere in the run would own all $k$ sites. The midpoint inequality rules this out in the first three rows, since $10e_2<1$, $20e_3<4$ and $40e_6<25$. In the last row the endpoint ray distance is at least $11R(R-1)/(R+e_{12})^2>10.97$. One owner gives at most
+$\sqrt{3.8\sqrt R\,e_1}+\sqrt{3.8\sqrt R\,e_{12}}<10.92$
+by the single-ray estimate.
+
+All these bounds follow by substitution at $R=900$, using that
+$e_j$ and $\sqrt R\,e_j$ decrease with $R$.
+If $s\ge1$, take $a=b=1$ and height bounds $e_2,e_3$.
+The same estimate precludes a change of owner over the first
+three sites, whereas $10e_2<1$ and $s<1.7$ preclude a common
+owner. Hence $s<1$. No adjacent pair can share an owner since
+$2e_{2.5}<1/4$, and the endpoints are two units apart.
+
+Reflect to take the right side. Shrink the three owners internally to $b=.707$ and write the centres as $z_j+(x_j,y_j)$, where $z_j$ denotes site $j$. Expanding $|z_j+(x_j,y_j)|^2\ge(R+b)^2$ gives
+\[
+  0\le b-y_j\le h_j=e_{j+b}+b/R,\qquad
+  |x_j|\le\sqrt{h_j(2b-h_j)} .
+\]
+Indeed the horizontal coordinate is at most $h+j+b$ in modulus, the vertical one is $R-t+y_j$, and $y_j^2\le b^2$, $-2ty_j\le2b$. Use $h^2+(R-t)^2=R^2$ and $h\le\sqrt{2R}$.
+
+Since $h_3<.184$, all horizontal offsets are below $1/2$ in
+absolute value and the centres remain in order. Their total
+horizontal span would satisfy
+\[
+ \sum_{j=2,3}\sqrt{4b^2-h_j^2}
+ \ \le\ 2+\sum_{j=1,3}\sqrt{h_j(2b-h_j)} .
+\]
+The left side strictly exceeds the right at $R=900$ by
+substitution. As $R$ increases, the former increases and the
+latter decreases. This contradiction proves the first implication
+in \eqref{co:goal}.
+
+\section{Excluding radii that cover at most two sites}\label{sec:small}
+
+Assume now that $s<1/\sqrt2$. A small disc contains at most two
+sites, necessarily adjacent if paired. Assign each exterior miss
+to one such disc and let $B$ be the density of misses assigned to
+a disc receiving just one. Then
+\begin{equation}\label{co:two}
+    2S\ge H+B,\qquad
+    30D=E+30K+(30S-H)-(U-30J).
+\end{equation}
+The second identity compares the cost of repairs with the excess
+over thirty exterior sites per middle disc. The character of the
+estimate changes with $q$. Near $17/2$ we count misses directly
+on moving arcs. For $q\ge100$ an estimate for a single middle
+disc settles two ranges. The other cases require the areas of
+triangles and the geometry of the sites needing repair.
+
+\subsection{A moving arc near the critical radius}\label{co:arc}
+
+Let $17/2\le q\le581/64$. Split $H=H_n+H_f$ according as a miss is within $R+w$ of a large centre or farther away, where $w=.97$. The following bounds hold for $R$ in the indicated interval. Here $\ell$ is the half-length of a moving arc, $k$ the clipping level, and $h$ a strict lower bound on $H_n/\per$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+$[A,C]$ & $\ell$ & $k$ & tick spacing $\nu$ & angle $\eta$ (rad) & $h$\\\midrule
+$[75,85]$ & 6&1&108&.160&.023\\
+$[85,110]$ & 6&1&108&.151&.030\\
+$[110,150]$ & 6&1&109&.133&.044\\
+$[150,200]$ & 6&1&110&.114&.055\\
+$[200,250]$ & 8&2&111&.099&.067\\
+$[250,900]$ & 10&3&112&.088&.079\\
+$[900,\infty)$ & 12&4&113&.047&.120\\\bottomrule
+\end{tabular}
+\end{center}
+
+About a fixed large centre take a point $P_0$ on its circle,
+temporarily ignoring the other large discs. Consider sites of
+radial height $0<u\le w$ whose radial projections lie within
+arc length $\ell$ of $P_0$. A middle owner has centre distance
+in $[R+r,R+r+w]$. By the deviation inequality in
+Section~\ref{co:angular}, its centre ray is within
+$f(u)=\sqrt{u(6.03-u)}$ of the site ray in arc length. The cosine
+rule gives separation of distinct centre rays of at least
+\[
+ \frac{A}{A+4}\sqrt{4(2.915)^2-w^2},
+\]
+since $2.915<r<3.015$. These rays all unwrap in the interval of
+radius $\ell+f(w)<15$ about $P_0$.
+
+By grid symmetries take the tangent of slope $v\in[0,1]$ with outward normal $(-v,1)/d$, $d=\sqrt{1+v^2}$. Translate by integers to put $P_0$ within half a unit horizontally of $x=0$ and the tangent intercept $b$ in $[0,1]$. In tangent and normal coordinates relative to $(0,b)$ a site $(x,y)$ has
+\[
+          z=(y-b-vx)/d,\qquad t=xd+vz .
+\]
+
+Write $t_0$ for the tangent coordinate of $P_0$, so
+$|t_0|<.708$. Select sites with $z>0$,
+$D_0=|t|+.708<\ell$ and $U_0=z+D_0^2/(2A)\le w$.
+Expanding $\sqrt{(R+z)^2+(t-t_0)^2}$ shows $u\le U_0$.
+The signed arc coordinate $R\arctan((t-t_0)/(R+z))$
+has modulus below $\ell$ and differs from $t-t_0$ by at most
+$\ell w/A+\ell^3/(3A^2)$. Add $t_0$ to every unwrapped centre
+coordinate, then round to the nearest tick of length $.05$.
+The table's spacings are valid by multiplying the separation
+bound by $20$, taking the floor and subtracting one. Every
+reached site requires a tick in
+\[
+   20[t-f(U_0)-\xi,\ t+f(U_0)+\xi],
+   \qquad \xi=.025+\ell w/A+\ell^3/(3A^2).
+\]
+In the last row use the rounded upper bound $\xi=.039$.
+
+For each tick $j$ let $a_j$ be the number of test intervals containing it. The largest sum of weights on ticks at least $\nu$ apart up to $j$ satisfies
+\[
+         D_j=\max\{D_{j-1},a_j+D_{j-\nu}\}
+\]
+with zero initial values. The last tick is omitted or included, proving the recurrence. This sum bounds the number of sites reached even if it counts a site twice. Subtract it from the number tested, then clip to $[0,k]$. This yields a lower bound on misses by middle discs.
+
+The programs \texttt{verify\_branch.py} in run 05 and \texttt{arcs.py} in run 02b use units of $10^{-6}$. For $i/256\le v\le(i+1)/256$ bound $d=\sqrt{1+v^2}$ by integer square roots at the endpoints, rounding outwards. Take $j/64\le b\le(j+1)/64$. For each integer $|x|\le13$ let $l,h$ bound $256(b+vx)$ by endpoint substitution. Try integer $y$ from $\lfloor h/256\rfloor+1$ to $\lfloor l/256\rfloor+2$. Using only a subset of the sites is safe.
+
+Enclose $(y-b-vx)/d$ by $[z_-,z_+]$, keeping only $0<z_-\le z_+\le w$. Bound $t=xd+vz$ by interval arithmetic. In the height bound use the larger absolute endpoint for $|t|$, and $z_+$ for $z$. Round this height and $f$ upwards. The tick interval uses the lower tangent coordinate at its left and the upper at its right. Both routines shift by 350 ticks and check that the indices fit. For every true placement the selected grid sites are distinct, and each possible covering centre survives rounding.
+
+Minimize the clipped bound over all 64 intercept bins to get $m_i$
+in slope bin $i$. Integrating over the eight octants with the
+derivative of arctangent gives the following lower bound for the
+angular mean,
+\[
+ m=\frac4\pi\sum_{i=0}^{255}\frac{256m_i}{256^2+(i+1)^2}.
+\]
+In the final row the frequencies of $m_i=0,1,2,3,4$ are
+$1,1,4,31,219$ respectively and $m>3.79$.
+
+At most six other expanded discs of radius $R+w$ meet this one. Seven would give two centres at squared distance at most $(2w)^2+4(2R+2w)^2\sin^2(\pi/7)<4R^2$. A site of the intersection makes angle at most $\arccos(R/(R+w))\le\eta$ with the neighbour direction, by the cosine rule. For site distance $d\le R+w$ and neighbour distance $l\ge2R$ the bound $(l^2+d^2-(R+w)^2)/(2ld)$ decreases in $d$ and increases in $l$.
+
+For the table bound use $1-\eta^2/2+\eta^4/24<A/(A+w)$.
+Discard arc midpoints within angle $\eta+\ell/A$ of any such
+direction. The retained sites are exterior and unique to this
+expanded disc. Each site is tested over at most $2\ell$ units
+of arc length. Since the discarded contribution is at most $k$
+per midpoint, integration followed by summation gives
+\[
+   H_n/\per\ge [m-6k(\eta+\ell/A)/\pi]/(2\ell)>h.
+\]
+The strict comparisons use $22/7$ as an upper bound for $\pi$
+in $m$ and $3.14159$ as a lower bound in the loss term.
+
+For $R\le250$, the mesh of side $1/256$ at $q=581/64$ gives $U\le32J$. With $\lambda=30/32$, this implies
+\[
+ 30D\ge30K+\lambda(1-Q-.086\per)+(15-\lambda)H_n .
+\]
+The right side after substitution of $h\per$ is affine in $Q$. At $Q=0$ it exceeds $1-\delta$. At $Q=\delta$ the first five rows satisfy
+\[
+ (15-\lambda)h+15/(\pi C)>(1-\lambda)(.0514)C+.086\lambda ,
+\]
+which suffices since $(1-\delta)/(2\delta)<.0514$,
+$30K/\per=15/(\pi R)$ and $R\le C$. For $R\ge250$ we use the
+incidence inequality proved in Section~\ref{sec:critical}.
+By \eqref{cr:2} and Lemma~\ref{co:counts},
+\[
+  30D\ge1-Q+(14h-e-.855)\per>1-\delta .
+\]
+Indeed the coefficient is at least $.165$ for $250\le R\le900$
+and $.7177$ for $R\ge900$. As $K>0$, this proves strict
+exclusion throughout the critical band.
+
+\subsection{Large middle discs}\label{co:largeq}
+For $q\ge100$ we have
+\begin{equation}\label{co:cap}
+          N_r-2\le.931(2\sq)q .
+\end{equation}
+For $100\le q\le72^2$ use the single-disc method in
+Lemma~\ref{co:counts} with $m=64$. Minimize the $j$th
+squared distance over the squares to obtain a lower bound $q_j$
+on the squared radius necessary for $j$ sites. For each $j$
+with $q_j\le72^2$ the test in \texttt{tails} checks
+$j-2\le .931(2\sq)\max(100,q_j)$. Above this range, unit
+squares about the sites give
+$N_r/q\le(22/7)(1+.708/72)^2<.931(2\sq)$.
+
+First suppose $R\ge900$. The area bound
+\begin{equation}\label{co:area}
+      2\sq\,qJ+Q\le1
+\end{equation}
+follows by a local truncation argument.
+
+About each middle centre take a disc of radius $b=2r/\sq$ and cut it by perpendicular bisectors against all other middle centres. For each large disc also cut against the centre of a radius-$r$ disc internally tangent to it on the near side along the line of centres. For large-centre distance $d$, the cut is at distance $(d-R+r)/2\le d-R$. The retained regions avoid large interiors and are mutually interior-disjoint.
+
+All comparison centres for this one region, including the original centre, are separated by at least $2r$. Removed caps have disjoint interiors, since otherwise three centres would be strictly within $b$ of one point. Two directions then make an angle at most $120^\circ$, giving separation below $2r$. For a cap of half-angle $x\le\pi/6$, its area $b^2(x-\sin x\cos x)$ divided by $x$ is increasing. The half-angles sum to at most $\pi$. Subtracting six maximal caps leaves $2\sq\,q$, proving the bound \eqref{co:area}.
+
+Combining \eqref{co:cap} and \eqref{co:area} gives
+$U-2J\le.931(1-Q)$. Hence
+\[
+  30D\ge15[.069(1-Q)-.1073\per]>1-\delta,
+\]
+since $(15\cdot.069-1)(.093)900>30(.1073)(.907)$.
+
+Next consider $75<R\le900$ and $R/r<4$. Then $r>75/4$. Consider just the large and middle discs in units of $r$. Around each disc of radius $x\in[1,4]$ take radius $x+w$ with $w=.1$. Against every other disc of radius $y$ and centre distance $d$, cut by a perpendicular line at distance $x+(d-x-y)/2$ towards the other centre. The two cuts of each pair coincide, so the retained regions have disjoint interiors.
+
+Each active cut requires $d<x+y+2w$. Replace that neighbour by its internal unit disc tangent on the near side. The comparison centres are separated by at least 2 and have radial distances in $[x+1,x+1+2w]$. Thus their directions differ by at least $2\sqrt{1-w^2}/(x+1+2w)$ by the cosine rule. There are at most $\pi(x+1+2w)/\sqrt{1-w^2}$ active cuts. Each removes at most $\frac43w\sqrt{2(x+w)w}$ by integrating the chord bound at depths $0$ to $w$.
+
+Consequently the retained area divided by $\pi x^2$ is at least
+\[
+ 1+\frac1x\left[.2-\frac{4w}{3}\sqrt{\frac{2w}{1-w^2}}
+            (1+1.2/x)\sqrt{x+.1}\right]>1+\frac{.04}{x}.
+\]
+The squared product $(1+1.2/x)^2(x+.1)$ is convex by expansion and at both endpoints is below $2.64^2$. Restoring units yields $1.04\pi qJ+1.01Q\le1$. Use $N_r-2\le .931(2\sq)q<.993(1.04)\pi q$ and $N_R-2<.993(1.01)\pi R^2$ by Lemma~\ref{co:counts}. Hence
+\[
+ 1\le2D+(N_r-2)J+(N_R-2)K<2D+.993 .
+\]
+It follows that $2D>.007>(1-\delta)/15$, settling this case.
+
+\subsection{The remaining face inequalities}\label{co:weighted}
+
+It remains to consider $581/64\le q\le100$ at any $R>75$,
+and $q\ge100$ for $75<R\le900$ with $R/r\ge4$.
+Rescale by $r$ when convenient, writing $A=R/r$. In the first
+range $A\ge7.5$. Define
+\[
+ \alpha=14/15-.000006,\qquad g=1-\beta,\qquad p=\alpha-\beta,
+ \qquad 0\le\beta\le1400/3000 .
+\]
+The parameter $\beta$ is constant for each closed interval of $q$.
+The purpose of the next estimates is to prove
+\begin{equation}\label{co:target}
+       2D\ge gE-p(1-Q-cr\per)
+\end{equation}
+for a positive $c$ depending on the range.
+
+Keep the large discs, remove the small discs and shrink each
+middle disc concentrically to radius $ar$ with $a=.885$.
+Call its centre \emph{real}. Saturate with auxiliary discs of
+radius $ar$ on a sufficiently large period torus and call their
+centres \emph{dummy}. Use the supported triangulation of
+Section~\ref{sec:setup}. Each triangle has a support disc of
+radius at most $ar$ tangent to the three vertex discs. Thus a
+face with no large vertex has circumradius at most $1.77r$.
+Its angles belong to $[30^\circ,120^\circ]$, by the sine rule.
+An angle opposite a real-real edge is at least $34^\circ$.
+
+For each real vertex fix a footprint containing all sites in its
+original disc. Normally this is the grant from a single finest
+closed mesh square at the upper radius, chosen consistently
+across incident faces. The first thirteen weighted intervals
+use the true sites instead. Denote the footprint size by $n_i$
+and the size of a pairwise intersection by $o_{ij}$. No site
+is triply granted, since each grant is within $1.02r$ of its
+centre and $1.02\sq<2$. The inequality we need on a face $F$ is
+\begin{equation}\label{co:face}
+\begin{aligned}
+  \sum_i(g n_i-2)\frac{\theta_i}{\pi}
+       -g\sum_{ij}o_{ij}+\sum_{i\to j}C_{ij}
+      &+p(R^2+2crR)\sum_{\rm large}\theta_i\\
+      &\le2p|F|+2\beta h_F+2b_F .
+\end{aligned}
+\end{equation}
+The first three sums use real vertices, real-real edges and
+directed real-real edges in counterclockwise order, respectively.
+The $\theta_i$ are angles in radians and $|F|$ denotes area.
+On a face with three real vertices, $h_F$ counts certified exterior
+misses strictly inside $F$ and $b_F$ is an additional repair credit.
+On other faces both are zero.
+
+\subsection{Intervals and transfers}\label{co:transfer}
+
+Partition $[581/64,35]$ in steps of $1/64$ and $[35,100]$ in
+steps of $1/16$, quartering the two intervals starting at $999/16$
+and $1001/16$. On each of the resulting $2{,}705$ closed intervals
+$[q_-,q_+]$ compute a single-disc cap $N$ at $q_+$ on mesh
+$1/256$ below 35 and $1/128$ above. In $1{,}916$ cases
+$N-2\le2\sq\,q_-\alpha$. These are the \emph{direct} intervals.
+Use $\beta=0$, $n_i=N$ with no overlaps deducted, and zero
+transfers and repair credits. For $q\ge100$ use the same convention
+by \eqref{co:cap}, with $N=N_r$. On a direct face with three real
+vertices, the largest angle is between $60^\circ$ and $120^\circ$,
+so $N-2\le2\sq\,p q\le2p|F|$ as required.
+
+For the remaining $789$ weighted intervals the data in
+\texttt{rows.txt} specify $4096q_-$, $4096q_+$, a mesh denominator
+$m$, a cutoff $T$, the number $D_{\rm bin}$ of direction bins,
+$3000\beta$ and a list of integers in lexicographic order.
+Section~\ref{sec:interior} details the choice of a finer nested
+mesh and the setting $\beta=0$ on the designated projection rows,
+which always have $T=0$. Use the chosen parameters on every face
+for the interval. The original cap at the recorded mesh is valid
+also on a nested refinement.
+
+Let $N$ now denote the footprint cap for the weighted interval. Define $a_i=\min(T,N-n_i)$. For a directed real-real edge let $(x,y)$ be the displacement between the lower left corners of the two finest boxes. Put
+\[
+ \sigma=\operatorname{sgn}\!\big(xy(|x|-|y|)\big),\qquad
+ d=1+\left\lfloor D_{\rm bin}\,\frac{\min(|x|,|y|)}{\max(|x|,|y|)}\right\rfloor
+ \quad(\sigma\ne0).
+\]
+The list specifies integers $c_{abd}$ for $0\le a<b\le T$, $1\le d\le D_{\rm bin}$. Extend by $c_{bad}=-c_{abd}$ and $c_{aad}=0$. Use
+\[
+          C_{ij}=\sigma\,c_{a_i a_j d}/3000 ,
+\]
+with zero transfer when $\sigma=0$. Reversal preserves $\sigma$ and $d$ and swaps the two indices. This proves exact cancellation without any smoothness condition on the coefficients.
+
+For faces with three real vertices the weighted case of
+\eqref{co:face} is exactly \eqref{in:1} in
+Section~\ref{sec:interior}, with $k=2$ and the correction
+$\sum C_{ij}-g\sum o_{ij}-2\beta h_F-2b_F$. We now justify
+the credits used in those tests, then prove the remaining types
+of face inequality.
+
+\subsection{Certifying a missed site and its repair}\label{co:repairs}
+
+A lattice site counted in $h_F$ must be outside the three original middle discs for every allowed position and strictly inside the triangle. Here $q\le100$, so $R/r\ge7.5$ and the whole face avoids every large disc. For a convex combination of vertices its squared distance from the large centre is at least $(R+r)^2-(3.54r)^2>R^2$, by the variance identity. A different real centre cannot be inside the face. If its disc reached the site, the segment from that centre to the site would cross an edge of length $d$. The centre projects into the edge segment because the disc reaches that segment but both endpoints are at least $2r$ away. The distance of the centre from the edge line is at least $\sqrt{4r^2-d^2/4}$, by considering the nearer endpoint to the projection.
+
+For $d\le2\sq\,r$ no penetration is possible. Otherwise $d\le3.54r$ implies penetration less than $r/8$. The oriented cross product with that edge must exceed $q_+/2$ for the site to count. This gives distance greater than $r/8$ since $3.54/8<1/2$. Cross product extrema occur at corners by separate affinity.
+
+To bound $b_F$ first count those certified misses that cannot
+share a small disc with \emph{any} adjacent site. Each is
+necessarily assigned singly, so contributes to $B$.
+
+Use the midpoint of the adjacent pair as origin, with the first coordinate along the edge. A radius-$s$ repair covering both sites has centre $(x,y)$ satisfying
+\[
+            (|x|+1/2)^2+y^2\le s^2<1/2.
+\]
+Thus $|y|<.5$ and $|x|\le.25-y^2$. Fix a sign $\tau$ for $y$ and a closed interval $d\le |y|\le L$. For one of the three vertex boxes let $X,Y$ be the maximum absolute coordinate values relative to the midpoint. Put $V=\max(-\tau v)$ over the second coordinates $v$ in that box. For any true vertex $(u,v)$ in it, the squared centre separation minus $r^2+s^2$ is at most
+\[
+\begin{aligned}
+ Z={}&X^2+Y^2-q_--1/4\\
+ &+2\max(0,X-1/2)(.25-d^2)
+       +2V\begin{cases} L&V\ge0,\\d&V<0.\end{cases}
+\end{aligned}
+\]
+Here $x^2+y^2-s^2\le-1/4-|x|$ pays for the subtraction of $1/2$ inside the maximum. The required separation entails
+\[
+ Z\ge 2rs\ge \sqrt{q_-}\sqrt{1+4d^2}
+       \ge \sqrt{q_-}(1+1.65d^2),
+\]
+where the last inequality follows by squaring for $d\le.5$.
+
+The function \texttt{unpairable} takes $d=0,.01,\ldots,.49$. At each step it first tries $L=.5$ to rule out the full remaining range. If that fails it tries the next hundredth (with .5 as the final endpoint). It requires a strict contradiction from at least one vertex box for every subinterval and each sign. Different vertices may obstruct different displacements. If any part remains possible it withholds the credit.
+In particular, at $d=.49$ both trials have endpoint $.50$.
+A failed exclusion there must leave the pair possible. The supplied
+checker makes this test explicit.
+
+A second credit counts obstructions to pairing several misses
+simultaneously.
+
+Let $T$ now denote the set of $h_F$ certified misses, all strictly inside the triangle. A site of $T$ is called good if each of its four grid neighbours is in $T$ or is strictly inside this same triangle and belongs to the common footprint of some vertex for the whole current box. Thus a good site not paired within $T$ is either assigned singly or assigned with an extra exterior miss in the footprint union. That extra site is outside $T$.
+
+Colour the grid by the parity of $x+y$. Locally for colour $i$ let $n_i$ count sites of $T$ and $a_i$ count good ones. Each pair has opposite colours. Therefore at least
+\[
+                   \max(0,a_0-n_1,a_1-n_0)
+\]
+good sites are not paired within $T$. If four good sites form the whole list, with two of each colour, and the simultaneous test below excludes perfect matching, at least two are not paired within $T$.
+
+For each of three pairings discard nonadjacent pairs. Each repair centre is in the unit square about its pair midpoint since its displacement has norm below $.5$ by the preceding pair inequality. For two boxes take $u$ to be the maximum of $1/4$ and the four squared minimum distances from assigned sites to their respective boxes. Then $s^2\ge u$. Reject if $u>1/2$, if the maximum squared distance between boxes is below $4u$, or if a maximum distance to a vertex box is below $\sqrt{q_-}+\sqrt u$. Split the larger box in four. Any surviving pair of boxes at mesh size retains the matching. The test uses integer comparisons after checking signs and squaring.
+
+Take the larger of the two justified credits, denoted $b_F$.
+A partial list of certified misses suffices if it already proves
+\eqref{co:face}.
+Let $W_0$ count exterior misses within the footprint union per
+unit area and let $h,b$ be the summed densities of $h_F,b_F$.
+A singly assigned miss pays one unit from $B$. For a good site
+paired with an extra exterior miss, that extra miss contributes
+$\beta$ from $\beta(H-h)$ and $g$ from $gW_0$, totalling one.
+Extra partners are distinct by assignment and strict face
+interiors are disjoint. Consequently
+\begin{equation}\label{co:credit}
+                 \beta h+b\le\beta H+B+gW_0 .
+\end{equation}
+
+\subsection{Faces with dummy or large vertices}\label{co:mixed}
+
+For weighted rows put $w=gN-2$, $Y=\max|C_{ij}|$ over the transfer
+table (zero for an empty table), and $\Delta=\max(0,Y-g/6)$.
+
+Consider a face with at least one dummy vertex and no large vertices. For direct intervals take $w=2\sq\,p q$ and $\Delta=0$. A nonzero transfer requires at least one endpoint to lose one count at an angle of at least $30^\circ$. With one real vertex or a largest angle at a dummy, the left side of \eqref{co:face} is at most $2w/3+\Delta$, while $2|F|\ge2\sq\,a^2q$. For two real vertices and a largest angle at a real one, $2|F|\ge 2\sq\,a q$. If the dummy angle is at least $35^\circ$, use $145w/180+\Delta$. Otherwise that angle is in $[34^\circ,35^\circ)$, so a largest angle is in $[72.5^\circ,116^\circ]$, with sine above $0.89$. Use $146w/180+\Delta$ against $4a(0.89)pq$. The first two bounds are compared to $p$ times the corresponding lower bound for $2|F|$. For table rows all three comparisons are checked at the lower radius. Direct rows satisfy these by substitution. A face with no real vertices is immediate.
+
+For faces with at least one large vertex, the following table
+lists the lower bound $A_0$ used for $A$, the real angle factor
+$W$, the coefficient $c$ of \eqref{co:face}, and the lower bound
+$\gamma\pi$ on the sum of the two real angles when a transfer
+is possible. At common endpoints use either applicable row.
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+$R$ & $q$ & $A_0$ & $W$ & $c$ & $\gamma$\\
+\midrule
+$[900,\infty)$ & $[581/64,100]$ & 90 & 3.800 & .045 & .97\\
+$[75,900]$ & $[581/64,11]$ & 22 & 3.810 & .035 & .90\\
+$[75,900]$ & $[11,35]$ & 12 & 3.730 & .035 & .90\\
+$[75,900]$ & $[35,100]$ & 7 & 3.600 & .025 & .85\\
+$[75,900]$ & $[100,\infty)$ & 4 & 3.465 & .011 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every weighted row the check is $w+\Delta/\gamma\le Wp q_-$.
+The numbers of weighted rows in the three successive bounded
+$q$ ranges below $R=900$ are $67$, $620$ and $102$, respectively.
+With two real vertices and $q\le100$ the real edge $d$ lies
+in $[2,3.54]$ in units of $r$. Both long sides lie in
+$[A+1,A+2.655]$ by the support bound, so they differ by at most $b=1.655$.
+The cosine rule gives an upper bound on the cosine at each real vertex,
+\[
+ b/d+(d^2-b^2)/(2d(A+1))\le b/2+(4-b^2)/(4(A+1))<\sq/2 .
+\]
+Indeed the upper bound decreases in $d$ and $A\ge7.5$ here. The large angle is at most $2\arcsin(1.77/(A+1))<(1-\gamma)\pi$, using the stated $A_0$ and $A\ge7.5$.
+
+Thus a nonzero transfer costs at least one count at an angle
+above $30^\circ$, saving $g/6$. The part left over is covered
+by the $\Delta/\gamma$ term. With one real vertex or in a direct
+row there is no transfer. It therefore suffices to allow
+$Wp q/\pi$ per radian at each real vertex. Divide by $pq$ in
+\eqref{co:face}. Twice the area in units of $r^2$ must cover
+$A^2+2cA$ per radian at large vertices and $W/\pi$ per radian
+at real vertices. Dummy angles are free.
+
+\subsection{One large vertex}
+Use units of $r$ and write $v=1/A$.
+
+For one large vertex place it at $(0,-A)$ and the support centre at $(0,\rho)$. The two other centres are
+\[
+ x_i=2(a+\rho)t_i/(1+t_i^2),\qquad
+ y_i=\rho+(a+\rho)(1-t_i^2)/(1+t_i^2).
+\]
+Writing $b_i=1$ for a real vertex and $a$ otherwise, separation gives $y_i\ge b_i-2va^2$ by substituting $x_i^2+y_i^2=a^2+2a\rho+2\rho y_i$. Using just $b_i\ge a$ gives $y_i\ge a(A-\rho)/(A+\rho)$, hence $(y_i-\rho)/(a+\rho)\ge-a/(A+a)$. Since $a/(A+a)<9/41$, it suffices to take $|t_i|\le5/4$.
+
+Order $p_i=x_i/(1+vy_i)$ so that the span $D_0=p_2-p_1$ is nonnegative. Reflection puts a lone real vertex first. As $|p_i|\le2$, integrating the arctangent derivative gives the large angle bounds
+\[
+ \frac{vD_0}{1+4v^2}\le\theta\le vD_0-\frac{v^3D_0(p_1^2+p_1p_2+p_2^2)}{3(1+4v^2)} .
+\]
+Twice the area is $(A+y_1)x_2-(A+y_2)x_1$. Subtracting $A^2\theta$ using the upper bound leaves at least
+\[
+  (x_2-x_1)(y_1+y_2)+v\left(
+   \frac{x_1y_1^2}{1+vy_1}-\frac{x_2y_2^2}{1+vy_2}\right)
+  +\frac{vD_0(p_1^2+p_1p_2+p_2^2)}{3(1+4v^2)} .
+\]
+ The remaining charge is at most $2cD_0$ plus $W(1-vD_0/(\pi(1+4v^2)))$ for two reals. For one real, the dot product divided by the positive cross product gives its angle cotangent. Comparing with upper bounds on cotangents at $15^\circ$ steps rounds the angle up. The checker subtracts no site overlaps in these comparisons.
+
+\subsection{Two or three large vertices}
+
+Place large centres at $(\pm(A+\tau ),0)$ and the remaining centre at $(x,y)$ with $x,y\ge0$ by reflection. The support centre lies on the perpendicular bisector, so $0\le \tau \le a$ and $x\le2a$. Put $z=vy^2$ and $d_\pm=1+v(\tau \pm x)$. For the third vertex let $b=1,w=W$ if real and $b=a,w=0$ if dummy. Squaring the lower distance $A+b$ to the nearer large centre and upper distance $A+3$ to the farther gives
+\[
+ 2(b-\tau +x)+v(b^2-(\tau -x)^2)\le z
+ \le 2(3-\tau -x)+v(9-(\tau +x)^2)\le6+9v<9 .
+\]
+For $\phi_\pm=\arctan(vy/d_\pm)$ the inequality is
+\[
+  2(A+\tau )y-(A^2+2cA-w/\pi)(\phi_++\phi_-)\ge w .
+\]
+
+Use $t-\arctan t\ge t^3 B(t^2)$ for $t\ge0$. For the first
+row of the mixed-face table use $B(x)=1/3-x/5+x^2/7-x^3/9$.
+In the four other rows use $B(x)=1/[3(1+x)]$. Both follow by
+integrating $u^2/(1+u^2)$ on $[0,t]$. Divide the left side by
+$y$ and cancel the linear terms. The resulting lower bound is
+\[
+ F=\frac{2(1+v\tau )[2(\tau -c)+v(\tau ^2-x^2+w/\pi)]}{d_+d_-}
+ +(1+2cv-wv^2/\pi)z\sum_\pm\frac{B(vz/d_\pm^2)}{d_\pm^3}.
+\]
+For a real vertex, $y^2\ge(A+1)^2-(A+a)^2>1$. Thus $F\ge0$ and either $F\ge w$ or $zF^2\ge vw^2$ suffice. For a dummy $F\ge0$ suffices. With three large vertices the area is at least $\sq A^2$ by the sine rule and circumradius at most $A+a$. This pays the charge since $2\sq>\pi(1+2c/A)$.
+
+The routines in \texttt{collar.cpp} from run 02b for $R\ge900$ and
+\texttt{mixed.cpp} for the four finite ranges use $0\le v\le1/A_0$.
+For one large vertex the other parameters satisfy
+$0\le\rho\le a$, $|t_i|\le5/4$. For two large vertices use
+$0\le \tau \le a$, $0\le x\le2$ and $0\le z\le9$, sharpening
+the latter to $z\le7$ for $A_0=90$. For each admissible number
+of real vertices, reject boxes violating separation or ordering.
+On the remaining closed boxes evaluate the preceding lower bounds
+with outward rounding to multiples of $2^{-31}$, using signed
+128-bit products. Bisect the widest coordinate relative to its
+initial width if the estimate is inconclusive. Reaching the depth
+limit of 105 without a proof rejects the check. The five choices
+of parameters all pass.
+
+\subsection{Summing the charges}
+
+Sum \eqref{co:face} per unit area and halve. Full turns count
+each vertex, and transfers cancel. Every real-real edge occurs
+twice. The deducted overlaps count each shared site at most
+once after halving, since there are no triple grants. Hence the
+remaining count dominates the footprint union. In combination
+with \eqref{co:credit} this gives
+\[
+ g(U+W_0)-2J
+    \le p(1-Q-cr\per)+\beta H+B+gW_0.
+\]
+For direct intervals put $W_0=0$ and use $U\le N_rJ\le NJ$.
+Substituting \eqref{co:two} gives \eqref{co:target}, since
+\[
+ 2D\ge2J+H+B\ge gE-p(1-Q-cr\per).
+\]
+By Lemma~\ref{co:counts},
+\[
+  2D\ge(1-\alpha)(1-Q)+(pcr-eg)\per .
+\]
+The coefficient of $\per$ is positive. In the first mixed-face
+row use $p/g>.874$, $r>3$, $e=.1073$. In the next three take
+$e=.086$ and use $r>3$ for $c=.035$, $r>5$ for $c=.025$.
+In the final row $p=\alpha$, $g=1$, $r\ge10$ and $e=.086$.
+Multiplying by 15 proves $30D>1-\delta$, completing the
+second implication in \eqref{co:goal}.
+
+\begin{corollary}\label{co:reduction}
+Every hypothetical covering of score at least $L_*$ has exactly
+three radii, satisfying
+\[
+ 75<R<900,\qquad 1/\sqrt2\le s<1.7,\qquad \sqrt{17/2}\le r<R .
+\]
+\end{corollary}
+\begin{proof}
+The two implications in \eqref{co:goal} first exclude
+$s<1/\sqrt2$, then $R\ge900$. Apply Proposition~\ref{co:three}.
+\end{proof}
+\endgroup

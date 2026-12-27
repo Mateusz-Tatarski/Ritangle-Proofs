@@ -1,0 +1,290 @@
+\section{Trapped discs and the final density bound}\label{sec:trapped}
+\begingroup
+\newcommand{\UU}{\mathcal U}
+Assume \eqref{eq:counter}. By Sections~\ref{ra:areas}
+and~\ref{sec:chords} there are three radii, and
+\begin{equation}\label{tr:1}
+1/\sqrt2\le s<1,\qquad 25/2\le q=r^2<196,\qquad 200<R<345.
+\end{equation}
+We work on this entire range, including $R=200$. In particular $R/r>8$.
+
+Every small disc covers at most four sites, since its diameter is
+less than two. In a sufficiently short triangle of middle centres, a
+fourth disc covering a gap must lie inside the triangle. If only two
+sites remain to be covered there, at least two units of the four-site
+allowance go unused. We deduct this loss in the area comparison, using
+the fact that the same small disc cannot be charged by two different
+faces.
+
+\subsection{A triangle that traps its occupants}
+Let $V_1,V_2,V_3$ be three original middle centres. Denote the open triangle by $F$, its longest side by $\ell$ and its circumradius by $\rho$. Call the face short if
+\begin{equation}\label{tr:2}
+\ell^2<4r^2+8rs,\qquad \rho<2r.
+\end{equation}
+\begin{lemma}\label{tr:short} Suppose $F$ is short. Any original disc
+other than the three vertex discs that meets $F$ lies wholly in $F$
+and has radius $s$. If $\rho<r+s$, no such disc exists.
+\end{lemma}
+\begin{proof} Let $X$ be the centre of a fourth disc of radius $t\ge s$. If it meets a closed side, project $X$ onto the line of that side. When the projection lies in the segment, the nearer endpoint is at squared distance at most
+\[
+              t^2+\ell^2/4<t^2+r^2+2rs\le(t+r)^2 .
+\]
+When the projection lies outside the segment, the nearer endpoint is at distance at most $t$. Both contradict disjoint interiors. Thus a disc meeting the open triangle cannot reach its boundary.
+
+For $X$ inside, write $X=\sum_i\lambda_i V_i$ in barycentric coordinates. If $O$ is the circumcentre, expansion gives
+\[
+           \sum_i\lambda_i|X-V_i|^2=\rho^2-|X-O|^2\le\rho^2 .
+\]
+Consequently $r+t\le\rho$, even for an obtuse face. This proves both assertions.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[c]{.49\linewidth}
+\centering
+\begin{tikzpicture}[scale=.77,line join=round]
+\coordinate (A) at (1.21,4.47);
+\coordinate (B) at (4.02,-2.85);
+\coordinate (C) at (-3.73,-1.62);
+\begin{scope}
+\clip (A)--(B)--(C)--cycle;
+\foreach \v in {A,B,C}{
+  \filldraw[pattern=north east lines,pattern color=black,draw=green,line width=.65pt] (\v) circle (3.81);
+}
+\filldraw[fill=white,draw=rust,line width=1pt] (.5,0) circle (.71);
+\foreach \x in {-4,...,5}{\foreach \y in {-3,...,5}{
+   \fill[ink] (\x,\y) circle (1.45pt);
+}}
+\foreach \x in {0,1}{\fill[rust] (\x,0) circle (2.4pt);}
+\end{scope}
+\draw[ink,line width=.8pt] (A)--(B)--(C)--cycle;
+\foreach \v/\p/\i in {A/above/1,B/below/2,C/left/3}{
+\fill[ink] (\v) circle (1.9pt) node[\p] {\small $V_{\i}$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}
+Take $r=3.81$, $s=.71$ and
+\[
+\begin{aligned}
+ V_1&=(1.21,4.47),\\
+ V_2&=(4.02,-2.85),\\
+ V_3&=(-3.73,-1.62).
+\end{aligned}
+\]
+The sides lie between $7.84$ and $7.85$, and $\rho<4.53$. Of 26 interior lattice sites, 24 lie in the shaded sectors. The two left over are $(0,0)$ and $(1,0)$. A small disc centred at $(.5,0)$ covers both and misses the three middle discs.
+
+\end{minipage}
+\caption{A short face with two sites left for a trapped disc. Any
+small disc covering both sites leaves at least two credits unused.}
+\label{tr:example}
+\end{figure}
+
+\subsection{Counting each loss once}
+Write $K,J,S$ for the densities of large, middle and small discs, respectively, and put $Q=\pi R^2K$. Thus $K+J+S=1/P$. Remove the small discs temporarily. Scale lengths by $1/r$, reduce the middle radii to $b=.885$ and saturate with additional discs of radius $b$ on a sufficiently large period torus. Use the supported triangulation of Section~\ref{ra:areas}. Call original middle centres real vertices and added centres fillers. Apply \eqref{tr:2} in the \emph{original} units to faces with three real vertices.
+
+\subsubsection{Credit the middle discs first}
+In original units, for a closed interval $q\in[q_-,q_+]$ and a mesh $1/m$, choose a finest closed grid square containing each real vertex, consistently on ties. Its grant $G_i$ consists of all lattice sites within distance $\sqrt{q_+}$ of that square. It contains every site actually covered by disc $i$. Write $n_i=|G_i|$ and $o_{ij}=|G_i\cap G_j|$. We check
+\[
+                   \sqrt{q_+}+\sqrt2/m<1.02\sqrt{q_-}.
+\]
+No site belongs to three grants. Three such vertices within $1.02r$ of a site would have two making an angle at most $120^\circ$ there, at distance at most $1.02\rt\,r<2r$. A vertex coinciding with the site precludes even a second grant.
+
+Hence $\sum_i n_i-\sum_{ij}o_{ij}$, with the second sum over unordered real edges, bounds the size of the union from above. A twice-granted site loses at most one credit. Granting extra sites is safe provided we next count only sites \emph{outside} this union.
+
+\subsubsection{The correction}
+For a short face $F$ let $t_F$ count the original small discs wholly inside it. Let $H_F$ be the set of interior lattice sites outside its three vertex grants. By Lemma~\ref{tr:short} every site of $H_F$ must be covered by one of these $t_F$ discs. A grant from another middle vertex need not represent actual coverage, so it cannot invalidate this requirement.
+
+Suppose $t_F\ge t_0$ and $|H_F|\le M$. The number of distinct sites these discs add outside the \emph{whole} grant union is at most $\min(4t_F,M)$. Thus we may deduct
+\begin{equation}\label{tr:3}
+D_F=\max(0,4t_0-M)\le 4t_F-\min(4t_F,M).
+\end{equation}
+For a fixed face one may always define the exact loss by using $t_0=t_F$ and $M=|H_F|$. A box calculation uses any smaller certified value in its place. Take $D_F=0$ elsewhere. Open faces have disjoint interiors, so the sets of charged discs are disjoint. In particular \eqref{tr:3} cannot charge a grant overlap a second time.
+
+In Figure~\ref{tr:example}, the integer ordinates of interior sites at
+abscissae $-3,-2,\ldots,3$ run through
+\[
+ \{-1\},\quad [-1,0],\quad [-2,1],\quad [-2,2],\quad [-2,4],\quad [-2,2],\quad [-2,-1]
+\]
+respectively. The 24 shaded sites are within $3.784$ of a vertex. The
+other two are more than $4.06$ from every vertex, so they remain
+outside the grants even on the row $[59392,59648]/4096$ with $m=128$.
+Thus $t_0=1$, $M=2$ and the loss in \eqref{tr:3} is two.
+
+\subsubsection{Why other grants cause no difficulty}
+If an interior site is granted by a distant vertex, it can still force a real small disc, because the distant disc itself cannot reach the site. Counting that site in $M$ only reduces the loss. The deduction is measured against the capacity of the trapped discs, whereas the overlap subtraction is measured against the total number of grants.
+
+\subsection{Two tests for compulsory sites}
+To bound $t_F$ from below it suffices to find a subset $H_0\subseteq H_F$. Put $h=|H_0|$. Start with $t_0=\lceil h/4\rceil$. Raise it to at least two if the span in either coordinate is at least two. A nonempty $H_0$ is impossible if $\rho<r+s$. The next two tests use no choice of owners.
+
+\subsubsection{Separation for one site}
+Let $X\in H_0$ and $A,B$ be any two vertices. Shrink a small disc covering $X$ internally to radius $\sigma=\lfloor .707m\rfloor/m$, retaining $X$. This is possible by moving its centre towards $X$ by at most $s-\sigma$. Write the new centre as $X+d$, with $|d|\le\sigma$. Its distances from $A,B$ are each at least $r+\sigma$. Expansion gives
+\[
+ 2(r+\sigma)^2\le |A-X|^2+|B-X|^2+2|d|^2-2d\cdot(A+B-2X).
+\]
+Cancel $2\sigma^2$ after bounding $|d|^2\le\sigma^2$. Cauchy--Schwarz gives
+\begin{equation}\label{tr:4}
+2r^2+4r\sigma-|A-X|^2-|B-X|^2
+                   \ \le\ 2\sigma|A+B-2X|.
+\end{equation}
+A strict violation rules out the face. When the left side is positive both sides can be squared without a radical.
+
+\subsubsection{Four corners in one disc}
+Suppose $H_0$ consists of the four corners of a unit lattice square centred at $O$. A disc covering all four with centre $O+u$ satisfies, on putting $z=\|u\|_1$,
+\[
+       |u|^2+z+\tfrac12\le s^2,\qquad z\le\sqrt2s-1.
+\]
+The first inequality uses the farthest corner. The second follows from $|u|^2\ge z^2/2$. Choose nonnegative weights $w_i$ with sum $N_w>0$ and write
+\[
+   D=\sum_i w_i|O-V_i|^2,\qquad
+   M_w=\left\|\sum_i w_i(O-V_i)\right\|_\infty .
+\]
+Squared separation requires $N_w(r+s)^2\le D+N_w|u|^2+2M_w z$. Now use $|u|^2\le s^2-z-1/2$. The coefficient of $z$ becomes $2M_w-N_w$. For a negative coefficient use $z\ge0$, and otherwise use $z\le\sqrt2s-1$. Thus
+\begin{equation}\label{tr:5}
+0\le D-N_w(r^2+2rs+\tfrac12)
+                  +\max(0,2M_w-N_w)(\sqrt2s-1).
+\end{equation}
+This upper bound is affine in $s$. If it is negative at both $1/\sqrt2$ and $1$, a second disc is compulsory. We try weight one on each nonempty subset of vertices, allowing one selected weight to increase to $3,5$ or $8$. Any single successful inequality suffices. At the lower endpoint the last term vanishes and we may use $.707$ in the negative term. At the upper endpoint use $\sqrt2-1<.415$.
+
+\subsection{From a local deduction to an area bound}
+Let $\UU$ be the upper density, in the original units, of the signed sum
+\[
+     \sum_i(n_i-4)-\sum_{ij} o_{ij}-\sum_F D_F .
+\]
+Take expanding squares, including terms by their centre or barycentre. All changes of this convention cost only perimeter errors, since all displacements are bounded and centres are separated. This deals also with periods incommensurable with the lattice.
+
+Suppose a large disc covers at most $\pi R^2(1+a/R)$ sites. The counting argument above bounds the total site density by the large-disc contribution, the grant count less overlaps and at most $4S$ less the trapped losses. Using $4(S+J)=4/P-4K$ gives
+\begin{equation}\label{tr:6}
+1\le \frac4{322.23}+
+          \left(1+\frac aR-\frac4{\pi R^2}\right)Q+\UU.
+\end{equation}
+
+\subsubsection{The modified face inequality}
+Write $\phi_i$ for a face angle, $\Delta$ for its area in original units and $\mu$ for a positive rate. Use the antisymmetric edge transfers $C_{ij}$ of Section~\ref{co:transfer}, taken counterclockwise. For a face with three real vertices we verify
+\begin{equation}\label{tr:7}
+\sum_i \frac{\phi_i}{\pi}(n_i-4)+
+   \sum_{ij}(C_{ij}-o_{ij})-2D_F\ \le\ 2\mu\Delta .
+\end{equation}
+To sum, note that the angles around each vertex total $2\pi$, each real edge occurs twice and its two transfers cancel. The factor two on $D_F$ is essential. Dividing the left side by $\mu r^2$ gives the doubled charge in scaled units. In the sum over all faces the real-vertex and real-edge terms, including the deductions, total
+\[
+ \frac{2}{\mu r^2}\left(\sum_i(n_i-4)-\sum_{ij}o_{ij}-\sum_F D_F\right)
+\]
+up to perimeter errors. A square of original area $X$ has scaled area $X/r^2$. The undoubled charges per unit scaled area thus pay for $\UU/\mu$.
+
+On a face with fewer than three real vertices use only the terms in \eqref{tr:7} corresponding to real vertices and real edges. Fillers cost zero. Add $(A^2+2cA)\theta$ per large angle $\theta$ in doubled scaled units, with $A,c$ as in Section~\ref{ra:pricing}. These are the charges of \eqref{ra:weights} with $p=k=4$. Put $n\ge\max n_i$ and $W=\max(2\rt,(n-4)/(\mu q_-))$ rounded upwards. The tests enforce $W\le3.75$. Hence the mixed-face and filler estimates of Section~\ref{ra:areas} apply unchanged. In particular a transfer across the only real edge of a mixed face is paid by the two count deficits, since both real angles are at least $30^\circ$ and $|C_{ij}|\le((n-n_i)+(n-n_j))/6$.
+
+\subsubsection{Ordinary intervals}
+When a single-disc cap $n$ suffices, take $\UU$ to be the upper density of sites actually assigned to middle discs minus $4J$. Then \eqref{tr:6} holds directly. Shrink middle discs concentrically to $v=\sqrt{q_-}$ for packing purposes only. With $b=1$ the ordinary estimate of Section~\ref{ra:areas} applies to $\UU\le(n-4)J$ at rate $\mu=(n-4)/(3.464101q_-)$. The site cap is for the original discs.
+
+\subsection{The density comparison}
+Use a band $L\le R<U=L+5$ for $L=200,205,\ldots,340$. By Section~\ref{sec:initial} distinct large centres are separated by at least $2(R+g)$, where
+\[
+ g=\begin{cases}.701&L<250,\\ .702&L\ge250.\end{cases}
+\]
+Indeed $(L+g)^2<(L+.707)^2-1.415^2$, the difference improves with $R$, and the clearance bound increases with $s$. For each band the single-disc count below gives $a=\gamma/(1000\cdot3.141592)$.
+
+Take $v=r$ on weighted intervals and $v=\sqrt{q_-}$ otherwise. Put $A=R/v$ and let $v_-\le v\le v_+$. As in Section~\ref{ra:pricing} take
+\[
+ \begin{aligned}
+ i&=\max(8,L/v_+), &j&=U/v_-, &t&=g/v_+,\\
+ u&=b-2b^2/i, &w&=.578(1+1/i)^2, &c&=1-W/4-.18/i.
+ \end{aligned}
+\]
+Bound square roots below by truncation at eight decimal places and above by adding $10^{-8}$ to the truncation. Round $i,j$ outwards to thousandths, $t$ down to ten-thousandths, $u,c$ down and $w,W$ up to millionths. In ordinary geometry $W=2\rt$ and its upper approximation is used for $c$ and the numerical bounds. Take $\alpha\ge0$ from Section~\ref{ra:pricing}, namely the minimum of its two near-endpoint bounds, the three-large bound and $.18$, rounded down to millionths.
+
+For each pair of large centres sharing a Voronoi side in the diagram of large centres alone, let $h$ be their scaled half-distance. Sum $2w[(A+u)^2-h^2]$ over unordered pairs with $h<A+u$, per unit scaled area, to obtain $E\ge0$. Equal-disc packing and the two area estimates of \eqref{ra:area}, with \eqref{tr:7} supplying the modified charge, give
+\[
+ \begin{aligned}
+ Q&\le q_0=.9069\left(\frac{U}{U+g}\right)^2, &
+ Q&\le q_1(1+E),\qquad q_1=.9069\left(\frac{U}{U+uv_-}\right)^2,\\
+ \UU/\mu &+(1+2c/A)Q+\alpha E\le1 .
+ \end{aligned}
+\]
+Here $0<q_1<q_0$. Write $d=a-2c\mu v_-$ and $p=1-\mu+\max(d/L,d/U)-4/(3.141593\,U^2)$. Substitution in \eqref{tr:6} and $E\ge\max(0,Q/q_1-1)$ give the necessary inequality
+\begin{equation}\label{tr:8}
+1\le \frac4{322.23}+\mu+
+      \max\{0,\ p q_1,\ p q_0-\mu\alpha(q_0/q_1-1)\}.
+\end{equation}
+Indeed the upper bound is linear on each of the intervals cut out by $0,q_1,q_0$. It suffices to evaluate it at these three points.
+
+\subsubsection{The closest comparison}
+For $L=340$, $\gamma=253$, $[q_-,q_+]=[523/16,1047/32]$, $n=112$ and $\mu=2744/3000$, the rounded inputs are
+\[
+\begin{array}{ccccc}
+i&j&t&u&w\\
+59.440&60.344&.1227&.858646&.597612
+\end{array}
+\qquad
+\begin{array}{ccc}
+ W&c&\alpha\\
+3.612262&.093906&.091556
+\end{array}
+\]
+with $v_-=5.71729831$, $v_+=5.72003060$. The maximum occurs at $q_1$. Here $p\approx .08270925$, $q_1\approx .88163136$ and the right side of \eqref{tr:8} is about $.999999235$. The sign is checked before any of these display approximations.
+
+\subsection{The finite certificate}
+A row of \texttt{rates.txt} gives $n,l,h,d_0,m,T,B$ followed by any
+transfer coefficients, with $B=D_{\rm bin}$ as in
+Section~\ref{co:transfer}. It covers $[q_-,q_+]=[l,h]/4096$ at rate
+$\mu=d_0/3000$. By Proposition~\ref{in:result}, the weighted rows
+satisfy \eqref{tr:7} even with $\mu-.000006$ on the right, subject to the
+deductions justified here. Of the 99 rows, 84 use $m=128$, 11 use 256
+and four use 512. Nine rows use transfers. For 47 rows the edge
+projection alone suffices and for 52 rows the three centres are checked
+jointly. The latter tests use the following interval version of the
+trapped-disc argument.
+
+\subsubsection{How to bound the trapped loss on a box}
+For squared sides $x,y,z$ use $16\Delta^2\rho^2=xyz$.
+Apply the correction only if the upper bounds on these sides and the
+lower bound on area imply \eqref{tr:2} throughout the box. Otherwise use
+zero or subdivide. After orienting the triangle counterclockwise, test
+lattice sites in its bounding rectangle. The directed side determinants
+are affine in each coordinate separately, so their extrema occur at
+corners. If orientation is uncertain use zero correction.
+\begin{itemize}
+\item Include a site in $H_0$ only if every side determinant is strictly positive throughout and its distance to each vertex box exceeds $\sqrt{q_+}$.
+\item Count it towards $M$ unless one determinant is everywhere nonpositive or one vertex certainly grants it. The latter holds if the farthest distance to its box is at most $\sqrt{q_-}$, or a finest box is within $\sqrt{q_+}$.
+\end{itemize}
+Use upper bounds on the norms in \eqref{tr:4}, on $D,M_w$ in \eqref{tr:5}, and lower bounds $q_-$ and $\lfloor m\sqrt{q_-}\rfloor/m$ on $r^2,r$. Thus every rejection and every deduction \eqref{tr:3} holds for all descendants. The bounds permit equality at tangencies.
+
+\subsubsection{Checking the entire range}
+For single discs use mesh $1/512$ for middle centres and $1/96$ for large centres. For each centre square order the squared distances of lattice sites to the square. The minimum $j$th distance squared over squares is a necessary threshold for $j$ sites. Translation and square symmetry suffice. For large discs start at $R=200$, counting sites already below that threshold. The function $(j-3.141592R^2)/R$ decreases, so rounding its positive values upwards at the first possible radius gives a band cap $\gamma/1000$. Use $a=\gamma/(1000\cdot3.141592)$ in \eqref{tr:6}.
+
+For each constant middle cap, cover its initial portion by overlapping weighted rows and apply the ordinary estimate to any remaining suffix. Tied thresholds are taken together. An independent sweep checks the union with left endpoints included and right endpoints excluded. All 29 bands cover $[25/2,196)$.
+\begin{center}
+\small\begin{tabular}{@{}lr@{}}\toprule
+Weighted and ordinary intervals per band & $99+483$\\
+Joint tests for middle triangles & $13\,928\,652$\\
+Column maximum queries & $8\,500\,429$\\
+Strict rational comparisons of \eqref{tr:8} & $16\,878$\\
+Intervals checked by the separate sweep & $17\,023$\\
+Smallest slack, rounded down & $0.000000765208$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Proof of the main theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose that an admissible covering has $P\ge L_*$. Since $L_*>322$,
+Proposition~\ref{prop:minimum} gives $R>75$. Proposition~\ref{prop:six}
+then forces a radius below $1.7$. By Corollary~\ref{co:reduction},
+whose local estimates were proved in Sections~\ref{sec:critical}
+and~\ref{sec:interior}, there must be three sizes and
+\[
+   75<R<900,\qquad 1/\sqrt2\le s<1.7,\qquad 17/2\le q<R^2 .
+\]
+Proposition~\ref{ra:first} puts the covering in the range of
+Proposition~\ref{ra:second}. Together they give \eqref{tr:1}.
+Choose the band containing $R$ and an interval in that band containing
+$q$. The counting and area bounds imply \eqref{tr:8}, while the
+verified comparison for this interval puts its right side strictly
+below one. This contradiction excludes equality as well as any larger
+score. In particular the upper bound requires no assumption about
+the arithmetic nature of the periods.
+
+Conversely, the coverings of Proposition~\ref{prop:lower} have
+$P_m\to L_*$. Given $p<L_*$, take $m$ so large that
+$L_*-P_m<L_*-p$. Then $p<P_m<L_*$. This proves that the least
+upper bound is $L_*$ and that no admissible covering attains it.
+\end{proof}
+
+\endgroup

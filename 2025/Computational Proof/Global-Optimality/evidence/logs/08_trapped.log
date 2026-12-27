@@ -1,0 +1,8 @@
+PASS interior triangles 99 intervals, 47 edge projections, 52 joint rows
+PASS analytic angle bound, 13928652 joint tests, 8500429 column queries
+PASS one-disc bounds, 623 thresholds, 483 ordinary intervals
+PASS strict rational density comparisons 16878
+PASS independent interval sweep 29 bands, 17023 cells, 0 open
+Closest comparison (L, low, high, cap, type) 340 523/16 1047/32 112 weighted
+Minimum slack exceeds 765208 / 10^12 (rounded down)
+PASS trapped-disc exclusion: 200 <= R < 345, 25/2 <= r^2 < 196, 1/sqrt(2) <= s < 1

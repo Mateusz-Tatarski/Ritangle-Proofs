@@ -1,0 +1,56 @@
+'Ritangle2020.Square.construction_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.Wide.construction_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.Dissection.length_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.Dissection.union_of_separators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.Dissection.separators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.simple_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.Excursions.excursion_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.Dissection.finite_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.Dissection.internal_arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.Dissection.planar_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.Dissection.internal_length_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.Dissection.vertical_length_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.Dissection.euler_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.ReducedGraph.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.ReducedGraph.degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.ReducedGraph.wall_leaf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.face_span_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.span_one_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.lower_iff_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.square_reduction_iff_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.wide_reduction_iff_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.CutArc.length_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.simple_of_minimal_index_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.armLength_le_hausdorff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.CutArc.sum_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.corner_bound_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.MixedPaths.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.EndPaths.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.SquareCases.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.WideCases.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.finalQuestion_of_reductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ritangle2020.finalQuestion_of_reductions (hs : SquareReduction) (hw : WideReduction) : FinalQuestion 19756 29132
+Ritangle2020.Dissection.planar_reduction {a : ℝ} (D : Dissection a) : Nonempty (ReducedGraph D)
+Ritangle2020.square_reduction_iff_graphs :
+  SquareReduction ↔ ∀ (D : Dissection 1) (R : ReducedGraph D), squareLength ≤ ∑ A, armLength (R.arms A).y (R.arms A).x
+Ritangle2020.wide_reduction_iff_graphs :
+  WideReduction ↔ ∀ (D : Dissection 2) (R : ReducedGraph D), wideLength ≤ ∑ A, armLength (R.arms A).y (R.arms A).x
+'Ritangle2020.RelativeIso.free_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.ReducedGraph.square_wall_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.ReducedGraph.wide_wall_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.Curve.crosscut_ccw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.corner_bound_signed_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.ReducedGraph.ordered_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.ReducedGraph.OrderedArms.wide_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.ReducedGraph.square_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.ReducedGraph.wide_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.square_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.wide_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.square_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.wide_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ritangle2020.finalQuestion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ritangle2020.square_reduction : SquareReduction
+Ritangle2020.wide_reduction : WideReduction
+Ritangle2020.square_minimum : IsMinimum 1 squareLength
+Ritangle2020.wide_minimum : IsMinimum 2 wideLength
+Ritangle2020.finalQuestion : FinalQuestion 19756 29132

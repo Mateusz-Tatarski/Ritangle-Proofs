@@ -1,0 +1,190 @@
+'GlobalOptimality.approaching_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Arrangement.score_le_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.card_le_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.card_le_321' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Arrangement.exists_radius_lt_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Arrangement.small_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Arrangement.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Candidate.small_lt_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Candidate.large_radius_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Candidate.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Candidate.upper_460' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Candidate.middle_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.SiteCap.packing_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Classes.initial_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.initial_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Classes.near_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Classes.near_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Classes.critical_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Classes.critical_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.MovingArc.bin_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Classes.near_arc_from_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Arrangement.saturated_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Candidate.packing_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.MeshCount.card_le_32_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.MeshCount.middle_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.DiscFourier.disk_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.DiscFourier.full_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.DiscFourier.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Arrangement.equal_radius_areaFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Arrangement.cellArea_le_window_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Arrangement.site_count_of_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.exists_grid_in_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Arrangement.final_clearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.ShortFace.trapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.ShortFace.sum_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FinalDensity.band200_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FinalDensity.band300_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FinalDensity.band330_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FinalDensity.band340_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FinalDensity.exclude_arrangement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FinalDensity.from_local_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FinalDensity.voronoi_fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FinalDensity.voronoi_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FinalDensity.exclude_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FinalDensity.exclude_grants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FinalDensity.unused_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FinalDensity.reservedBy_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.global_optimality_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.global_optimality_of_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.global_optimality_of_local_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Initial.tables_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Initial.boundary_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Critical.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Critical.pair_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Critical.common_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Critical.proposition_8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Critical.square_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Critical.SquareLimits.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Critical.critical_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Critical.exclude_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Interior.lemma_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Interior.lemma_9_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Interior.lemma_9_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.ShortFace.lemma_13_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Repairs.faceTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Repairs.MarkedChecks.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Pricing.tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Candidate.final_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FinalDensity.PaperChecks.triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FinalDensity.TriangleChecks.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.packedBoundedCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.residualCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.MeshCount.discrepancy_75_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.MeshCount.ratioMesh' depends on axioms: [propext]
+'GlobalOptimality.MovingArc.PackedTicks.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Collar.two_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Florian.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FourIndices.Arc.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FourDirections.Certificate.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.FourDirections.cert269_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Initial.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Initial.largest_gt_75' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.proposition_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.proposition_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.translated_disc_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Critical.lemma_6_1_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.proposition_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.radius_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Arrangement.radius_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.proposition_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.SquareDensity.orbit_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.AdmissibleFamily.density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.AdmissibleFamily.score_eq_of_discs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Cells.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Candidate.exclude_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Prices.Tables.areas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Prices.Tables.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.proposition_10_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.proposition_12_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Prices.Tables.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Prices.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Prices.region_inventory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Prices.inventory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.Cells.WeightedCases.inventory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.family_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.family_densities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.AdmissibleFamily.discs_recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.bound_decimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.global_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.density_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.family_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalOptimality.family_density_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+def GlobalOptimality.GlobalClaim : Prop :=
+(∀ (A : Arrangement), A.score < bound) ∧ IsLUB allScores bound ∧ Pstar = bound ∧ bound ∉ allScores
+GlobalOptimality.global_optimality : GlobalClaim
+GlobalOptimality.theorem_1_1 :
+  (∀ (A : Arrangement), A.score < bound) ∧
+    (∀ p < bound, ∃ A, p < A.score) ∧ IsLUB allScores bound ∧ Pstar = bound ∧ bound ∉ allScores
+GlobalOptimality.Pstar_eq : Pstar = 30 / (1 - Real.pi / (2 * √3))
+GlobalOptimality.Arrangement.exists_better (A : Arrangement) : ∃ B, A.score < B.score
+GlobalOptimality.proposition_2_1 :
+  ∃ F,
+    Filter.Tendsto (fun m => (F m).score) Filter.atTop (nhds bound) ∧
+      (fun m => bound - (F m).score) =Θ[Filter.atTop] fun m => 1 / ↑m
+GlobalOptimality.AdmissibleFamily.density_limit (F : AdmissibleFamily) :
+  Filter.Tendsto (fun t => ↑(F.squareCount t) / (4 * t ^ 2)) Filter.atTop (nhds F.density)
+GlobalOptimality.proposition_4_1 (F : AdmissibleFamily) (hs : 322 ≤ F.score) :
+  ∃ R, IsGreatest (Prod.snd '' F.discs) R ∧ 75 < R
+GlobalOptimality.proposition_5_1 (F : AdmissibleFamily) {d : ℂ × ℝ} (hd : d ∈ F.discs) (hR : 75 ≤ d.2) :
+  ∃ e ∈ F.discs, e.2 < 1.7
+GlobalOptimality.translated_disc_bounds {R : ℝ} (h : 75 ≤ R) :
+  (R ≤ 900 → SiteCap R (3.141592 * R ^ 2 + 0.54 * R)) ∧
+    (900 ≤ R → SiteCap R (Real.pi * R ^ 2 + 0.1073 * (2 * Real.pi * R)))
+GlobalOptimality.Critical.lemma_6_1_density {A : Arrangement} (C : Classes A) (hR : 75 ≤ C.R) {t : ℕ → ℝ}
+  (ht : Filter.Tendsto t Filter.atTop Filter.atTop) {E : ℝ}
+  (he : Filter.Tendsto (fun n => Critical.exteriorRatio C (t n)) Filter.atTop (nhds E)) :
+  (C.R ≤ 900 → 1 - C.Q - 86e-3 * C.perimeter ≤ E) ∧ (900 ≤ C.R → 1 - C.Q - 0.1073 * C.perimeter ≤ E)
+GlobalOptimality.proposition_6_2 (F : AdmissibleFamily) (hs : bound ≤ F.score) :
+  ∃ s r R, Prod.snd '' F.discs = {s, r, R} ∧ s < r ∧ r < R ∧ 75 < R ∧ s < 1.7 ∧ 17 / 2 ≤ r ^ 2
+GlobalOptimality.radius_reduction (F : AdmissibleFamily) (hs : bound ≤ F.score) :
+  ∃ s r R, Prod.snd '' F.discs = {s, r, R} ∧ s < r ∧ r < R ∧ 75 < R ∧ R < 900 ∧ 1 / √2 ≤ s ∧ s < 1.7 ∧ √(17 / 2) ≤ r
+GlobalOptimality.Critical.proposition_8_1 {A : Arrangement} (C : Classes A) (hR : 75 ≤ C.R) (hr : 17 / 2 ≤ C.r ^ 2)
+  (hr' : C.r ^ 2 ≤ 581 / 64) :
+  (∀ (c : ℂ), (discSiteFinset c C.r).card ≤ 32) ∧
+    (∀ (t : ℕ → ℝ),
+        Filter.Tendsto t Filter.atTop Filter.atTop →
+          ∀ (U Hf : ℝ),
+            Filter.Tendsto (fun n => Critical.uRatio C (t n)) Filter.atTop (nhds U) →
+              Filter.Tendsto (fun n => Critical.farRatio C (t n)) Filter.atTop (nhds Hf) →
+                2 * U ≤ 60 * C.J + 27 * Hf + 9 * Critical.pairDensity C) ∧
+      Critical.pairDensity C ≤ (1 + 5.24 / C.R) / 5.38 * C.perimeter
+GlobalOptimality.Critical.critical_margins {A : Arrangement} (C : Classes A) (hR : 250 ≤ C.R) (hs : C.s < 1 / √2)
+  (hr : 17 / 2 ≤ C.r ^ 2) (hr' : C.r ^ 2 ≤ 581 / 64) :
+  (C.R ≤ 900 → 1 - C.Q + 0.165 * C.perimeter ≤ 30 * A.discDensity) ∧
+    (900 ≤ C.R → 1 - C.Q + 0.7177 * C.perimeter ≤ 30 * A.discDensity)
+GlobalOptimality.proposition_10_1 {A : Arrangement} (C : Candidate A) (hs : bound ≤ A.score) :
+  110 < C.classes.R ∧
+    C.classes.R < 460 ∧ 1 / √2 ≤ C.classes.s ∧ C.classes.s < 1 ∧ √(25 / 2) ≤ C.classes.r ∧ C.classes.r < 14
+GlobalOptimality.proposition_12_1 {A : Arrangement} (C : Candidate A) (hs : bound ≤ A.score) :
+  200 < C.classes.R ∧ C.classes.R < 345
+GlobalOptimality.Prices.inventory :
+  Prices.allRows.length = 524 ∧
+    (List.map (fun x => x.columns.length) Prices.allRows).sum = 1122 ∧
+      (List.filter Prices.Row.discCount Prices.allRows).length = 376 ∧
+        (List.filter Prices.Row.faceCount Prices.allRows).length = 142 ∧
+          (List.filter Prices.Row.ratioCount Prices.allRows).length = 6 ∧
+            ∀ d ∈ Prices.regions, Prices.Complete d.band d.lo d.hi ∧ ∀ r ∈ d.rows, Prices.Row.verified d.band r
+GlobalOptimality.Cells.WeightedCases.inventory :
+  Cells.WeightedCases.strips.length = 128 ∧
+    Cells.WeightedCases.rows.length = 195 ∧
+      Cells.spans (Cells.patched Cells.WeightedCases.strips Cells.WeightedCases.rows) 37184 409600 = true ∧
+        Cells.WeightedCases.strips.all Cells.Strip.test = true ∧ ∀ w ∈ Cells.WeightedCases.rows, w.Verified
+GlobalOptimality.bound_decimal : 322.233056580283 < bound ∧ bound < 322.233056580284
+GlobalOptimality.density_optimality :
+  (∀ (A : Arrangement), densityBound < A.discDensity) ∧
+    IsGLB (Set.range Arrangement.discDensity) densityBound ∧
+      sInf (Set.range Arrangement.discDensity) = densityBound ∧ densityBound ∉ Set.range Arrangement.discDensity
+GlobalOptimality.family_optimality :
+  (∀ (F : AdmissibleFamily), F.score < bound) ∧
+    (∀ p < bound, ∃ F, p < F.score) ∧
+      IsLUB (Set.range AdmissibleFamily.score) bound ∧
+        sSup (Set.range AdmissibleFamily.score) = bound ∧ bound ∉ Set.range AdmissibleFamily.score
+GlobalOptimality.family_density_optimality :
+  (∀ (F : AdmissibleFamily), densityBound < F.density) ∧
+    (∀ (d : ℝ), densityBound < d → ∃ F, F.density < d) ∧
+      IsGLB (Set.range AdmissibleFamily.density) densityBound ∧
+        sInf (Set.range AdmissibleFamily.density) = densityBound ∧ densityBound ∉ Set.range AdmissibleFamily.density
+Axiom check passed for 31335 declarations (24635 theorems) in 1124 project modules.

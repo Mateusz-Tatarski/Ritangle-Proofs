@@ -1,0 +1,824 @@
+\begingroup
+\section{Straight rows and the remaining radius classes}\label{sec:initial}
+
+We continue under the hypothesis $P\ge L_*$. Sections~\ref{sec:cutoffs}, \ref{sec:six} and~\ref{sec:small} give three radii satisfying
+\[
+  75<R<900,\qquad 1/\sqrt2\le s<1.7,\qquad \sqrt{17/2}\le r<R.
+\]
+The goal of this section and the next is the following reduction.
+\begin{proposition}\label{ra:first}
+Under these hypotheses,
+\[
+   110<R<460,\qquad 1/\sqrt2\le s<1,\qquad \sqrt{25/2}\le r<14 .
+\]
+\end{proposition}
+
+Two lines of lattice points suffice for the preliminary upper bounds on $R$. One line cuts the large disc and the next lies above it. Near the smallest middle radius, a count in eight sectors forces enough small discs. Elsewhere we discard the order of sites around large discs altogether. Dense large discs require short Voronoi distances. The two triangles incident to each short edge leave unused area, which reduces the possible contribution from middle discs.
+
+Write $K,J,S$ for the large, middle and small disc densities and $Q=\pi R^2K$. Choose one owner for each site. Use expanding squares throughout. Bounded displacements produce only perimeter errors, so neither the site assignment nor the grid has to respect the packing periods. Take subsequences for upper densities if necessary. All printed decimals are rational bounds.
+
+\subsection{Clearance between large discs}\label{ra:clear}
+
+Take $b=.707$ as a lower bound on every radius. Rotate coordinates so two large centres are $(\pm(R+g),0)$. The grid now has arbitrary rotation and translation. Put
+\[
+ Y=\sqrt{(R+b)^2-(R+g)^2},\qquad
+ l_g(x)=\sqrt{\max\{0,R^2-(R+g-|x|)^2\}} .
+\]
+First exclude $0\le g\le.5$. In $|x|\le1/2$ any point with $y>l_g(x)$ is outside both discs. A third disc covering it can be reduced internally to radius $b$ while retaining the point. For its new centre $(u,v)$, $|u|\le.5+b$, and
+\[
+ v^2\ge Y^2+2(R+g)|u|-u^2\ge(Y+2|u|)^2.
+\]
+The second inequality follows from $2R\ge4\sqrt{2Rb+b^2}+5(.5+b)$. For $y>0$ this forces $v>0$. The vertical reach $\sqrt{b^2-(x-u)^2}$ can exceed $\sqrt{b^2-x^2}$ by at most $2|u|$, by the derivative on $[-.5,.5]$ when $|x-u|<|x|$. Thus any such covered point must have $y\ge Y-\sqrt{b^2-x^2}$.
+
+By reflection and interchange of axes take grid basis $(c,t),(-t,c)$ with $c^2+t^2=1$, $0\le t\le c$. Start arbitrarily far below zero in the strip. Such sites exist by rounding a point on the vertical axis to the lattice and adjusting by a multiple of $(c,t)$ to make $|x|\le c/2$. At each step use the first applicable rule.
+\begin{center}
+\begin{tabular}{lll}\toprule
+Condition & Step & Height gain \\ \midrule
+$x\le .5-c$ & $(c,t)$ & $t$\\
+$x\ge t-.5$ & $(-t,c)$ & $c$\\
+Otherwise & $(c-t,c+t)$ & $c+t$\\\bottomrule
+\end{tabular}
+\end{center}
+All steps stay in the strip and the path rises without bound, including when $t=0$.
+
+For $g\le.5$ take the first point $(x',y')$ with $y'>l_g(x')$. With predecessor abscissa $x$ and step height $d$, it suffices to have
+\begin{equation}
+ Y-l_g(x)>d+\sqrt{b^2-{x'}^2}. \label{ra:gap}
+\end{equation}
+
+For $|x|\le g$ the left side of \eqref{ra:gap} is at least $\sqrt{(75+b)^2-75.5^2}>5$. This suffices since $d+b<2.122$. For $|x|>g$ the left side increases with $g$ since $|x|(R+b)<b(R+g)$. At $g=0$ it increases with $R$ since $R(b-|x|)>b|x|$. Both signs follow by differentiation and squaring positive quantities. Thus set $R=75,g=0$ on the left. Concavity of $z\mapsto\sqrt{150z-z^2}$ gives the tangent bound
+\[
+ Y-l_g(x)>1.676+8.6(.5-|x|).
+\]
+In particular $|x|\le.43$ suffices since the right side of \eqref{ra:gap} is at most $\sqrt2+b$.
+
+Three possible steps remain for $|x|>.43$.
+
+\begin{enumerate}
+\item For $(c,t)$ one has $d=t\le1/\sqrt2$, so $d+b<1.415$.
+\item For $(-t,c)$ the vector $(x,d+\sqrt{b^2-{x'}^2})$ is the sum of $(t,c)$ and $(x',\sqrt{b^2-{x'}^2})$. Its length is at most $1+b$, whence the right side of \eqref{ra:gap} is at most $\sqrt{(1+b)^2-.43^2}<1.676$.
+\item For $(c-t,c+t)$ the rule gives $.5-c<x<t-.5\le.208$. Hence $x<-.43$ and $.5-|x|\ge1-c\ge t^2/2$. Also $x'=x+c-t>.5-t$. By Cauchy--Schwarz,
+\[
+ \sqrt{b^2-{x'}^2}\le b\sqrt{1+.57^2}-.57x'<.530+.57t .
+\]
+The right side of \eqref{ra:gap} is below $1.530+1.57t-t^2/2$. Subtract $4.3t^2$ from this bound. The resulting quadratic has maximum
+\[
+                  1.530+\frac{1.57^2}{19.2}<1.676.
+\]
+This proves \eqref{ra:gap} in the last case.
+\end{enumerate}
+
+Now $g>.5$. Put $a=1/\sqrt2$. The first path point above $-a$ lies in $|y|\le a$ since no step gains more than $2a$. It lies outside both discs. Reduce its owner internally to radius $s$, the smallest radius. Its new centre has $|u|\le s+.5<R+g$ and $|v|\le s+a$. Thus
+\[
+ (R+s)^2\le(R+g-|u|)^2+v^2\le(R+g)^2+(s+a)^2 .
+\]
+Consequently $g\ge\sqrt{(R+s)^2-(s+a)^2}-R$. This increases in $R,s$. For $s\ge a$ the gap $2g$ is at least $2(\sqrt{(75+a)^2-2}-75)>1.38779$. For $a\le s\le1$ also $g>s-.02$ by squaring.
+
+For subsequent numerical estimates we may weaken this bound to
+\begin{equation}\label{ra:g}
+  g\ge\sqrt{(R+s)^2-(s+.708)^2}-R .
+\end{equation}
+Hereafter $g$ denotes a uniform lower bound on the half-gap. The table gives such bounds, small-disc site caps $k$, target upper endpoints $B$ for $R$ and constants $\lambda$ for the preliminary packing estimate. The final column allows downward rounding.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+$s$ & $k$ & $g$ & $B$ & $\lambda$ & lower bound used for $s$\\\midrule
+$[1/\sqrt2,1)$ &4& .690 &460&1.023&.707\\
+$[1,1.118)$ &5& .980 &235&1.019&1\\
+$[1.118,1.25)$ &6&1.095 &190&1.017&1.118\\
+$[1.25,1.408)$ &7&1.220 &135&1.015&1.250\\
+$[1.408,1.578)$ &9&1.375 &95&1.012&1.408\\\bottomrule
+\end{tabular}
+\end{center}
+The class $[1.578,1.7)$ will be excluded directly. For any large centre $O$ and exterior site $Z$ we call $|OZ|-R$ the radial height. No other large disc can reach an exterior site of height below $1.38$.
+
+For each translated disc, grant each lattice point at its minimum distance to the closed square containing the centre. Sort squared distances and minimise each order statistic over squares in the symmetry octant. This gives lower bounds on the squared radius needed for each site count, including equality. Use mesh $1/128$ for the small caps. Section~\ref{sec:small} gives $N_R\le3.141592R^2+.54R$ for $75\le R\le900$. On $200\le R\le350$ we also use the independent single-disc calculation in \texttt{scan.py}, which gives $N_R\le3.141592R^2+.372R$ on mesh $1/96$. It uses only distances to one disc.
+
+\subsection{Two preliminary packing bounds}\label{ra:pre}
+Let $n$ be a middle-disc site cap and $x=r/R$. Put $A_m=\pi r^2 J$. When $r\ge9.375$, the single-disc count on mesh $1/64$ through radius 75 and the translated-disc estimate thereafter give $(n-k)/(\pi r^2)\le\lambda$. For $x\ge1/8$, we have $r\ge9.375$. Since $\lambda>1+.172/75$, the site count and \eqref{eq:florian} give the contradiction
+\begin{align*}
+   1 &\le k/322 + (1+.172/R)Q +\lambda A_m \\
+     &\le k/322+\lambda f(1/8)<1,\\
+   f(z)&=\frac{(1-z^2)\arcsin(z/(1+z))+\pi z^2/2}{z\sqrt{1+2z}} .
+\end{align*}
+Here the degree-21 arcsine expansion has remainder at most $v^{23}/(1-v^2)$ at $v=z/(1+z)$. Thus $x<1/8$. The bound \eqref{eq:collar} now reads
+\[
+  A_m\le\frac{\pi}{2\rt}\,[1-(1+\gamma)Q],\qquad
+  \gamma=\begin{cases}.22x& x\le1/12,\\ .16x& x>1/12.\end{cases}
+\]
+Take the following three choices for $(k,z,L,B',\mu)$
+\[
+ (4,25,460,900,.9151),\quad (5,20,235,460,.91562),\quad (4,14,75,460,.920).
+\]
+For $r\ge z$ and $L\le R\le B'$, the counts give $n-k\le2\rt\,\mu r^2$. Hence
+\begin{align*}
+ 1&\le k/322+\mu+(1-\mu-a)\,.9069\left(\frac{B'}{B'+g}\right)^2<1,\\
+ a&=\min\left(\frac{.22z\mu-.172}{B'},\frac{.16\mu}{12}-\frac{.172}{L}\right).
+\end{align*}
+Indeed $\gamma\mu-.172/R\ge a$, $1-\mu-a>0$, and equal-disc packing at radius $R+g$ bounds $Q$.
+
+Use the first choice to start the straight-row proof at $R\ge460$, and the next two once $R<460$. Apply the rows below at $235,135,95,75$ before the sector count. For $k=6$ this gives the temporary upper endpoint $235$. The area comparison of Section~\ref{ra:pricing} first excludes $r^2<12.5$ for $k=6$ up to that endpoint. Only then use the rows at $190$, which require $r\ge3.535$. All other comparisons use the displayed $B$.
+
+\subsection{Two lines with spacing $1/w$}\label{ra:twolines}
+
+For horizontal rows take $w=1$. For rows parallel to $(1,1)$ take $w=\sqrt2$. The spacing of sites along either row is $w$. With a large centre at the origin and $R\ge L$, let $t\in[0,1/w)$ be the depth of the highest row at or below the top. For a fixed $\tau$ use the following alternatives.
+\begin{itemize}
+\item If $t>\tau$, use an even number $n$ of sites on the next row, with midpoint within $w/2$ of the vertical axis. Sites with horizontal coordinate at most $jw/2$ in absolute value have radial height at most $H_j=1/w-\tau+j^2w^2/(8L)$.
+\item If $t\le\tau$, use consecutive sites strictly beyond the right endpoint of the chord. At distance at most $jw$ from that endpoint the height is at most $e_j=jw\sqrt{2\tau/L}+j^2w^2/(2L)$. This includes $t=0$.
+\end{itemize}
+Both estimates follow by squaring. The row segments are exterior and radial projection onto radius $R$ has speed at most one.
+
+In a row of the certificate write $b\le s\le S_0$, $r\ge a_0$ and $C_0$ for the stated upper bound on the radius of an owner. Use the preliminary bounds where specified. Otherwise the enlarged-disc test \eqref{eq:triple} of Section~\ref{sec:minimum}, as in Section~\ref{sec:six}, applies with
+\[
+ u=1/L,\quad v=1/C_0,\quad z=1/b,\qquad u+v+z+2\sqrt{uv+vz+zu}<1/.708 .
+\]
+All selected heights are below $1.38<2(.708)$, so a larger owner is impossible.
+
+\subsection{A criterion forcing a common owner}\label{ra:common}
+Put $f_a(x)=\sqrt{y(2a-y)}$ with $y=\min(x,a)$. For successive sites with height bounds $x,y'$ and putative owner radii at least $a,b$, respectively, write
+\begin{equation}\label{ra:switch}
+ G(a,b;x,y')=2\sqrt{\frac{ab}{(1+a/L)(1+b/L)}}-
+  \frac{f_a(x)}{\sqrt{1+a/L}}-\frac{f_b(y')}{\sqrt{1+b/L}} .
+\end{equation}
+In this section $a\ge b$ and the test $G(a,x,y')$ means that this expression exceeds the upper bound $w$ on projected arc separation. We impose
+\[
+ H=\max(x,y')<\frac{2b}{1+b/L},\qquad
+ 2H+H^2/L\le\frac{4ab}{a+b} .
+\]
+The test forces a common owner. For distinct owners shrink internally to $a,b$, preserving their sites. By \eqref{eq:switch}, \eqref{eq:deviation} and $\arcsin z\ge z$ for $z\ge0$, projected arc separation is bounded below by the right side of \eqref{ra:switch} with $R$ in place of $L$.
+In the resulting expression put $X=\sqrt{a/(1+a/R)},Y=\sqrt{b/(1+b/R)}$. The partial derivatives of $2XY-X f_a(x)/\sqrt a-Y f_b(y')/\sqrt b$ are positive, since $a\ge b$, $f_a(x)/\sqrt a\le\sqrt{2H}$ and the height condition holds. Thus $R=L$ suffices.
+
+If the midpoint of the first and last of $j$ sites has height at most $x<\min(b,(j-1)w/2)$, averaging the squared distances to their common owner gives the lower bound on its radius
+\[
+ M(j,x)=\frac{(j-1)^2w^2/4+x^2}{2x}.
+\]
+For the first $j$ chord sites we also have the lower bound
+\[
+ \left[\frac{(j-1)w(1-\tau/L)}
+ {(1+e_j/L)^2(\sqrt{2e_1}+\sqrt{2e_j})}\right]^2.
+\]
+Indeed the projected separation is at least the numerator divided by $(1+e_j/L)^2$ by integrating $R(R-t)/|z|^2$ along the row, and the endpoint deviations sum to at most the remaining radical sum times the square root of the radius.
+
+\subsection{Spacing and the chord row}
+
+For sites of height at most $H$ with $2H+H^2/L<2b$, project to a slightly higher common radius. The sites then lie inside their owners by the radial projection argument of Section~\ref{sec:minimum}. The intersections of the owner interiors with this circle are disjoint open arcs, so centre directions occur in order. On these short segments there is no wraparound. Indeed the ray span is at most the row length divided by $R$ and deviations are at most $\sqrt{2C_0H}/R$ on either side. In particular owners occur in runs. For equal radii at least $b$ with radial excesses of their centres over tangency in $[0,X]$, consecutive directions are separated in arc length by at least
+\[
+ D(X)=\frac{\sqrt{4b^2-X^2}}{1+(b+X)/L}.
+\]
+This is the cosine rule after subtracting the squared radial difference, and increases with the common radius. When using one representative per owner we can first shrink internally to $b$.
+
+\subsubsection{Excluding a middle disc near the chord}
+The first $m'$ sites are to have only small owners. Here $m'=2,3$ in the lens and triple cases, respectively, and $m'=m$ for $m$ singletons. For $2\le j\le m'$ test $G(a_0,e_j,e_{j-1})$ to rule out a first middle owner at $j$. If this test is insufficient in a singleton row, all $j-1$ predecessors have distinct small owners by the midpoint bound below. Shrink these to $b$ and the new owner to $a_0$. With $x=e_{j-1}$ and $y=e_j$, the last separation is at least
+\[
+ D'=\sqrt{\frac{\min\{(2b+x)(2a_0-x),(2b-y)(2a_0+y)\}}
+ {(1+(b+x)/L)(1+(a_0+y)/L)}} .
+\]
+Indeed the difference of radial excesses lies in $[-y,x]$, and the numerator is a concave quadratic evaluated at its endpoints. In these cases $(j-2)D(x)+D'>(j-1)w+f_b(e_1)+f_{a_0}(y)$, which is impossible.
+
+A middle owner at the first site must continue. Start at $a=a_0$. For $j=2,3,\ldots$ check $G(a,e_{j-1},e_j)$. Raise $a$ using both lower bounds of Section~\ref{ra:common} with $x=e_{(j+1)/2}$, omitting $M$ if its hypothesis fails. Round down to millionths. The final $a>C_0$ excludes this possibility.
+
+\subsubsection{The remaining small owners}
+In the triple case $G(b,e_2,e_3)$ forces all three together, while $M(3,e_2)>S_0$. For $m$ singletons, $M(2,e_{m-1/2})>S_0$ forbids sharing and $(m-1)(D(e_m)-w)>f_b(e_1)+f_b(e_m)$ forbids distinct owners.
+
+\subsection{The lens and the upper row}
+
+In a lens row $w=1$ and $G(b,e_1,e_2)$ forces the first two small owners together. Write $p=\sqrt{2Rt-t^2}$ and $Y=\sqrt{S_0^2-1/4}$. The midpoint has coordinates $(d,R-t)$ where $0<d\le p+1.5$. For actual radius $s$ write $y=\sqrt{s^2-1/4}$. The farthest feasible centre from the origin in the intersection of the two radius-$s$ discs about the sites is the upper apex $(d,R-t+y)$. Indeed for a horizontal displacement $v\ge0$ to the right its ordinate increases over the midpoint by at most $\sqrt{s^2-(.5+v)^2}$. Substitution into the squared norm gives derivative at most $2d-1-(R-t)/y<0$. Reflection handles the left. We used
+\[
+ (\sqrt{2\tau L}+1.5)Y<(L-\tau)/2,
+\]
+which persists at larger $R$ by division by $R$. Separation now implies
+\[
+ 3p+2\ge2Rs-2(R-t)y\ge 2RS_0-2(R-t)Y.
+\]
+The last expression decreases with the radius parameter. Replacing $p$ by $\sqrt{2Rt}$ and moving $2tY$ to the left makes the left side increasing in $t$ for $t\le\tau$. Dividing by $R$ gives the worst case at $L$ since $3\sqrt{2R\tau}+2-2\tau Y$ divided by $R$ decreases. Every lens choice has the opposite strict inequality there.
+
+\subsubsection{The upper row}
+Use the central $n$ sites and, if needed, extend symmetrically to $N=\max(n,8)$. Put $H=H_n$, $z=H_{n-2}$. At each adjacent step one height is at most $z$, the other at most $H$. The larger of two radii incurs its greatest relative deviation at the larger height when comparing the two assignments. Indeed $f_a'(x)/\sqrt{1+a/L}=(a-x)/\sqrt{x(2a-x)(1+a/L)}$ increases in $a$ for $x<b$.
+
+If $G(b,H,z)$ holds and $M(n,H_1)>C_0$, we are done. Otherwise the test $G(a_0,H_N,H_{N-2})$ forces any middle owner to own all $N$, contrary to $M(N,H_1)>C_0$. With only small owners, the first argument works with $S_0$ in place of $C_0$ whenever its tests hold.
+
+If $M(2,H_{n-1})>S_0$, the sites are singletons and $(n-1)(D(H)-w)>2f_b(H)$ excludes them. In the remaining cases $w=1$ and $M(3,z)>S_0$. There must be at least $n/2$ owners. More than $n/2$ is impossible since $(n/2)D(H)>n-1+2f_b(H)$. For exactly $n/2$, every run is a pair. Its centre is within $\sqrt{s^2-1/4}$ of the pair midpoint, so its radial excess over tangency is at most $X=H_{n-1}-S_0+Y$. If $X\ge0$, measure from the second to the penultimate site. Then $(n/2-1)D(X)>n-3+2f_{S_0}(z)$ again gives a contradiction.
+
+\subsection{The straight-row certificate}
+
+The columns for $b,S_0,\tau$ are in thousandths. The row inequalities include both endpoints. The first class starts at $.707$ to allow downward rounding. The last column distinguishes the horizontal and diagonal lattices. A number in the chord column denotes the number of singletons. Use $a_0=2.915$ except at $L=190$, where $a_0=3.535$. The final line eliminates the remaining range $s\ge1.578$.
+
+\begin{table}[htbp]\centering\small\caption{Parameters for the two straight rows.}\label{ra:rows}
+\begin{tabular}{@{}rrrrrrcr@{}}
+\toprule
+$L$ & $1000b$ & $1000 S_0$ & $1000\tau$ & $n$ & $C_0$ & chord & $w^2$\\\midrule
+460 & 707 & 865 & 850 & 4 & 25 & 3 & 1 \\
+460 & 865 & 890 & 510 & 6 & 25 & 5 & 2 \\
+460 & 890 & 1000 & 495 & 6 & 25 & 4 & 2 \\
+460 & 1000 & 1250 & 900 & 8 & 31 & lens & 1 \\
+460 & 1250 & 1700 & 900 & 8 & 12 & triple & 1 \\
+235 & 1000 & 1020 & 878 & 4 & 20 & lens & 1 \\
+235 & 1020 & 1025 & 868 & 4 & 20 & lens & 1 \\
+235 & 1025 & 1030 & 861 & 6 & 20 & lens & 1 \\
+235 & 1030 & 1035 & 852 & 6 & 20 & lens & 1 \\
+235 & 1035 & 1040 & 842 & 8 & 20 & lens & 1 \\
+235 & 1040 & 1045 & 833 & 8 & 20 & lens & 1 \\
+235 & 1045 & 1050 & 820 & 10 & 20 & lens & 1 \\
+235 & 1050 & 1060 & 804 & 10 & 20 & lens & 1 \\
+235 & 1060 & 1080 & 768 & 12 & 20 & lens & 1 \\
+235 & 1080 & 1118 & 690 & 14 & 20 & lens & 1 \\
+235 & 1118 & 1178 & 600 & 12 & 19 & lens & 1 \\
+235 & 1178 & 1250 & 600 & 10 & 15 & triple & 1 \\
+190 & 1118 & 1130 & 545 & 14 & 19 & lens & 1 \\
+190 & 1130 & 1158 & 516 & 12 & 18 & lens & 1 \\
+190 & 1158 & 1200 & 520 & 10 & 17 & triple & 1 \\
+190 & 1200 & 1250 & 570 & 10 & 15 & triple & 1 \\
+135 & 1250 & 1260 & 541 & 8 & 13 & triple & 1 \\
+135 & 1260 & 1270 & 555 & 8 & 13 & triple & 1 \\
+135 & 1270 & 1280 & 570 & 8 & 13 & triple & 1 \\
+135 & 1280 & 1408 & 605 & 6 & 12 & triple & 1 \\
+95 & 1408 & 1480 & 640 & 6 & 10 & triple & 1 \\
+95 & 1480 & 1578 & 670 & 4 & 9 & triple & 1 \\
+75 & 1578 & 1700 & 640 & 4 & 7.3 & triple & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{ra:rows} the two-size estimates supply $C_0=25$ for $L=460$, $S_0\le1$ in the class $s<1$, and $C_0=20$ for $L=235$, $S_0\le1.118$ in the class $s<1.118$. At a class boundary use the next class. All other upper bounds follow from the enlarged-disc test.
+
+The arithmetic in \texttt{chords.py} rounds square roots outwards to multiples of $10^{-8}$. For example, the first row at $L=460$ forces a middle owner at the chord to persist to the ninth site. The endpoint estimate there exceeds 28, already larger than 25. The three initial small owners cannot share or fit separately. For the diagonal rows a gap of $\sqrt2$ replaces one at every step, and the height of the next line falls to $1/\sqrt2-t$.
+
+\subsection{Eight sectors for $r^2<9.5$}\label{ra:sectors}
+
+The single-disc distance test on mesh $1/256$ gives $n\le32$. Eliminating $J$ from $1\le N_R K+32J+kS$ using $K+J+S\le 1/322.23$ and $1/K\ge 2\rt(R+g)^2$ gives
+\[
+ (32-k)S/K\le 3.141593R^2+.54R-32
+        -(1-32/322.23)3.464101(R+g)^2=:B_k(R).
+\]
+This convex quadratic is negative at $75$ and $150$, hence throughout that interval. Assume $R>150$.
+
+In the top right sector of a large disc use every lattice column with relative abscissa $2\le x\le .55R$. Choose the first site strictly above the circle in each column. Heights lie in $(0,1]$, so no other large owner occurs. The derivative of $\sqrt{R^2-x^2}$ has magnitude below one, so the next site is either level or one unit lower. In a downward step $(x,y)$ to $(x+1,y-1)$ the decrease in radial distance is
+\[
+ \frac{2(y-x-1)}{|(x,y)|+|(x+1,y-1)|}
+ \ge\frac{(.835-.55)R-1}{R+1}>.27.
+\]
+Thus the second height is at most $.73$. In either step the projected length is at most $1.001$ or $1.415$ respectively. Indeed the squared norm on a chord can dip below the smaller squared endpoint distance by at most one quarter of the squared length. Projection therefore expands lengths by at most $R/\sqrt{R^2-1/2}$.
+
+Two distinct middle owners would violate the switch bound of Section~\ref{ra:common}. With $a=2.915$, the height condition holds and
+\[
+ \frac{2a}{1+a/150}-f_a(1)-f_a(h)>
+ \begin{cases}1.001& h=1,\\1.415&h=.73.\end{cases}
+\]
+A middle run has at most five sites. Otherwise, for endpoints at least five columns apart, the projected chord has length at least $\sqrt{25-1}/(1+1/150)$ by the cosine rule. But the two deviations sum to at most $2\sqrt{2(3.1)-1}$ since $r<3.1$.
+
+A small owner spans at most $d=2$ columns for $k=4$ and $d=4$ otherwise, by diameter. Delete the entire span of each of the $m$ small owners. At most $m+1$ middle runs remain. Thus $.55R-3\le dm+5(m+1)$. Use all eight reflected or interchanged sectors. Distinct sectors are separated by at least four in some coordinate, since near a diagonal the ordinate is at least $.835R$. No small owner serves two sectors of this disc. It serves at most two large discs, since three centres within $R+1+s$ would have a pair at distance at most $\sqrt3(R+1+s)<2R$.
+
+Consequently $S/K\ge4(.55R-8)/(d+5)$. Multiplying by $32-k$ exceeds $B_k(R)$ at 150 and at the applicable upper endpoint, hence throughout by convexity. We use 235 here also for $k=6$.
+
+\section{Two area estimates for the middle discs}\label{ra:areas}
+
+It remains to deal with $q=r^2\ge9.5$. Let $\mathcal U$ be the upper density of sites assigned to middle discs minus $kJ$. A necessary condition is
+\begin{equation}\label{ra:count}
+ 1\le k/322.23+\left(1+\frac{a}{R}-\frac4{\pi R^2}\right)Q+\mathcal U ,
+ \qquad a=\begin{cases}.119&200\le R\le350,\\ .172&\text{otherwise}.\end{cases}
+\end{equation}
+Indeed, subtracting $k(K+J+S)$ from the site count leaves at most $\mathcal U+(N_R-k)K$. We retain four of the $k$ sites subtracted per large disc.
+
+Choose a scale $v$ equal to $r$ or a lower bound on it. In units of $v$, set $A=R/v\ge8$. Remove the small discs. Use the original middle centres with radii $b=1$ in an ordinary comparison and $b=.885$ in a weighted one. Saturate with additional discs of the same radius $b$ on a sufficiently large period torus. In the supported triangulation of Section~\ref{sec:setup}, each face has a tangent support disc of radius $\sigma\le b$. The original middle centres, called real, retain separations at least $A+1$ from a large centre and 2 from one another. Call added centres fillers.
+
+Take $8\le i\le A\le j$, $0<t\le g/v$ and $t<u\le b-2b^2/i$. Put $.578(1+1/i)^2\le w<.74$. For each unordered pair of large centres sharing an ordinary large-centre Voronoi side at distance $h=A+g'$ with $g'<u$, count
+\[
+ 2w[(A+u)^2-h^2].
+\]
+Write $E$ for the sum per unit rescaled area. We claim
+\begin{equation}\label{ra:area}
+ \frac{2\rt}{\pi}(1+u/A)^2Q\le 1+E,\qquad
+ \mathcal U/\mu+(1+2c/A)Q+\alpha E\le1.
+\end{equation}
+The parameters $\mu,c,\alpha$ are specified below. The same quantity $E$ measures the loss in the first bound and yields a compensating term in the second.
+
+\subsection{The Voronoi estimate}
+The triangle from a centre to a side of angular span $\theta$ has area at least $h^2\tan(\theta/2)$. Indeed, if its signed angles to the perpendicular are $\lambda,\theta-\lambda$, the area is $h^2\sin\theta/[2\cos\lambda\cos(\theta-\lambda)]$, minimised at $\lambda=\theta/2$. Write $D_0=A+u$. Replace this bound by the tangent to $D_0^2\tan(\theta/2)$ at $\pi/3$. For $h<D_0$ the maximum overpayment is
+\[
+ \int_{h^2}^{D_0^2}\sqrt{4D_0^2/(3x)-1}\,dx\le w(D_0^2-h^2).
+\]
+Maximising in $\theta$ and differentiating in $h^2$ gives the integral. Use $\sqrt{1+y}\le1+y/2$ with $y=4(D_0^2-x)/x$ and $x\ge A^2$. Indeed the average integrand is at most $(1+(D_0^2-h^2)/A^2)/\rt\le (1+1/i)^2/\rt$. The tangent has negative intercept. The mean number of sides is at most six by Euler's formula, so its mean sum is at least $2\rt D_0^2$. Each side was counted twice. This proves the first inequality.
+
+\subsection{The charges on middle vertices}
+
+For the second inequality compare twice the face area with doubled charges. A large angle $\theta$ costs $(A^2+2cA)\theta$. An ordinary middle or filler angle $\phi$ costs $2\rt\,\phi/\pi$. For an ordinary cap $n$ choose $\mu\ge(n-k)/(2\rt\,v^2)$, so summing and dropping the filler contributions pays for $\mathcal U/\mu$. Ordinary faces with no large centre have area at least $\rt$ by the sine rule, since the circumradius is at most 2 and the largest angle is in $[60^\circ,120^\circ]$.
+
+\subsubsection{Weighted comparisons}
+Here $v=r$. A row of \texttt{interior.txt} gives $p,n,l,h,D,m,\kappa$ in that order. Its hypotheses are $p\le k$, $s$ at least the table lower bound for class $p$, and $q\in[l,h]/4096$. Let $\mu_0=D/3000$. Use the finest closed centre squares of side $1/m$, with the nested refinements of Section~\ref{sec:interior} and a consistent choice on ties. Grant all sites within distance $\sqrt{h/4096}$ of that square. Write $n_i$ for the grant count at vertex $i$, $N=\max n_i\le n$ over all squares, and $o_{ij}$ for the number of shared grants. No site is granted three times. All granting centres are within $1.02r$ of the site by the checked mesh inequality, contradicting separation $2r$ for some pair among three.
+
+With $p$ as the initial small-site cost, let $\lambda=(n-k)/(n-p)$ and $\mu=\lambda\mu_0$. Use the doubled charge
+\begin{equation}\label{ra:weights}
+ \frac{1}{\mu_0 q}\left[
+ \sum_{\rm real}\frac{\phi_i}{\pi}(n_i-p)+
+ \sum_{\rm real\ edges}(C_{ij}-o_{ij})\right] .
+\end{equation}
+Fillers are free. The directed transfers $C_{ij}$ circulate counterclockwise and cancel on opposite faces. Each real edge is counted twice, once on each side, as required for doubled charges. A site in two grants is counted at least once after the deduction. Hence the sum of undoubled charges per rescaled area covers $\mathcal U/\mu$ because
+\[
+ m'-k\le\lambda(m'-p)\qquad(m'\le n).
+\]
+Here $m'$ may be the number of sites actually assigned to a disc. In particular a row proved with a lower $p$ can also serve later classes.
+
+Use $W=\max(2\rt,(n-p)/(\mu_0 q_{\min}))$ rounded upwards, with $W\le3.75$. For ordinary rows use $W=2\rt$ exactly in geometric identities. In this section take $0<c\le1-W/4-.18/i$. Whenever a face has at most two real vertices, we can pay at most $W\phi_i/\pi$ per real angle, as justified in Section~\ref{ra:exceptions}.
+
+\subsection{Small and mixed faces}\label{ra:exceptions}
+Use the transfers in Section~\ref{co:transfer}. If $\kappa=0$ all transfers vanish. Otherwise the row keyed by $\kappa$ in \texttt{rows.txt} gives $T,B$ and the coefficients from fields 4, 5 and 7 onwards. For each vertex $i$ the deficit index is $a_i=\min(T,N-n_i)$.
+
+The checked bound $|C_{ij}|\le(a_i+a_j)/6$ suffices whenever there is only one real edge and both angles are at least $30^\circ$. The shortfall of each $n_i$ from $N$ in \eqref{ra:weights} then covers its part of the transfer. For a large third vertex, the two long sides differ by at most $1.655$ and the real edge is in $[2,3.54]$. Either real cosine is at most $1.655/2+(4-1.655^2)/(4(A+1))<\rt/2$ by the cosine rule.
+
+Without a large vertex, the circumradius is at most $1.77$, angles are in $[30^\circ,120^\circ]$ and those opposite real edges exceed $34^\circ$. With one real or a largest angle at a filler, $2W/3<2\rt b^2$ suffices. With two reals and a largest angle at a real, use $145W/180<2\rt b$ if the filler angle is at least $35^\circ$. Otherwise the largest angle lies in $[72.5^\circ,116^\circ]$, and $146W/180<4b(.89)$ suffices by its sine.
+
+For three real vertices use \eqref{in:1} with $\beta=0$, $J_F=0$, and with its $k,p$ set to our $p,\mu_0-.000006$, respectively. Its area is in original units, so division by $\mu_0 q$ bounds \eqref{ra:weights} by twice the rescaled area. Of the 84 intervals here, 34 use the edge projection and 50 use the joint test. The following observation justifies rejecting some triples before that comparison.
+
+A triangle of real centres cannot have a lattice site strictly inside it and missed by all three discs if
+\[
+ \max d_{ij}^2<4r^2+8rs,\qquad \text{circumradius}<r+s .
+\]
+Indeed a fourth centre inside has some vertex within $r+s$ by the barycentric variance identity about the circumcentre. A disc of radius $t'\ge s$ reaching the interior from outside must cross an edge. If its projection lies beyond an endpoint, that endpoint is within $t'$. Otherwise the nearer endpoint is at squared distance less than $(t')^2+r^2+2rs\le(t'+r)^2$. Both violate separation. The checker uses strict determinant signs at all box corners and minimum distances to the boxes to certify such a site. No assumption about the position of a large centre enters this test. A failed finest box rejects the row.
+
+\subsection{One large vertex and two charged neighbours}
+
+First suppose both neighbours are real or both are charged as ordinary units. With the nearer centre $X$ at distance $p$ from the large centre $O$, set $\ell=|XY|$, $t'=(X-O)\cdot(Y-X)/\ell$, $H^2=p^2-(t')^2$ and $C=A^2+2cA-W/\pi$. We need
+\[
+ F=\ell H-C\arctan\frac{\ell H}{p^2+\ell t'}\ge W .
+\]
+Here $p\ge A+1$, $2\le\ell\le4$ and $c<.134$. Reduce $\ell$ at fixed $p,t'$ to $\max(2,-2t')$ by the positive derivative $H(1-C/|OY|^2)$. The equal-distance branch increases in its angle since $p^2-\ell^2/2>C$. At $\ell=2$ the derivative in $t'$ has the sign of the concave quadratic $-t'(p^2+4t'+4)+C(t'+2)$, positive at $-1$. It suffices to check $-1$ and an upper endpoint.
+At $-1$ the expression increases with $p$ for fixed $A$. Use $p=A+1$, giving with $U=\sqrt{A^2+2A}$
+\begin{equation}\label{ra:tangent}
+ 2U-2C\arctan(1/U)\ge W.
+\end{equation}
+
+The derivative of the left side of \eqref{ra:tangent} with respect to $A$, multiplied by $(A+1)U/2$, is bounded below by
+\[
+ 1-2c-W/\pi+2(A+c)/(3(A+1))>0,
+\]
+since $A\ge8$, $c<.134$, $W\le3.75$ and
+$z-\arctan z=\int_0^z x^2/(1+x^2)\,\dd x\ge z^3/(3+3z^2)$ for $z=1/U$.
+Check \eqref{ra:tangent} at $i$ by $\arctan z\le z-z^3/3+z^5/5$.
+
+To bound the other endpoint suppose $t'\ge0$. The support centre is on the perpendicular bisector of $XY$, at distance $w'=\sqrt{(b+\sigma)^2-\ell^2/4}$ from its midpoint. Its squared distance to $O$ implies
+\[
+  \ell t'\le2w'H-(b+\sigma)^2+(A+\sigma)^2-p^2.
+\]
+First drop the negative terms, giving $t'\le\rt H$, hence $H\ge p/2$. The right side is then largest at $\ell=2$ and $\sigma=b$, by differentiation. In the ordinary case $t'+2\le\rt H$. At $t'=(\rt\sqrt{p^2-1}-1)/2$, put $V=\sqrt{p^2-1}$. We have $H=(V+\rt)/2$ and $\tan\angle XOY=1/V$. Thus $F-W$ is half its value at $t'=-1$, since $W=2\rt$.
+
+In the weighted case $b=.885$ and $(A+\sigma)^2-p^2\le-.23p+.013225$. This yields
+\[
+  t'+1.559+.115p\le \sqrt{1.77^2-1}\,H.
+\]
+With $a=\sqrt{1.77^2-1}$, take the tangent of the convex function $t'-a\sqrt{p^2-(t')^2}$ at $ap/1.77$. We get
+\[
+ t'\le(a/1.77-.115/1.77^2)p-1.559/1.77^2 < .789p-.49=t_0 .
+\]
+
+At this extended endpoint $H\ge .614p+.56$ and
+\[
+ F\ge2(.614p+.56)\left(1-\frac{(p-1)^2+.268(p-1)-1.10}{p^2+2t_0}\right)>3.75 .
+\]
+Square the height inequality and clear the positive denominator in the second. The resulting quadratics have positive coefficients in $p-9$.
+
+\subsection{One real and one free vertex}
+Both are geometrically of radius $b=.885$ in the triangulation, even though the real one has distance at least $A+1$ from $O$. Write $A+x\le A+y$ for the two distances, $d=y-x$, $z=x+y$, $\ell=|XY|$ and $h=\sqrt{\ell^2-d^2}$. Put $a=1$ if the real is nearer and $a=b$ otherwise. Then $x\ge a$, $y\le3b$, $2b\le\ell\le4b$. We need the doubled area left after the large angle to cover $W\phi/\pi$ at the real vertex.
+
+Let $0<h_0\le\min(h,1.77)$. With $P_0=(A+x)(A+y)$ and large angle $\theta$, the surplus $P_0\sin\theta-(A^2+2cA)\theta$ increases with $h$ since $P_0\cos\theta=A^2+Az+(x^2+y^2-\ell^2)/2>A^2+2cA$. This also handles two free vertices by taking $h_0=0$. At $h_0$, the angle satisfies
+\[
+ \theta\ge h_0/(A+z/2),\qquad
+ P_0\theta^2/6\le \frac{h_0^2}{6(1-h_0^2/(4P_0))}.
+\]
+Use $\eta=.54$ as an upper bound on the latter, or $.21$ if $h_0\le1.084$. Thus by the cubic lower bound on sine the surplus is at least
+\begin{equation}\label{ra:surplus}
+ h_0\,\frac{A(2a+d-2c)+a(a+d)-\eta}{A+a+d/2}.
+\end{equation}
+Indeed the fraction with $x$ in place of $a$ increases in $x$. It also increases in $A$ since $(2a+d-2c)(a+d/2)>a(a+d)-\eta$.
+
+The support centre is on the perpendicular bisector of $XY$. Its displacement from the midpoint has magnitude at most $\sqrt{(b+\sigma)^2-\ell^2/4}$. Expanding its squared distance $(A+\sigma)^2$ from $O$ gives
+\begin{equation}\label{ra:trans}
+ 1.733h(A+z/2)\ge A(z-2b)+xy-h^2/2+3b^2.
+\end{equation}
+Here $2|w'|/\ell\le\rt<1.733$ for that displacement $w'$, the altitude is at most $h(A+z/2)/\ell$ and the unrelaxed expression $A(z-2\sigma)+xy-h^2/2+b^2+2b\sigma$ is minimised at $\sigma=b$.
+
+For $d\le d_0$ use $h_0=\sqrt{1.77^2-d^2}$. For $d\ge d_0$ use $h_0=h_*$ from the table. Indeed $h_*^2+d_0^2\le1.77^2$. If $h<h_*$, \eqref{ra:trans} already fails at $x=a,d=d_0$ and its right side increases faster than its left in $x,d$. Check this affine inequality in $A$ at both endpoints, or at the left endpoint and in its slope on a half-line.
+\begin{center}\small
+\begin{tabular}{@{}lrrr|lrrr@{}}\toprule
+Nearer & $A$ & $d_0$ & $h_*$ & Nearer & $A$ & $d_0$ & $h_*$\\\midrule
+Real &$[8,9]$&1.436&1.034& Real &$[20,30]$&1.461&.999\\
+Real &$[9,10]$&1.439&1.030& Real &$[30,50]$&1.465&.992\\
+Real &$[10,12]$&1.444&1.023& Real &$[50,100]$&1.469&.986\\
+Real &$[12,15]$&1.449&1.016& Real &$[100,\infty)$&1.473&.980\\
+Real &$[15,20]$&1.455&1.007& Filler &$[8,\infty)$&1.540&.850\\\bottomrule
+\end{tabular}
+\end{center}
+
+If the filler is nearer then $\phi\le\pi/2$. Otherwise $\cos\phi\ge-d/\ell$, so $\phi\le\pi/2+\arctan(d/h)$. Here $d\le1.655$ and $d/h\le1.733(1.655)/1.885<\tan(.316\pi)$. For $h\ge1.1$ this is immediate. Otherwise \eqref{ra:trans} gives $1.733h\ge d+.23$ by setting $x=1$ as above and using $1+d-1.1^2/2+3b^2>(d+.23)(1+d/2)$ on $[0,1.655]$. Thus $\phi/\pi\le .816$. For $0\le d\le1$ use the sharper affine bound $1/2+.316d$ by convexity of $\arcsin(d/1.77)$.
+
+For $A\in[L,U]$ substitute $L$ in \eqref{ra:surplus} and use the upper bound $c\le1-W/4-.18/U$. Compare at $W=3.464101,3.75$ by affinity. Up to $d_0$, \eqref{ra:surplus} is concave in $d$ for fixed $\eta$, being the product of a positive decreasing concave radical and a positive increasing concave fraction. Check $0,d_0$ and, for a nearer real, $1,1.4$. Use $\eta=.54$ through $1.4$ and $\eta=.21$ afterwards in that case, since $\sqrt{1.77^2-1.4^2}<1.084$. At $d_0$ take $h_*$, beyond which the bound increases. These are the tests in \texttt{fillers()}.
+
+\subsection{Charging both faces of a short edge}
+
+Consider a pair counted in $E$, at distance $2h=2(A+g')$. Any point $P'$ on its segment and any other centre $X$ of radius $d\ge b$ satisfy
+\[
+ |P'-X|^2\ge(A+d)^2-h^2>(d+b)^2 .
+\]
+The first inequality interpolates squared distances at the endpoints. For the second, the difference increases in $d$ and at $b$ we have $(A+b)^2-h^2>4b^2$ by $g'<u\le b-2b^2/i$. No vertex lies on the segment and no edge can cross it, because a crossing edge would exceed its two radii plus $2b$. Thus this pair is an edge of the supported triangulation. Charge each incident face an additional $\alpha w[(A+u)^2-h^2]$ in ordinary area.
+
+Three large centres give area at least $\rt A^2$ by the sine rule and circumradius at most $A+b$. Even three extra charges fit when
+\[
+ \alpha\le \frac{(\rt-\pi/2-\pi c/i)i}{3w(2u+u^2/i)} .
+\]
+For two large centres put them at $(\pm h,0)$ and the remaining centre at $(x,y)$, $x,y\ge0$. Use $(a,Z)=(1,W)$ for a charged vertex or $(b,0)$ for a free filler. The support centre is on the perpendicular bisector so $x\le2$, $g'\le b$. Put $C=A^2+2cA-Z/\pi$. The doubled surplus before the extra charge is at least
+\[
+ 2hy-C\left(\arctan\frac{y}{h-x}+\arctan\frac{y}{h+x}\right)-Z .
+\]
+This increases in $y$ since both squared distances are at least $(A+a)^2>C$. On reducing $y$ to $\sqrt{(A+a)^2-(h-x)^2}$ the derivative in $x$ has the sign of
+\[
+ (h-x)((A+a)^2-C)+2x[2h(h-x)-C]>0 .
+\]
+Thus put $x=0$ and $Y=\sqrt{(A+a)^2-h^2}$. The resulting
+\[
+ F(g')=2hY-2C\arctan(Y/h)-Z
+\]
+is concave in $g'$ because its derivative is $4Y-2((A+a)^2-C)/Y$. For $t\le g'\le u$ the desired right side $2\alpha w[(A+u)^2-h^2]$ is concave too. To justify the endpoint comparison, the difference has second derivative
+\[
+ -4h/Y-2((A+a)^2-C)h/Y^3+4\alpha w<0
+\]
+since $\alpha\le.18$, $w<.74$ and $Y<h$. This last sign is needed when the extra payment varies.
+
+\subsection{Endpoints for two large centres}
+
+At $g'=u$, the extra charge vanishes. A charged vertex has
+\[
+ 2Y(h^2-C)/h\ge 4Y(u-c)/(1+u/i)> W .
+\]
+Use $Y\ge2$ for ordinary saturation and $Y\ge\sqrt{2i(1-u)}$ for weighted saturation. A filler has zero cost and $u>c$.
+
+For $g'\ge u$ no extra payment occurs. With a free filler extend by concavity to $g'=b$ where $F=0$. For a real centre in weighted saturation the far endpoint $g'=b$ gives at least $4\sqrt{2i(1-b)}(b-c)/(1+b/i)>3.75$ before subtracting $Z$. For $8\le i\le9$ use $c<.134-.18/9$, and above 9 use $c<.134$. In ordinary saturation the opposite-edge property gives $y\ge1$. Stop the square-root branch at $h_*=\sqrt{(A+1)^2-1}$, where the test is exactly \eqref{ra:tangent} with $W=2\rt$. When $h-x\ge h_*$ the doubled area is at least $2h_*$ and both arctangents are bounded by $\arctan(1/h_*)$. This also covers a transition to the horizontal branch while decreasing $x$.
+
+\subsubsection{The near endpoint}
+At $g'=t$ put $V'=Y^2/h=2(a-t)+(a-t)^2/h$. The degree-five arctangent bound gives
+\[
+ \frac{F(t)+Z}{2Y}\ge
+ 2(t-c)+\frac{2ct-t^2+Z/\pi}{h}
+ +\frac{C}{h^2}\left(\frac{V'}3-\frac{(V')^2}{5h}\right).
+\]
+For an ordinary charged vertex it is safe to replace $2\rt$ by its upper bound $3.464102$ in the charge, since the angle at that vertex is positive. Define
+\[
+ H=\frac{1-Z/(3.141592i^2)}{(1+t/i)^2},\quad V=2(a-t)+(a-t)^2/i,
+\]
+\[
+ d=2ct-t^2+\frac{Z}{3.141593}+H\left(\frac{(a-t)^2}{3}-\frac{V^2}5\right).
+\]
+Since $C/h^2\ge H$, $V'\le V\le2.125$ and the bracket is positive, a lower bound is
+\[
+ f=2(t-c)+2H(a-t)/3+\min\{d/(i+t),d/(j+t)\}>0.
+\]
+Divide the required inequality by $\sqrt A$. It suffices to impose
+\[
+ \alpha\le\frac{2\sqrt{2(a-t)+(a^2-t^2)/j}\ f-Z/\sqrt i}
+ {4w(1+u/i)(u-t)\sqrt j}.
+\]
+Take the minimum of the bounds for $(a,Z)=(1,W),(b,0)$, $.18$ and the three-large bound, rounding down. All are nonnegative. Summing the face charges now proves the second inequality of \eqref{ra:area}. Local transfers cancel up to perimeter errors even when the grid is aperiodic relative to the centre pattern.
+
+\subsection{From local inequalities to a density bound}\label{ra:pricing}
+
+On a band $L\le R\le U$ let $v_-\le v\le v_+$, and take
+\[
+ i=\max(8,L/v_+),\qquad j=U/v_-,\qquad t=g/v_+,
+\]
+\[
+ u=b-2b^2/i,\quad w=.578(1+1/i)^2,\quad c=1-W/4-.18/i .
+\]
+Round $i,j$ outwards to thousandths, $t$ down to ten-thousandths, $u,c$ down and $w,W$ up to millionths. For ordinary rows use the upper $W$ when computing $c$. The tangent check with this upper $W$ is stronger than \eqref{ra:tangent} since $2\arctan(1/U')<\pi$ for $U'=\sqrt{i^2+2i}$. Use $\pi\in(3.141592,3.141593)$ and $2\rt\in(3.464101,3.464102)$.
+
+By equal packing and \eqref{ra:area},
+\[
+ Q\le q_0=.9069\left(\frac U{U+g}\right)^2,\qquad
+ Q\le q_1(1+E),\qquad q_1=.9069\left(\frac U{U+uv_-}\right)^2 .
+\]
+Put $d=a-2c\mu v_-$ and $p'=1-\mu+\max(d/L,d/U)-4/(3.141593U^2)$. Substitution in \eqref{ra:count} gives the necessary condition
+\begin{equation}\label{ra:main}
+ 1\le k/322.23+\mu+
+ \max\{0,\ p'q_1,\ p'q_0-\mu\alpha(q_0/q_1-1)\}.
+\end{equation}
+Indeed $E\ge\max(0,Q/q_1-1)$ and the two linear pieces meet at $q_1$. The right side is strictly below one in every required comparison. The checks use the following intervals.
+
+\begin{enumerate}
+\item Start at $L=75$ and take $U=\min(B,L+\lfloor L/6\rfloor)$, splitting at 200 and continuing from the resulting endpoint. Use the sharper count only for whole bands in $[200,350]$. Skip $U<8v_-$. In \texttt{pricing.py} every comparison uses fractions and integer square roots.
+\item For $9.5\le q<100$, subdivide only at the single-disc order statistics on mesh $1/256$ and at the requested endpoints. Sort the closed intervals for which the charges \eqref{ra:weights} are valid and the strict reverse of \eqref{ra:main} holds. Extend the covered prefix of each count interval through all overlapping such intervals. If a suffix starts at $q_*$, use its constant cap $n$ throughout, with $v=\sqrt{q_*}$ and $\mu=(n-k)/(3.464101q_*)$. Shrinking the middle radii concentrically preserves all ordinary packing hypotheses.
+\item For $10\le r\le B/8$ use unit intervals truncated at $B/8$, actual scale $v=r$ and the largest $(n-k)/(3.464101q)$ allowed by the mesh $1/64$ order statistics on each interval. The ratio bound covers the rest.
+\end{enumerate}
+
+The intervals tested by \texttt{analytic.py} are as follows. All lower endpoints of the squared-radius intervals are included. Upper endpoints at a site-count jump pass to the next interval. The test for $r\ge10$ includes the lower endpoint.
+\begin{center}
+\begin{tabular}{@{}rrll@{}}\toprule
+$k$ & $R$ up to & $r^2$ below 100 & further use\\\midrule
+6 &235&$[9.5,12.5)$& allows the straight rows at 190\\
+4 &460&$[9.5,12.5)$& forces $r\ge\sqrt{25/2}$\\
+4 &110&$[12.5,100)$& also test $r\ge10$\\
+5 &235&$[9.5,100)$& also test $r\ge10$\\
+6 &190&$[9.5,100)$& also test $r\ge10$\\
+7 &135&$[9.5,100)$& also test $r\ge10$\\
+9 &95 &$[9.5,100)$& also test $r\ge10$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{ra:first}]
+Use the first row and Section~\ref{ra:sectors} to justify the straight rows at $190$ before applying the fifth row. The table and the sector estimate now exclude all $s\ge1$, all $R\le110$ and all $r<\sqrt{25/2}$. The straight rows give $R<460$, and the third preliminary packing comparison gives $r<14$.
+\end{proof}
+
+\section{Four chords of a large disc}\label{sec:chords}
+\begin{proposition}\label{ra:second}
+Under the hypotheses of Proposition~\ref{ra:first} we have $200<R<345$.
+\end{proposition}
+
+If $R\ge345$, look at the last horizontal row meeting a large disc. The first three sites beyond each end of its chord have very little radial clearance. A middle disc reaching the first site would have to reach too far along the row. Three separate small discs would take up too much angle. The only possibility is that the second and third sites share a small disc. This places both ends of the chord close to lattice points.
+
+Apply this on four sides. The resulting integer coordinates determine short intervals for the radius and both centre coordinates by linear inequalities in a common squared-distance variable. Axial and diagonal rows resolve most of the integer cases. For the exceptions we derive contradictions by bounding the directions of individual disc centres. The last calculations use at most twelve specified lattice sites at a time.
+
+\subsection{The lower endpoint}
+By \eqref{ra:g} the large-centre separation is at least $2(R+.697)$ for $R\ge110$, since
+$(110+.697)^2<(110+.707)^2-1.415^2$. Thus no other large disc can cover an exterior site of radial height below $1.394$.
+
+Apply \eqref{ra:main} with $k=4$, $g=.697$, $a=.172$ on $110<R\le200$. The bands of Section~\ref{ra:pricing} start at 75 and end at 200, with conclusions restricted to their intersections with $R>110$. For $25/2\le q<196$ the single-disc count now uses squares of side $1/512$. Let $d_n$ be the least $n$th squared-distance order statistic.
+
+A weighted row $(n,l,h,m,M,T,B,\ldots)$ in \texttt{rates.txt} uses $q=r^2\in[l,h]/4096$, $\mu=m/3000$ and $v=r$. The remaining entries specify the mesh $1/M$ and the coefficients in Section~\ref{co:transfer}. All 16 rows pass the test of Section~\ref{sec:interior}, nine by edge projection and seven by joint checks. Use only intervals for which the strict reverse of \eqref{ra:main} holds.
+
+Intersect each requested range in $q$ with $[d_n,d_{n+1})$. Advance the left endpoint through every overlapping proved interval. On a nonempty suffix starting at $q_*$, shrink the comparison discs to $v=\sqrt{q_*}$ and use $\mu=(n-4)/(3.464101q_*)$. The original count cap remains valid. This accounts for each jump, including ties. The rational comparisons in \texttt{density.py} give a strict contradiction on every such suffix. Thus $R>200$.
+
+\subsection{An auxiliary bound at the upper endpoint}
+Assume henceforth $345\le R<460$. We first show $r<11.5$. Restrict attention to $11500\le j<14000$ in the following calculation.
+
+For integers $346\le B\le460$ with $B-1\le R\le B$ and $j\le1000r<j+1$, let $n$ be the cap at $(j+1)/1000$. For this cap, divide the centre octant into squares of side $1/512$, allow each lattice point its minimum distance to the square and minimise each squared-distance order statistic over squares. The sorted lower thresholds are denoted by $d_n$. Use
+\[
+ \mu=\frac{n-4}{3.464101(j/1000)^2},\qquad
+ Q_0=.9069\left(\frac B{B+.697}\right)^2.
+\]
+By the ordinary face estimate, if $R/r\ge i$ we have $\mathcal U\le\mu[1-(1+2cr/R)Q]$ with
+\[
+ (i,c)=(35,.129),(31,.128),(24,.126),(16,.122).
+\]
+
+To verify these four choices, use the second inequality of \eqref{ra:area} without the extra charge, i.e.\ $\alpha=0$, $v=r$, $b=1$, $W=2\rt$. The bound $c<.134$ and the tangent check \eqref{ra:tangent} at $i$ settle the one-large case as before. For two large centres use concavity from $h=A$ to $h_*=\sqrt{(A+1)^2-1}$. The far endpoint uses \eqref{ra:tangent}. At $h=A$ the degree-five arctangent bound in the near endpoint test has $t=0$, $C\ge A^2$, $V'=2+1/A$, $W/\pi>1.10>(V')^2/5$. Thus $F(0)+W\ge2\sqrt{2i+1}(2/3-2c)>W$ for all four choices. With three large vertices $\pi/2+\pi c/i<\rt$ suffices.
+
+Take the first applicable pair using the whole bin, and put $e=2cj/(1000B)$. At least the pair with $i=24$ applies, since $345/14>24$. Equal packing gives $Q\le Q_0$. Thus keep only bins satisfying
+\begin{equation}\label{ra:bins}
+ 1\le4/322.23+\mu+Q_0\max\{0,1+.172/(B-1)-(1+e)\mu\}.
+\end{equation}
+
+The integer comparisons in \texttt{area.py} exclude all these bins. This proves $r<11.5$.
+
+\subsection{Short rows of sites}\label{ra:short}
+
+For a site $Z$ outside the large disc centred at $O$, its height is $|OZ|-R$. Measure directions by signed arc length on radius $R$. An owner of radius $a$ at distance $R+a+z$ from $O$ has radial excess $0\le z\le h$ if the site has height $h$. By the cosine rule the squared chord between their projected directions is at most
+\begin{equation}\label{ra:chordbound}
+ \frac{(h-z)(2a-h+z)}{(1+h/R)(1+(a+z)/R)}.
+\end{equation}
+
+Recall the function $G$ in \eqref{ra:switch}. A pair of owners with radii at least $a,b$, at sites of heights bounded by $x,y$ and projected separation at most $w$, must coincide if $G(a,b;x,y)>w$, subject to the height conditions of Section~\ref{ra:common} with $b$ there replaced by $\min(a,b)$. We also require $\max(x,y)<1.38$ to exclude other large owners.
+
+When $2H+H^2/L<2b$ and all radii are at least $b$, distinct owners occur in the same angular order as their sites. Project the sites to a common slightly larger height still satisfying that inequality. Their images are interior to their owners by Section~\ref{sec:minimum}. The resulting open arcs are disjoint. In particular, for distinct small owners shrunk to $b$ the separation is at least
+\[
+ D_b(H)=\frac{\sqrt{4b^2-H^2}}{1+(b+H)/L}.
+\]
+A common owner of sites at distance $d$ has radius at least $(d^2/4+x^2)/(2x)$ if the midpoint height is at most $x<\min(b,d/2)$. This follows by averaging squared distances to the two sites.
+
+\subsubsection{The row just above a supporting line}
+Use pitch $w=1$ or $\sqrt2$, and let $b\le s\le S$. Suppose the row is strictly above the disc by at most $h$. Centre $m$ consecutive sites to within $w/2$ of the axis, and put $H_j=h+j^2w^2/(8L)$. Choose a nested centred set of $N=\max(m,8)$ sites. This is possible for either parity by taking the nearest sites first. At a step the two heights are bounded by $H_N,H_{N-2}$ in some order.
+
+
+The following comparisons suffice, with $a_0=3.535$ and the notation of Section~\ref{ra:short}.
+\begin{align*}
+ H_N&< b-.002,& G(a_0,b;H_N,H_{N-2})&>w,\\
+ (N-1)^2w^2/4+H_1^2&>28H_1,&
+ H_{m-1}&<S-\sqrt{S^2-w^2/4},\\
+ (m-1)(D_b(H_m)-w)&>2f_b(H_m).
+\end{align*}
+Indeed a middle owner would extend in both directions through all $N$ sites by the test \eqref{ra:switch}. The worse ordering pairs the larger height with $a_0$, since $f'_a(x)/\sqrt{1+a/L}$ increases with $a$ on this range. The midpoint bound on the endpoints would force radius above 14. Among the $m$ remaining sites, the midpoint test precludes adjacent sharing by a small disc. More distant sharing is impossible by diameter. Sum the $m-1$ separations and subtract the two endpoint deviations to contradict the last comparison.
+
+\subsubsection{Beyond the endpoint of a chord}
+Let $h_0,\ldots,h_9$ be increasing upper bounds on heights at ten consecutive sites along the exterior portion of a row of depth at most $d$. We use only the needed prefix. If a middle disc owns site zero, set $a=a_0$. At step $i\ge1$ require $G(a,b;h_{i-1},h_i)>w$. The owner then also contains site $i$. Raise $a$ to at least
+\[
+ \left(\frac{iw(1-d/L)}
+ {(1+h_i/L)^2(\sqrt{2h_0}+\sqrt{2h_i})}\right)^2
+\]
+and also use the midpoint bound with $x=(h_0+h_i)/2$ when applicable. Indeed radial projection has speed $R(R-t)/|Z|^2$ on a row of depth $t$, and the two deviations sum to at most $\sqrt a(\sqrt{2h_0}+\sqrt{2h_i})$ for an actual radius $a$. Stop when the required radius exceeds 14.
+
+For the small alternative, take a prefix with $h_i<b-.002$ and all adjacent midpoint bounds $(h_{i-1}+h_i)/2<S-\sqrt{S^2-w^2/4}$. If $i$ is the first middle site, apply the test \eqref{ra:switch} with $a_0$ on site $i$. Failing that, let $x=h_{i-1}$ and $y=h_i$. It suffices that
+\[
+ \sum_{j=1}^{i-1} D_b(h_j)+
+ \sqrt{\frac{\min\{(2b+x)(2a_0-x),(2b-y)(2a_0+y)\}}
+ {(1+(b+x)/L)(1+(a_0+y)/L)}}
+ > iw+f_b(h_0)+f_{a_0}(y).
+\]
+This sums the separations after shrinking each owner to retain its one site. The last term follows by concavity in the difference of radial excesses. With all sites small one obtains a contradiction as soon as $\sum_{j=1}^iD_b(h_j)>iw+f_b(h_0)+f_b(h_i)$ or \eqref{ra:switch} forbids the first switch.
+
+\subsection{A forced pair at each end of the chord}\label{ra:pairing}
+
+First, $s\ge.91$ is impossible. Use diagonal rows of pitch $w=\sqrt2$ and spacing $1/w$ with $L=345$. If the top chord has depth $t>.45$, take $h=1/w-.45$ and $m=6$ in the upper test. Otherwise take $d=6$ and $h_i=(i+1)w\sqrt{.9/L}+(i+1)^2/L$ in the chord test. These comparisons hold on both $[.91,.92]$ and $[.92,1]$. At equality with the circle use the next site strictly beyond the chord.
+
+Now use horizontal rows, $L,U$ equal to $345,355$ or $355,460$, and $s$ in successive thousandths from $.707$ to $.91$, taking $.70710678$ as the first lower bound $b$. Put
+\[
+ m=\begin{cases}4& b<.78,\\3&b\ge.78,\end{cases}\quad
+ Y=\sqrt{S^2-1/4},\qquad u=1-S+Y+(m-1)^2/(8L).
+\]
+The upper test gives $t\le u$ for the highest chord. Indeed if $t>u$, the row above it has clearance strictly below $1-u$, so the strict midpoint test applies even at the limiting equality in the formula. In the arithmetic one allows $3\cdot10^{-14}$ extra in $u$.
+
+Write $p=\sqrt{t(2R-t)}$ for the half-chord and $d\in(0,1]$ for the offset of the first exterior site (Figure~\ref{ra:figchord}). At offsets $d+i$ the height is bounded by
+\[
+ h_i(t,d;L)=\sqrt{(\sqrt{t(2L-t)}+d+i)^2+(L-t)^2}-L .
+\]
+This increases in $t,d$ and decreases with $L$ by differentiation. Use $t=u,d=1$ in the first test for middle owners on a chord. It succeeds, and the test \eqref{ra:switch} also excludes a first middle owner at site one or two. Thus the first three sites are small. The first two cannot share by the midpoint bound, and the outer two are distance 2 apart.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.31,font=\small,>=Stealth]
+  \fill[pattern=north east lines,pattern color=black] plot[domain=-.55:8.55,samples=55] (\x,{sqrt(324-\x*\x)-17.28})
+       -- (8.55,-1.55) -- (-.55,-1.55) -- cycle;
+  \draw[green,line width=.8pt] plot[domain=-.55:8.55,samples=55] (\x,{sqrt(324-\x*\x)-17.28});
+  \draw[ink,dashed] (0,-1.35)--(0,1.15);
+  \draw[ink,thin] (-.55,1)--(8.55,1) (-.55,0)--(8.55,0);
+  \foreach \j in {0,...,8}{
+    \fill[ink] ({\j-.21},1) circle (1.4pt);
+    \fill[ink] ({\j-.21},0) circle (1.4pt);
+  }
+  \draw[rust,fill=white,line width=.7pt] (7.29,.64992) circle (.82);
+  \foreach \j in {6.79,7.79}{\fill[ink] (\j,1) circle (1.4pt);}
+  \fill[ink] (5.79,0) circle (1.65pt) node[above=1pt] {$Z_0$};
+  \foreach \j in {1,2}{
+     \fill[ink] ({5.79+\j},0) circle (1.65pt) node[below=1pt] {$Z_{\j}$};
+  }
+  \draw[ink,densely dashed] (5.04,0)--(5.04,-1.3) (5.79,-.55)--(5.79,-1.3);
+  \draw[<->,ink] (0,-1.05)--(5.04,-1.05) node[midway,fill=white,inner sep=1pt] {$p$};
+  \draw[<->,ink] (5.04,-1.05)--(5.79,-1.05) node[midway,fill=white,inner sep=1pt] {$d$};
+  \draw[ink,densely dashed] (0,.72)--(-.68,.72);
+  \draw[<->,ink] (-.54,.72)--(-.54,0) node[midway,left] {$t$};
+  \draw[rust,dashed] (6.79,0)--(7.29,.64992)--(7.79,0);
+  \draw[black,fill=white] (7.29,.64992) circle (1.5pt);
+  \draw[black,fill=white] (5.04,0) circle (1.7pt);
+\end{tikzpicture}
+\caption{The right end of a chord, drawn schematically. The disc on $Z_1,Z_2$ has its centre at the upper tip of the lens of possible centres. The point $Z_0$ is the first exterior site.}
+\label{ra:figchord}
+\end{figure}
+
+\subsubsection{Why three separate small discs cannot fit}
+Shrink them to radius $b$. For upper heights $a,c,e$ at the three sites put
+\[
+ F(h)=1.000001\sqrt{\frac{h(2b-h)}{(1+b/U)(1+h/U)}},\qquad
+ D(z)=\sqrt{\frac{4b^2-z^2}{(1+b/L)(1+(b+z)/L)}} .
+\]
+All three heights are below $.24$. If the central owner has excess $z$, each projected separation less the outer owner's deviation is at least $D(z)-F(h)$ for its outer height bound $h$.
+
+If the outer owner has excess $\xi\in[0,h]$, a lower bound for the separation is
+\[
+ \sqrt{\frac{4b^2-(\xi-z)^2}{(1+(b+\xi)/L)(1+(b+z)/L)}}.
+\]
+An upper bound for the deviation is $F(h)$ with $h$ replaced by $h-\xi$ in the numerator only. Indeed \eqref{ra:chordbound} and the chord-to-arc factor below $1.000001$ suffice, and the expression increases with the actual height up to $h$. On $[0,.24]$ the derivative of the separation in $\xi$ is greater than $-.19$, whereas that of the deviation bound is less than $-.7$ by $b\ge.707$. Their difference is least at zero. Also $D$ decreases in $z$.
+
+Put $o=\max(0,D(c)-1-F(a))$. The central direction is displaced to the right by at least $o$ when $o>0$. Hence \eqref{ra:chordbound} gives $z\le z_*=c-o^2/(2.00001b)$. If $t\ge g$ and the first height is at least $H$, integrating the projection speed yields the necessary inequality
+\[
+ 2D(z_*)\le 2(1-g/U)/(1+H/U)^2+F(a)+F(e).
+\]
+Its strict reverse holds using the following upper arguments for $h_0,h_1,h_2$ and lower arguments for the speed correction.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Case & $t$ upper & $d$ upper & $g$ & $H$\\\midrule
+$t\le.77$ & .77 & 1 &0&0\\
+$d\le.96$ & $u$ & .96 &0&0\\
+Remaining, $U=355$ & $u$ & 1 &.77&.064\\
+Remaining, $U=460$ & $u$ & 1 &.77&0\\\bottomrule
+\end{tabular}
+\end{center}
+The $.064$ follows from $h_0(.77,.96;355)$. Consequently the second and third sites must share.
+
+\subsubsection{A pair tightens both ends of the chord}
+Their midpoint is at $(p+d+1.5,R-t)$. The farthest point from $O$ in the intersection of their radius-$s$ discs is the upper tip. Indeed if the horizontal displacement from the midpoint is $q$, the vertical gain is at most $\sqrt{s^2-(.5+|q|)^2}$. The squared norm decreases away from the tip since $(p+2.5)Y<(R-t)/2$. Expanding the required squared distance $(R+s)^2$ gives, for $E=d+1.5$,
+\begin{equation}\label{ra:pair}
+ 2Ep+E^2\ge 2R(S-Y)+.25+2tY.
+\end{equation}
+The right side before substituting $S$ decreases with $s$. Since $E\le2.5$ this excludes all $s<.78$ by $5\sqrt{2uL}+6<2L(S-Y)$.
+
+\subsection{Four integer coordinates}
+
+For $.78\le s<.91$ group the preceding bounds in intervals of width $.005$, using the larger $S$. With $m=3$ and $P_u=\sqrt{u(2L-u)}$, \eqref{ra:pair} gives
+\[
+ v=\frac{(2L(S-Y)-6)^2}{50L}\le t\le u,\qquad
+ 1-d\le D=2.5+P_u-\sqrt{P_u^2+2L(S-Y)+.25+2vY}.
+\]
+For the first bound use $p\le\sqrt{2Rt}$. For the second solve \eqref{ra:pair} for $E$ and use $p\le\sqrt{2Ru-u^2}$. The resulting lower bound on $E$ increases with $R$. Indeed, set $p_R=\sqrt{2Ru-u^2}$, $\delta_0=S-Y$ and $c_0=.25+2vY$. At equality $2Ep_R+E^2=2R\delta_0+c_0$, implicit differentiation gives $(p_R+E)E'=\delta_0-Eu/p_R>0$, since $2Ep_R\le2R\delta_0+c_0$ and $c_0<2\delta_0(R-u)$. We can reduce $D$ further to $1-d_0$ whenever the test \eqref{ra:switch} rules out a switch at the first two sites for $d\le d_0$. Ten bisections suffice using the height bounds $z\sqrt{2u/L}+z^2/(2L)$ at $z=d_0,d_0+1$.
+
+Start at $L=345$. If the interval survives, $v>.5$, $u-v<.4$, $D<.4$. The four depths are fractional parts of $R$ plus or minus a centre coordinate. Their two opposite sums differ by an integer of absolute value below one. Thus both sums are $2(R-n)$ with the same half-integral $n$. Relative to a lattice point for integral $n$, or the centre of a lattice square otherwise, the large centre has coordinates $0\le x\le y$ after reflection and interchange. The depths are $R-n\pm y,R-n\pm x$. Now use $L=\max(345,n+.5)$. The upper-row test still holds since $H_j$ does not increase for $j\ge2$ and $H_1<.2$.
+
+At either end the distance from the chord endpoint to the last lattice site in the chord is $1-d\le D$. Hence the absolute transverse coordinates of the two last sites, measured from the unshifted origin, agree. Their difference is an integer of absolute value at most $D+2y<1$. If the transverse shift is $a$ and the common coordinate is $k$, then
+\[
+ k+a\le p\le k+D-a .
+\]
+Thus $y\le\min(D,u-v)/2$. Put $z=(R^2-n^2-x^2-y^2)/(2n)$. For a row with normal distance $n+h$ and transverse shift $a$ the last display and the nearer pair tip give
+\begin{align}
+ k(k+2a)&\le2n(z-h)\le(k+D)(k+D-2a),\notag\\
+ 2n(z-h)&\le(k+2.5)^2-2(k+2.5)a+2Y(n+h)-2SR-.25.           \label{ra:indices}
+\end{align}
+Use $(h,a)=(y,x),(x,y),(-x,y),(-y,x)$ in this order. The four indices are nondecreasing, since the intervals $[k^2,(k+D)^2]$ are disjoint. They have fractional part $n\bmod 1$ and integer parts between 17 and 32 by the bounds on $t,R,p$.
+
+\subsection{Evaluating the index inequalities}
+
+Use $689\le2n\le919$. For each of the four indices start with
+\[
+ \max(v,k^2/(2n))\le z-h\le
+ \min(u+u^2/(2n),(k+D)^2/(2n)).
+\]
+Indeed $z-(R-n)=((R-n)^2-x^2-y^2)/(2n)$ is nonnegative. Intersect bounds on $z$ by averaging opposite rows. If $z-h\in[A,B]$ and $z+h\in[C,E]$, intersect the range of $h$ with
+\[
+ [(C-B)/2,(E-A)/2]\ \cap\ [z_{\min}-B,z_{\max}-A]\
+ \cap\ [C-z_{\max},E-z_{\min}].
+\]
+For five rounds use the current lower bounds on $a,R$ and upper bound on $h$ in \eqref{ra:indices}, then the same sums and differences. Intersect also with $x\le y\le u-R_{\min}+n$. Recover $R$ from $R^2=n^2+2nz+x^2+y^2$. An empty interval ends the case. This procedure requires no splitting of intervals for the centre coordinates.
+
+\subsubsection{The other rows}
+For each surviving tuple the same two row tests of Section~\ref{ra:short} apply away from the first chord. Write $[L,U]$ for the resulting radius interval. For either axis use levels $m=n-1,\ldots,n-4$. For the diagonal directions use $m=\lfloor wL+u_0\rfloor$ rounded down conservatively, with $w=\sqrt2$. Here $[u_0,v_0]$ encloses the signed normal displacement in units of $1/w$, and $[a,c]$ encloses the signed transverse displacement in those units. Before choosing signs the two displacements are $(x,y),(y,x)$ on the axes and $(x+y,y-x),(y-x,x+y)$ on diagonals. Use either end and either normal.
+
+Put $l=(m-v_0)/w$, $H=(m-u_0)/w$. If $(m+1-v_0)/w>U$, try the upper test on the next diagonal when the clearance bound $(m+1-u_0)/w-L$ is below $.45$, with $8,9,10,7,6$ sites in turn. For $H\le L$ the chord half-length in pitches is at most $\sqrt{U^2-l^2}/w$. Take $j$ in $\mathbb Z+n$ on an axis, $\mathbb Z+n+m/2$ on a diagonal, strictly above that bound plus $c/w^2$. The ten bounds for the lower test are
+\[
+ h_i=\sqrt{H^2+w^2(j-a/w^2+i)^2}-L,\qquad 0\le i\le9.
+\]
+Here $U-l<6$. The chosen sites are strictly exterior even if other points closer to the chord might also be exterior.
+
+\subsection{Bounding one direction at a time}\label{ra:site}
+
+The counts after \eqref{ra:indices} are as follows. We count a tuple once at the first applicable test.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Inequality & Tuples\\\midrule
+Axial row &6,920\\
+Upper diagonal row &1,035\\
+Lower diagonal row &1,793\\
+Local direction bounds &111\\\bottomrule
+\end{tabular}
+\end{center}
+In every last case all four indices are the same $k$, and $y\le T<.02$. The remaining calculation uses specified sets of four to twelve points. A bound on a single direction can be improved using \emph{any} other point without deciding which discs occur in between.
+
+\subsubsection{The site inequalities}
+Give each site $i$ an upper height $h_i<.779$ and write $[\ell_{ij},u_{ij}]$ for the signed projected displacement from site $i$ to site $j$. The sites are indexed in order. For each radius interval $[p,B]$, small or middle, enclose the displacement from site $i$ to the centre of its owner, conditional on that size, in
+\[
+ I_i=[-F_i,F_i],\qquad F_i=f_B(h_i)/\sqrt{1+B/U}.
+\]
+This follows from \eqref{ra:chordbound} and $\arcsin x\le x/\sqrt{1-x^2}$ as in Section~\ref{ra:common}. If $d$ is the distance from zero to $I_i$, the radial excess of this owner satisfies
+\[
+ z_i\le Z_i=h_i-B+\sqrt{B^2-d^2/1.0002}.
+\]
+Indeed the arc-to-chord ratio squared is below $1.0002$ for these deviations, which are less than 5 on radius at least 345. Solve \eqref{ra:chordbound} after dropping the denominator, using $B$ in place of the radius.
+
+For distinct owners with lower radii $p,q$ and upper excesses $Z_i,Z_j$, the cosine rule now gives separation at least
+\begin{equation}\label{ra:dirs}
+ D_{ij}=\sqrt{\frac{\min\{(2p+Z_i)(2q-Z_i),(2p-Z_j)(2q+Z_j)\}}
+ {(1+(p+Z_i)/L)(1+(q+Z_j)/L)}} .
+\end{equation}
+The numerator is concave in the difference of excesses, and each radius factor divided by its corresponding denominator increases with the radius. The remaining intervals have $s\ge.79$, so the order argument applies since $2(.779)+.779^2/L<2(.79)$.
+
+\subsection{A finite proof by substitution}\label{ra:sub}
+
+For a chosen site $i$ and size, intersect its interval with the following bounds from site $j$. Take the smallest interval containing the surviving intersections, with the empty interval allowed.
+\begin{itemize}
+\item A common owner requires $I_j+[\ell_{ij},u_{ij}]$ for the same size.
+\item For each size at $j$ with nonempty $I_j$ for which the test \eqref{ra:switch} does not prohibit distinct owners, use
+\[
+ x_i\le u_{ij}+\sup I_j-D_{ij}\quad(i<j),\qquad
+ x_i\ge\ell_{ij}+\inf I_j+D_{ij}\quad(i>j),
+\]
+where $x_i$ denotes the displacement under consideration. In the test \eqref{ra:switch} use $\max(-\ell_{ij},u_{ij})$ as the upper bound for the site spacing.
+\end{itemize}
+Each substitution preserves the actual displacement if that size is present. This proves the rule by induction, even if we reuse a site. Two empty intervals at one site give a contradiction. The rule stores no choice of neighbouring owners.
+
+\subsubsection{Checking the geometric input}
+Let $P_i=(a_i,b_i)$ be a listed point before displacement, $m_i=|P_i|$. It is a lattice point relative to the nominal centre since both coordinates are congruent to $n$ modulo 1. Use all $P_i+(x,y)$ or all $P_i-(x,y)$, by reflection. For the plus case let $L_0$ be the lower bound before an additional norm restriction. Then
+\[
+ m_i-U\le h_i^{\rm true}\le
+ \min\left(m_i-L+\sqrt2T,\ m_i-L_0+
+ \frac{T\max(0,b_i-n,a_i+b_i-k-n)}{L_0}\right).
+\]
+For the second upper bound, subtract $R^2\ge(n+y)^2+(k+x)^2$ from the squared distance and divide by a sum at least $m_i+L_0$. For the minus case use $m_i-U-\sqrt2T$ and $m_i-L$. For three labels the proof separates $R<|P|$ from $R\ge|P|$ at the following grid norms.
+\begin{center}\small
+\begin{tabular}{@{}rrl@{}}\toprule
+$n$&$k$&$P$\\\midrule
+354.5&23.5&$(78.5,346.5)$\\
+346&23&$(35,345)$\\
+358&24&$(36,357)$\\\bottomrule
+\end{tabular}
+\end{center}
+In the first alternative a plus point of exactly that norm is strictly exterior even with lower height bound zero. In every other case the proof requires a positive lower bound.
+
+For $d=|P_i-P_j|$ the actual absolute height difference differs from $|m_i-m_j|$ by at most $\sqrt2Td/344$. Integrate along the common displacement. The gradient of the norm difference is the difference of two unit vectors, of norm at most $d/344$ by the cosine rule. All intervening norms exceed 344. If the heights are $h,h'$, the projected chord is
+\[
+ \sqrt{\frac{d^2-(h-h')^2}{(1+h/R)(1+h'/R)}}.
+\]
+Insert the bounds of Section~\ref{ra:sub}. Use the lower chord directly and multiply the upper by $1+d^2/(22L^2)$ to bound the arc, by the arcsine series with $d<25$. The determinant sign is stable since its nominal magnitude exceeds $T(|a_i-a_j|+|b_i-b_j|)$.
+
+\subsubsection{How to read the certificate}
+In \texttt{inequalities.txt}, a case line gives the endpoints of $10^4s$ and the integers $2n,2k$. For each radius range of Section~\ref{ra:sub} in increasing order, start at $1000r=3535$. A line supplies the next upper endpoint, displacement sign, number of sites and doubled coordinates. Each further three-character entry $itj$ invokes Section~\ref{ra:sub} at zero-based site $i$ for size $t$ (0 small, 1 middle) using site $j$. Site indices are hexadecimal. The 270 lines each end in a contradiction. Coverage is checked anew from the integer inequalities, including any narrower $s$ intervals that remove a label by themselves. No stored outcome is assumed.
+
+The density comparisons use fractions and integer square roots. The chord calculation in \texttt{rows.py} and \texttt{directions.py} uses 48 significant decimal digits with local allowances of $10^{-14}$. To certify every comparison, \texttt{exact\_chords.py} repeats these two routines with closed intervals whose endpoints are integer multiples of $10^{-60}$. All decimal input constants, including the allowances, are exact. Round products and quotients outwards by integer division and radicals by integer square roots. Take extrema separately on lower and upper endpoints. An uncertain comparison or floor stops the calculation. This interval computation gives the same four counts and all 270 contradictions.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{ra:second}]
+Every covering must satisfy the chord constraints in all four directions. A contradiction on any selected set of sites therefore excludes the corresponding parameter interval. The index inequalities and the substitutions cover $345\le R<460$. Combining this exclusion with the lower-end comparison leaves
+\[
+ 200<R<345,\qquad 1/\sqrt2\le s<1,\qquad 25/2\le r^2<196 .
+\]
+\end{proof}
+\endgroup

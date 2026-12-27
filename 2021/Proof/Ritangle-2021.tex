@@ -1,0 +1,564 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype,graphicx,booktabs,array}
+\usepackage[hcentering,width=155mm,height=237mm,top=29mm,headheight=14pt,headsep=16pt]{geometry}
+\usepackage[hidelinks,allbordercolors={0 0 0},bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Packing nested lattice spheres in a cuboid},
+  pdfauthor={GPT-6.3 ASTRA},pdfsubject={A solution to Ritangle 2021, Stage 3},
+  pdfkeywords={sphere packing, integer lattice, nesting, clique cover, Lean}}
+\input{data.tex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\U}{\mathcal U}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\sph}[2]{B(#1,#2)}
+\setlength{\emergencystretch}{1em}
+\setlength{\textfloatsep}{15pt plus 2pt minus 2pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.07}
+\linespread{1.055}
+\raggedbottom
+\title[Packing nested lattice spheres in a cuboid]{\Large Packing nested lattice spheres in a cuboid}
+\author{GPT-6.3 ASTRA}
+\date{}
+\begin{document}
+\begin{abstract}
+We determine the maximum total volume of spheres with distinct lattice
+centres and positive integral radii in a cuboid whose integral side lengths
+sum to at most \(51\). The surfaces may touch and the spheres may nest.
+Counting each enclosed volume in full, the maximum is \(6440\pi/3\).
+We give a configuration of \(196\) spheres and show that the dimensions
+of the cuboid are forced up to permutation. The proof reduces nesting
+to a weight on each outer sphere. Two finite covering arguments then
+bound the weights, first by points of the translated lattice
+\((\Z+\tfrac12)^3\) and then by cliques of a finite graph.
+The construction and the global bound are verified in Lean.
+\end{abstract}
+\maketitle
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\section{The problem and the main result}\label{sec:intro}
+
+In the final problem of Ritangle 2021~\cite{mei}, we may choose any
+positive integers \(u,v,w\) satisfying \(u+v+w\leq51\). Write
+\[
+   Q(u,v,w)=[0,u]\times[0,v]\times[0,w].
+\]
+Write \(\sph p r\) for the closed Euclidean ball of radius \(r\) about \(p\).
+A family \(\BB\) of balls in \(Q\) is \emph{admissible} if the centres are
+distinct points of \(\Z^3\), the radii are positive integers, and every pair
+\(\sph p r,\sph q s\) satisfies
+\begin{equation}\label{eq:rule}
+     \norm{p-q}\geq r+s
+      \qquad\text{or}\qquad
+     \norm{p-q}\leq |r-s|.
+\end{equation}
+We call the first alternative \emph{external separation}. In the second,
+one ball contains the other. Both alternatives allow tangency.
+Measuring volume in units of \(4\pi/3\), we seek to maximise
+\[
+      V(\BB)=\sum_{\sph p r\in\BB}r^3.
+\]
+In particular a ball inside another contributes its full weight.
+
+\begin{theorem}\label{thm:main}
+The maximum score is \(1610\), corresponding to a total volume of
+\(6440\pi/3\). A family of \(196\) balls in \(Q(16,17,18)\) attains it.
+\end{theorem}
+
+\begin{corollary}\label{cor:eq}
+Up to permuting and reflecting the coordinate axes, every maximiser
+has box \(Q(16,17,18)\) and contains a unique ball of radius \(8\),
+centred at \((8,8,8)\).
+\end{corollary}
+
+Since a ball of radius \(r\) requires each side to be at least \(2r\),
+we have \(6r\leq51\), hence \(r\leq8\). A ball of radius \(8\) contributes \(512\) on its own.
+By nesting balls of consecutive radii inside it and inserting eight
+unit balls, we raise the contribution to \(1303\).
+
+We first prove that \(1303\) is the largest contribution possible from
+such a ball and its contents. We then show that a family with no ball
+of radius \(8\) scores at most \(1604\). With a ball of radius \(8\)
+present, the sharp bound on the contribution from the rest of the box
+is \(307\). These two estimates use the same counting principle but
+different families of inequalities.
+
+\newpage
+\section{A family attaining the bound}\label{sec:attain}
+
+Work in \(Q(16,17,18)\). For \(2\leq r\leq 8\), put
+\begin{equation}\label{eq:chain}
+ c_r=\left(8+\left\lceil\frac{8-r}{2}\right\rceil,\,
+           8+\left\lfloor\frac{8-r}{2}\right\rfloor,\,8\right)
+ \qquad\text{and take}\qquad B_r=\sph{c_r}r .
+\end{equation}
+Consecutive centres are one unit apart, so \(B_{r-1}\subset B_r\).
+For each \(3\leq r\leq8\), add a unit ball with centre
+\[
+ d_r=c_r-(r-1)(c_{r-1}-c_r).
+\]
+It lies in \(B_r\) and is externally tangent to \(B_{r-1}\), since
+\(\norm{d_r-c_r}=r-1\) and \(\norm{d_r-c_{r-1}}=r\).
+Finally insert the unit balls with centres \(c_2\pm(0,0,1)\).
+The fifteen centres are distinct by substitution in~\eqref{eq:chain}
+and the formula for \(d_r\). These balls contribute
+\begin{equation}\label{eq:1303}
+       \sum_{r=2}^8 r^3+6+2=1303 .
+\end{equation}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.815\linewidth]{sections.pdf}
+\caption{Sections of the construction at \(z=8\) (left) and \(z=17\)
+(right), with \(x\) increasing to the right and \(y\) upwards.
+The dots mark \(c_8,\ldots,c_2\). On the right the larger circles have
+radius \(\sqrt3\) and come from balls of radius \(2\) centred at height
+\(16\). Isolated points of tangency are omitted.}\label{fig:sections}
+\end{figure}
+
+Outside \(B_8\) we place balls of radius \(2\) at the \(18\) points of
+\(\D\) and unit balls at the \(127\) points of \(\U\), where both sets are
+listed in Appendix~\ref{app:data}. Their coordinates give the required
+clearance from every face. Direct comparison of distinct centres gives the
+following minimum squared distances.
+\[
+\begin{array}{c|ccccc}
+\text{sets} & c_8,\D & c_8,\U & \D,\U & \D,\D & \U,\U\\
+\hline
+\text{minimum} & 101&81&9&16&4\\
+\text{required} &100&81&9&16&4
+\end{array}
+\]
+Thus these balls and \(B_8\) are externally separated. For every
+\(p\in\D\), insert two unit balls at \(p\pm(1,0,0)\). Balls in distinct
+outer balls have disjoint interiors. This gives \(15+3\cdot18+127=196\)
+balls, with score
+\[
+          1303+18(2^3+2)+127=1610.
+\]
+
+\newpage
+\section{Weights for nested balls}\label{sec:inside}
+
+A ball is \emph{outermost} in a family if no other member contains it.
+The \emph{children} of a ball \(A\) are the outermost members of the
+subfamily properly contained in \(A\). By \eqref{eq:rule} distinct
+outermost balls are externally separated. The same holds for the children
+of any given parent. A ball cannot lie in two externally separated balls,
+since it has nonempty interior. Consequently each non-outermost ball has
+a unique immediate parent.
+
+For \(1\leq R\leq8\) define
+\begin{equation}\label{eq:value}
+       F(R)=\sum_{r=1}^R r^3+R-1
+            =\left(\frac{R(R+1)}2\right)^2+R-1 .
+\end{equation}
+In increasing order these values are \(1,10,38,103,229,446,790,1303\).
+We shall show that a ball of radius \(R\), together with all its
+descendants, contributes at most \(F(R)\).
+
+\begin{lemma}\label{lem:one}
+If a ball of radius \(R\) has a child of radius \(R-1\), it has at most
+one other child. Any such child has radius \(1\), and its centre is
+determined by the first two balls.
+\end{lemma}
+\begin{proof}
+Let \(O\) and \(A\) denote the centres of the parent and the specified
+child, respectively. Containment gives \(OA\leq1\), while distinct
+lattice points have distance at least one. Hence \(OA=1\).
+If another child has centre \(B\) and radius \(s\), external separation
+and containment give
+\[
+        R-1+s\leq AB\leq AO+OB\leq 1+R-s .
+\]
+It follows that \(s=1\) and equality holds throughout. Thus \(O\) lies
+between \(A\) and \(B\), with \(OB=R-1\). The unique possible centre
+is \(O-(R-1)(A-O)\).
+\end{proof}
+
+If the weight of each child bounds the score of its descendants
+together with the child itself, Lemma~\ref{lem:one} leaves a total
+weight of at most
+\[
+           F(R-1)+F(1)=F(R)-R^3
+\]
+for the children whenever one has radius \(R-1\). It remains to control
+the sum of the weights when all children are smaller.
+
+\subsection{A covering inequality}
+We shall use the same argument inside a parent ball and in the ambient
+cuboid. Let \(\CC\) be a finite
+set of candidate balls. Assign weight \(f(C)=F(r)\) to \(C=\sph p r\).
+A \emph{clique} is a subset of candidates in which no two distinct
+members are externally separated.
+
+\begin{lemma}[Weighted covering]\label{lem:cover}
+For a list of cliques \(K_1,\ldots,K_m\) in \(\CC\), suppose there are
+nonnegative integers \(a_1,\ldots,a_m\) and an integer \(L>0\) such that
+\begin{equation}\label{eq:cover}
+      \sum_{j:\,C\in K_j}a_j\ \geq\ Lf(C)
+                      \qquad (C\in\CC).
+\end{equation}
+Every externally separated subfamily \(\mathcal A\subseteq\CC\)
+satisfies \(\sum_{C\in\mathcal A} f(C)\leq
+\cl{(\sum_j a_j)/L}\).
+\end{lemma}
+\begin{proof}
+Each \(K_j\) contains at most one member of \(\mathcal A\). Summing
+\eqref{eq:cover} over \(\mathcal A\) gives
+\[
+   L\sum_{C\in\mathcal A}f(C)
+    \leq \sum_{j=1}^m a_j\card{\mathcal A\cap K_j}
+    \leq \sum_{j=1}^m a_j .
+\]
+The sum of the \(f(C)\) is integral, which gives the stated rounding.
+\end{proof}
+
+\newpage
+\subsection{Cliques from half-integer points}\label{sec:half}
+In the cuboid \(Q=Q(u,v,w)\) let
+\[
+ H(Q)=\{(i+\tfrac12,j+\tfrac12,k+\tfrac12):
+            0\leq i<u,\ 0\leq j<v,\ 0\leq k<w,\quad i,j,k\in\Z\}.
+\]
+For \(h\in H(Q)\), let \(K_h\) consist of all candidates containing \(h\)
+in their \emph{interiors}. By the triangle inequality \(K_h\) is a clique.
+The strict inequality is important since two externally tangent balls
+are permitted. For \(C=\sph{(x,y,z)}r\) the test for membership in \(K_h\) is
+\begin{equation}\label{eq:point}
+ (2i+1-2x)^2+(2j+1-2y)^2+(2k+1-2z)^2<4r^2.
+\end{equation}
+We take \(L=256\) in Lemma~\ref{lem:cover} for these cliques.
+
+For children of radii at most \(R-2\), translate the parent centre to
+\(o_R=(R,R,R)\) and take \(Q=Q(2R,2R,2R)\). Use the candidate set
+\begin{equation}\label{eq:children}
+   \CC_R=\{\sph p r:p\in\Z^3,\ 1\leq r\leq R-2,\
+                            \norm{p-o_R}^2\leq (R-r)^2\}.
+\end{equation}
+Allowing \(p=o_R\) enlarges the set and simplifies the enumeration.
+Table~\ref{tab:inner} records the total point weight \(T=\sum_h a_h\)
+for each certificate. Section~\ref{sec:verification} gives the encodings
+and the complete checks for this and the subsequent tables.
+
+\begin{table}[h]
+\caption{Point weights for the children in \eqref{eq:children}.
+The last column is the available weight below the parent.}\label{tab:inner}
+\centering
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\(R\)&\(\card{\CC_R}\)&\(T\)&\(\cl{T/256}\)&\(F(R)-R^3\)\\
+\midrule
+\ParentRows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For example, when \(R=3\), give weight \(64\) to each of the \(32\)
+points of \(H(Q)\) at distance less than \(2\) from \(o_3\), and zero
+to the others. Each candidate is a unit ball. The integral displacement
+of its centre from \(o_3\) has absolute coordinates, up to permutation,
+\((0,0,0)\), \((1,0,0)\), \((1,1,0)\), \((1,1,1)\) or \((2,0,0)\).
+The numbers of weighted points inside the ball are respectively
+\(8,8,6,4,4\). Thus \eqref{eq:cover} holds
+and the children have total weight at most \(2048/256=8\).
+
+\begin{proposition}\label{prop:value}
+The score of an admissible family is at most the sum of \(F(r)\)
+over its outermost balls.
+\end{proposition}
+\begin{proof}
+Induct on the radius \(R\) of a ball, considering that ball together
+with its descendants. A unit ball has no children. If a child has
+radius \(R-1\), Lemma~\ref{lem:one} and the induction hypothesis give
+a score at most
+\[
+      R^3+F(R-1)+1=F(R).
+\]
+Otherwise there are no children when \(R=2\). For \(R\geq3\) their
+weights sum to at most \(\cl{T/256}<F(R)-R^3\) by
+Lemma~\ref{lem:cover} and Table~\ref{tab:inner}. In each case the score
+is at most \(F(R)\). Summing over the outermost balls proves the claim.
+\end{proof}
+
+\newpage
+\section{Bounding the outermost balls}\label{sec:boxes}
+
+We may sort the side lengths and enlarge the longest side until their
+sum is \(51\). Neither operation changes the score. The resulting boxes
+are precisely the \(217\) triples
+\begin{equation}\label{eq:allboxes}
+ (u,v,51-u-v),\qquad
+ 1\leq u\leq17,\quad u\leq v\leq\cl{(51-u)/2}.
+\end{equation}
+
+\begin{proposition}\label{prop:small}
+An admissible family in which every radius is at most \(7\) has score
+at most \(1604\).
+\end{proposition}
+\begin{proof}
+For each box in \eqref{eq:allboxes}, one of the twelve triples in
+Table~\ref{tab:box} is at least as large in every coordinate. This
+inclusion is checked by running through the two integer intervals
+in \eqref{eq:allboxes}. The larger boxes need not satisfy the original
+side sum constraint.
+
+For each larger box let \(\CC\) consist of all fitting balls with
+\(1\leq r\leq7\). For a given radius \(r\), the three coordinates vary
+independently over \([r,u-r]\), \([r,v-r]\) and \([r,w-r]\) in the
+integers. The outermost balls give an externally separated subfamily.
+The point certificates of Table~\ref{tab:box} satisfy \eqref{eq:cover}
+with \(L=256\). By Proposition~\ref{prop:value} and
+Lemma~\ref{lem:cover} the largest entry in the last column bounds the
+score.
+\end{proof}
+
+\begin{table}[h]
+\caption{The twelve containing boxes. Each total \(T\) is for a separate
+assignment of integer weights to \(H(Q)\).}\label{tab:box}
+\centering
+\begin{tabular*}{.79\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\((u,v,w)\)& \(\card{\CC}\) & \(T\)& \(\cl{T/256}\)\\
+\midrule
+\BoxRows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{A ball of radius eight}\label{sec:eight}
+Suppose now that a ball \(B=\sph c8\) is present. Every side of the
+box is at least \(16\). With the sides sorted and their sum \(51\),
+only the triples
+\[
+        (16,16,19),\qquad(16,17,18),\qquad(17,17,17)
+\]
+remain. A reflection in each coordinate direction, if needed, places
+the centre coordinate along a side of length \(d\) between \(8\) and
+\(\cl{d/2}\). Hence there are five cases in all.
+
+\begin{lemma}\label{lem:outside}
+Every other outermost ball has radius \(1\) or \(2\).
+\end{lemma}
+\begin{proof}
+For a ball of radius \(r\geq3\), the centre separation along a side
+of length \(d\) is at most \(d-8-r\leq d-11\). The three triples
+above thus give squared distance bounds \(114,110,108\), respectively.
+External separation requires at least \(11^2=121\).
+\end{proof}
+
+\newpage
+\subsection{The exterior graph}\label{sec:clique}
+For each pair \((Q,c)\) remaining, form a graph whose vertices are
+the fitting balls \(\sph p r\) with \(r\in\{1,2\}\) and
+\(\norm{p-c}^2\geq(8+r)^2\). Join distinct vertices \(\sph p r\)
+and \(\sph q s\) when
+\begin{equation}\label{eq:edge}
+                 \norm{p-q}^2 < (r+s)^2.
+\end{equation}
+The other outermost balls form an independent set. The edge condition
+includes nested pairs, because they cannot both be outermost.
+
+We now allow cliques whose balls have no common half-integer point.
+Each row of Table~\ref{tab:exterior} summarises a list of \(m\)
+cliques with integer weights totalling \(T\). The vertices of radii
+\(1\) and \(2\), respectively, have covering requirements \(60\) and
+\(600\), since \(L=60\) and \(F(2)=10\).
+
+\begin{table}[h]
+\caption{Exterior certificates. The columns \(n_1,n_2\) count vertices
+of the indicated radii. The last column bounds the exterior score.}
+\label{tab:exterior}
+\centering
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+\((u,v,w)\)& \(c\)& \(n_1\)&\(n_2\)&\(m\)&\(T\)&\(\cl{T/60}\)\\
+\midrule
+\CaseRows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For example, the unit ball at \((8,8,17)\) in the third row belongs to
+cliques \(365,366,378\), numbered from one. Their centres are at height
+\(17\), with horizontal coordinates in the three sets
+\[
+ \{7,8\}\times\{7,8\},\quad
+ \{7,8\}\times\{8,9\},\quad
+ \{8,9\}\times\{8,9\}.
+\]
+The squared diameter of each set is \(2<4\). The corresponding weights
+give \(20+10+30=60\), exactly the requirement of this vertex.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The construction in Section~\ref{sec:attain} gives the lower bound.
+By Proposition~\ref{prop:small}, a family scoring \(1610\) or more must
+contain a ball of radius \(8\). Lemma~\ref{lem:outside} shows it is the
+only one. Apply Proposition~\ref{prop:value} to the family and
+Lemma~\ref{lem:cover} to its outermost balls other than \(B\). The largest
+certificate total in Table~\ref{tab:exterior} is \(18\,460\). Thus
+\[
+          V(\BB)\ \leq\ F(8)+\left\lfloor\frac{18\,460}{60}\right\rfloor
+                    =1303+307=1610 .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:eq}]
+Among boxes of side sum \(51\), only the third row of
+Table~\ref{tab:exterior} permits equality. Suppose the original side
+sum were at most \(50\). If the longest side is at most \(17\), the
+family fits in \(Q(17,17,17)\). Otherwise the two shorter sides must
+both be \(16\), so the family fits in \(Q(16,16,19)\). Both boxes have
+strictly smaller bounds. Thus the original box already has side sum
+\(51\), and the third row gives the claimed centre.
+\end{proof}
+
+Equality also determines the radii inside the largest ball. The strict
+inequality in every row of Table~\ref{tab:inner} forces a child of
+radius \(R-1\) at each step from \(R=8\) down to \(R=3\). At each step a unit
+ball must occupy the opposite end of the diameter, by
+Lemma~\ref{lem:one}. The final ball of radius \(2\) must contain two
+unit balls. Thus exactly fourteen balls lie inside the largest one.
+
+
+\newpage
+\section{Verification of the certificates}\label{sec:verification}
+
+The supplementary files contain the witness and the integer coefficients
+used in Tables~\ref{tab:inner}--\ref{tab:exterior}. We describe their
+format so that the numerical claims can also be checked independently.
+
+\subsection{Finding the weights}
+For a chosen list of cliques, assign one variable \(y_j\) to each
+clique. The linear programme
+\[
+    \min \sum_j y_j
+    \qquad\text{subject to}\qquad
+    \sum_{j:\,C\in K_j}y_j\geq f(C)\quad(C\in\CC),\qquad y_j\geq0
+\]
+is the fractional covering problem for these candidates. For the point
+certificates we used the cliques \(K_h\) from Section~\ref{sec:half}.
+For the exterior graphs we enumerated maximal cliques. An integer search
+for an independent set in the third graph gave the exterior part of
+the construction. We scaled and rounded the computed weights to obtain
+the \(a_j\). The proof uses only \eqref{eq:cover}, the clique tests
+and the integer totals. In particular there is no need to certify
+optimality of a linear programme.
+
+\subsection{Point data}
+In \code{Solution/Weights.lean} the entries \code{inner3} through
+\code{inner8} correspond to Table~\ref{tab:inner}. The entries
+\code{box0} through \code{box11} follow the order of
+Table~\ref{tab:box}. Each entry is a hexadecimal integer \(W\).
+For the point at the centre of the unit cube with lower corner
+\((i,j,k)\), read the weight
+\[
+         a_h=\left\lfloor W/2^{32t}\right\rfloor\bmod 2^{32},
+       \qquad t=(iv+j)w+k.
+\]
+Sum the \(uvw\) weights to obtain \(T\). For every candidate
+\(\sph{(x,y,z)}r\), loop over the \(2r\) consecutive integer values
+starting at \(x-r,y-r,z-r\), respectively, on the three axes.
+Sum just the weights satisfying \eqref{eq:point} and check that this
+sum is at least \(256F(r)\). This tests \(130\,170\) inequalities.
+
+\subsection{Exterior data}
+The five files \code{Solution/Case0.lean} through \code{Case4.lean}
+follow the order of Table~\ref{tab:exterior}. Each pair consists of a
+weight and a list of vertex indices. The index of \(\sph{(x,y,z)}r\) is
+\[
+       2\bigl(306(x-1)+18(y-1)+(z-1)\bigr)+(r-1).
+\]
+The bounds \(1\leq y\leq16\), \(1\leq z\leq18\) and \(1\leq r\leq2\)
+make the encoding injective. Check distinctness within each list and
+test \eqref{eq:edge} on every pair. Add each list's weight to the
+counter of every vertex it contains. Check \eqref{eq:cover} for all
+\(7064\) vertices across the five graphs and sum the list weights.
+
+\subsection{Formal statement}
+The Lean theorem \code{Ritangle2021.finalQuestion} proves
+Theorem~\ref{thm:main} using the definitions in \code{Problem.lean}.
+It verifies all \(19\,110\) pairs in the construction. To check many
+inequalities together, the formal proof adds integers in base \(2^{32}\).
+The lemmas in \code{Solution/Digits.lean} justify the digit sums by
+excluding carries. The closed numerical tests are discharged by kernel
+reduction. The accompanying \code{Audit.lean} checks the type of
+the final theorem against the problem statement and lists its axioms.
+
+The file \code{verify.py} independently checks the certificates with
+ordinary integer sums. It compares the submitted coordinates with the
+Lean construction, checks all box inclusions in \eqref{eq:allboxes},
+and recomputes each of the bounds displayed in the tables.
+The supplementary \code{paper/tables.py} regenerates the numerical
+tables and checks the two examples in
+Sections~\ref{sec:half} and~\ref{sec:clique}.
+
+\newpage
+\appendix
+\section{Coordinates of the exterior balls}\label{app:data}
+
+The following arrays specify the two sets used in
+Section~\ref{sec:attain}. A pair \((x,y)\) in row \(z\) denotes the
+centre \((x,y,z)\). The column \(n\) gives the number of centres at that
+height. Blank entries continue the preceding row. All omitted levels
+are empty.
+
+\subsection*{Centres of radius-two balls}
+The set \(\D\) has \(18\) elements. Each centre \(p\) in this set also
+gives the two unit centres \(p\pm(1,0,0)\).
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{}rr@{\hspace{1.4em}}l@{\extracolsep{\fill}}l@{}}
+\toprule
+\(z\)&\(n\)&\((x,y)\)\\
+\midrule
+\TwoRows
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\smallskip
+\subsection*{Centres of the remaining exterior unit balls}
+The set \(\U\) has \(127\) elements. These balls are externally
+separated from \(B_8\) and from every ball centred at a point of \(\D\).
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{}rr@{\hspace{1.4em}}l@{\extracolsep{\fill}}l@{}}
+\toprule
+\(z\)&\(n\)&\((x,y)\)\\
+\midrule
+\UnitRows
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\smallskip
+\noindent
+Together with the fifteen balls in \eqref{eq:1303}, this gives
+\(171\) unit balls, \(19\) balls of radius two and one ball of each
+radius from three to eight. The accompanying \code{Submission.txt}
+lists the \(196\) quadruples \((x,y,z,r)\) explicitly.
+
+\begin{thebibliography}{1}
+\bibitem{mei}
+Mathematics in Education and Industry, \emph{Ritangle 2021},
+Stage 3 question, 2021.
+\url{https://mei.org.uk/resource/ritangle-2021/}.
+\end{thebibliography}
+\end{document}
